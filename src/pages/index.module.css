@@ -1,23 +1,114 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
+/* ==========================================================================
+   Unisystem VF — page d'accueil
+   Couleurs et typographie : valeurs par défaut du thème Docusaurus (Infima).
+   Seul le bloc "Autorisation de l'auteur" garde une mise en forme dédiée
+   (police machine à écrire + tampon) — voir variables ci-dessous, utilisées
+   uniquement par .letterCard / .stamp / .authEyebrow / .letterMeta.
+   ========================================================================== */
+
+:root {
+  --auth-wine: #7a2331;
+  --auth-brass: #8c6a3a;
+}
+
+[data-theme='dark'] {
+  --auth-wine: #d97a86;
+  --auth-brass: #c9a869;
+}
 
 .heroBanner {
-  padding: 4rem 0;
+  padding: 3rem 0;
   text-align: center;
   position: relative;
   overflow: hidden;
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
-  }
+.heroButton {
+  color: var(--ifm-hero-text-color);
+  padding : 0.5%;
+  padding-left : 1%;
+  padding-right : 1%;
+  border : solid 1px black;
 }
 
-.buttons {
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.section {
+  margin: 0 auto;
+  padding: 1rem 0;
+}
+
+/* ---------- Autorisation de l'auteur (ne pas modifier) ---------- */
+.authGrid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  margin-top: 0;
+}
+
+.letterCard {
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  padding: 1.75rem 2rem;
+}
+
+.letterMeta {
+  font-family: var(--auth-font-stamp);
+  font-size: 0.78rem;
+  color: var(--ifm-color-emphasis-700);
+  margin: 0;
+}
+
+.stamp {
+  width: 128px;
+  height: 128px;
+  flex-shrink: 0;
+  border: 3px double var(--auth-wine);
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  transform: rotate(-9deg);
+  color: var(--auth-wine);
+  text-align: center;
+  font-family: var(--auth-font-stamp);
+  text-transform: uppercase;
+  line-height: 1.3;
+  opacity: 0.85;
+}
+
+.stamp span {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  padding: 0 0.6rem;
+}
+
+.stamp .stampYear {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-top: 0.2rem;
+}
+
+@media (max-width: 640px) {
+  .authGrid {
+    grid-template-columns: 1fr;
+  }
+  .stamp {
+    justify-self: start;
+  }
+}
+
+.features {
+  display: flex;
+  align-items: center;
+  padding: 1rem 0;
+  width: 100%;
 }

@@ -132,6 +132,30 @@
   color: #7A4AC9;
 }
 
+:root {
+  --color-vie: #d6334d;          /* carmin */
+  --color-endurance: #0e9384;   /* sarcelle */
+  --color-mana: #0e7fc9;        /* azur électrique */
+}
+
+[data-theme='dark'] {
+  --color-vie: #ff6b81;
+  --color-endurance: #2dd4bf;
+  --color-essence: #4fc3f7;
+}
+
+.points-vie {
+  color: var(--color-vie);
+}
+
+.points-endurance {
+  color: var(--color-endurance);
+}
+
+.points-essence {
+  color: var(--color-essence);
+}
+
 /* Mixte Qualité + Métaphysique — dégradé vert → violet */
 .points-mixte {
   background: linear-gradient(to right, #5A9E6F, #7A4AC9);

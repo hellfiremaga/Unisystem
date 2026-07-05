@@ -114,17 +114,22 @@ const config = {
             label: 'Règles',
           },
           {
+            to: '/docs/Glossaire',
+            position: 'left',
+            label: 'Glossaire',
+          },
+          {
             type: 'docSidebar',
             sidebarId: 'sidebarCongregations',
-            position: 'left',
+            position: 'right',
             label: 'Congrégations',
           },
           /*{to: '/blog', label: 'Blog', position: 'left'},*/
           {
             type: 'docSidebar',
-            label: 'MJ',
             sidebarId: 'sidebarMJ',
             position: 'right',
+            label: 'MJ',
           }
           /*{
             href: 'https://github.com/facebook/docusaurus',
