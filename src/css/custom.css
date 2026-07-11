@@ -207,3 +207,59 @@
   font-style: italic;
   margin-top: 1em;
 }
+
+/* ============================================
+   5. Images larges (pleine largeur ou 80%)
+   sans texte à côté, ratio préservé
+<img
+  src="/Unisystem/img/Witchcraft/22.png"
+  alt="Rituel"
+  className="img-full"
+  style={{ '--img-width': '40%' }}
+/>
+   ============================================ */
+.img-full {
+  display: block;
+  height: auto;                 /* préserve le ratio */
+  width: var(--img-width, 100%);
+  max-width: 100%;              /* jamais plus large que le conteneur */
+  margin: 2rem auto;            /* centrée, espace vertical */
+}
+
+/* ============================================
+   Images verticales avec texte autour
+   largeur pilotée par --img-width
+<img
+  src="/Unisystem/img/Witchcraft/23.png"
+  alt="Rituel"
+  className="img-float right"
+  style={{ '--img-width': '250px' }}
+/>
+   ============================================ */
+.img-float {
+  height: auto;
+  margin: 0.25rem 0 1rem 1.5rem;
+  width: var(--img-width, 300px);
+}
+
+.img-float.left {
+  float: left;
+  margin: 0.25rem 1.5rem 1rem 0;
+}
+
+.img-float.right {
+  float: right;
+  margin: 0.25rem 0 1rem 1.5rem;
+}
+
+.clear-float {
+  clear: both;
+}
+
+@media (max-width: 768px) {
+  .img-float {
+    float: none;
+    width: 100% !important;
+    margin: 1rem 0;
+  }
+}

@@ -1,0 +1,352 @@
+/*
+ * FichePerso — mise en page purement visuelle d'une feuille de personnage
+ * WitchCraft. Toutes les couleurs viennent des variables Infima de
+ * Docusaurus (--ifm-*), donc le composant suit automatiquement le thème
+ * clair / sombre du site, sans aucune couleur codée en dur.
+ *
+ * Optionnel : pour se rapprocher de la police "gothique" du livre original,
+ * importez une police type UnifrakturCook / Cinzel Decorative dans
+ * docusaurus.config.js (stylesheets) et remplacez la valeur de
+ * --fiche-font-titre ci-dessous. Sans cet import, un fallback en
+ * petites capitales espacées est utilisé (aucune dépendance externe).
+ */
+
+.fiche {
+  --fiche-font-titre: 'Cinzel Decorative', 'Papyrus', var(--ifm-font-family-base);
+  --fiche-border: var(--ifm-color-emphasis-500);
+  --fiche-border-soft: var(--ifm-color-emphasis-300);
+  --fiche-bg: var(--ifm-background-surface-color, var(--ifm-background-color));
+  --fiche-bg-champ: var(--ifm-color-emphasis-100);
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 760px;
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--fiche-border-soft);
+  border-radius: 4px;
+  background: var(--fiche-bg);
+  color: var(--ifm-font-color-base);
+  font-size: 0.85rem;
+}
+
+/* ---------- cadre orné (coins à l'ancienne) ---------- */
+
+.cadreOrne {
+  position: relative;
+  border: 1px solid var(--fiche-border);
+  border-radius: 2px;
+  padding: 0.6rem;
+}
+
+.coin {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--fiche-border);
+  background: var(--fiche-bg);
+}
+.coinHG { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+.coinHD { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+.coinBG { bottom: -1px; left: -1px; border-right: none; border-top: none; }
+.coinBD { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+/* ---------- ligne du haut : pentacle / identité / canalisation / type ---------- */
+
+.ligneHaut {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.pentacleBox {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+}
+
+.pentacleSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.pentacleWrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pentacleImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Claire par défaut, sombre cachée ; on inverse quand Docusaurus passe
+   en thème sombre (attribut data-theme="dark" sur <html>). */
+.pentacleImgSombre {
+  display: none;
+}
+
+:global(html[data-theme='dark']) .pentacleImgClair {
+  display: none;
+}
+
+:global(html[data-theme='dark']) .pentacleImgSombre {
+  display: block;
+}
+
+.identiteBox {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.champLigne {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.champLabel {
+  flex: 0 0 auto;
+  font-family: var(--fiche-font-titre);
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-700);
+  min-width: 5.5rem;
+}
+
+.champValeur {
+  flex: 1 1 auto;
+  border-bottom: 1px solid var(--fiche-border-soft);
+  padding: 0.05rem 0.3rem;
+  min-height: 1.1em;
+}
+
+.canalisationBox {
+  flex: 0 0 auto;
+  width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.3rem;
+}
+
+.canalisationTitre {
+  font-family: var(--fiche-font-titre);
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  font-size: 0.7rem;
+  line-height: 1.15;
+}
+
+.canalisationValeur {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* Le mot (ex. "Gifted") se lit de haut en bas, dans l'ordre normal des
+   lettres ; seule chaque lettre est individuellement pivotée à 90°
+   dans le sens antihoraire (comme sur la fiche originale), plutôt que
+   d'utiliser un writing-mode vertical qui inverserait le sens de
+   lecture. */
+.typeVertical {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.15rem;
+}
+
+.typeVertical span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 9px;
+  flex: 0 0 auto;
+  transform: rotate(90deg);
+  transform-origin: center;
+  font-family: var(--fiche-font-titre);
+  font-size: 1rem;
+  letter-spacing: 0;
+  color: var(--ifm-color-emphasis-700);
+  -webkit-font-smoothing: antialiased;
+  white-space: pre;
+}
+
+/* ---------- character points ---------- */
+
+.pointsBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+}
+
+.pointsLabel {
+  font-family: var(--fiche-font-titre);
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.pointsChamp {
+  min-width: 2.6rem;
+  min-height: 1.1em;
+  padding: 0.1rem 0.4rem;
+  border-bottom: 1px solid var(--fiche-border-soft);
+  text-align: center;
+}
+
+/* ---------- attributs ---------- */
+
+.ligneAttributs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.titreSection {
+  font-family: var(--fiche-font-titre);
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  font-size: 0.95rem;
+  margin: 0 0 0.5rem 0;
+  text-align: center;
+}
+
+.grilleAttributs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem 0.8rem;
+}
+
+/* Attributs secondaires : une seule colonne, comme sur la fiche originale. */
+.grilleAttributsSecondaire {
+  grid-template-columns: 1fr;
+}
+
+.attributItem {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  border-bottom: 1px dotted var(--fiche-border-soft);
+  padding: 0.1rem 0.1rem;
+}
+
+.attributNom {
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.attributValeur {
+  font-weight: 700;
+  min-width: 1.4em;
+  text-align: right;
+}
+
+/* ---------- qualités / défauts / compétences / pouvoirs ---------- */
+
+.ligneListes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.colonneListe {
+  border: 1px solid var(--fiche-border-soft);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.enteteListe {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.3rem 0.6rem;
+  background: var(--fiche-bg-champ);
+  border-bottom: 1px solid var(--fiche-border-soft);
+}
+
+.titreListe {
+  font-family: var(--fiche-font-titre);
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  font-size: 0.9rem;
+}
+
+.sousTitreListe {
+  font-size: 0.7rem;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.ligneListe {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  border-bottom: 1px solid var(--fiche-border-soft);
+}
+.ligneListe:last-child {
+  border-bottom: none;
+}
+
+.ligneNom {
+  min-width: 0;
+}
+
+.ligneValeur {
+  flex: 0 0 auto;
+  font-weight: 600;
+  min-width: 1.6em;
+  text-align: right;
+}
+
+/* Ligne vide (ex. <Pouvoir/> sans props) : un peu plus haute qu'une
+   ligne normale, pour servir d'emplacement vierge à remplir à la main. */
+.ligneListeBlanc {
+  min-height: 1.6rem;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 620px) {
+  .ligneHaut {
+    flex-wrap: wrap;
+  }
+  .pentacleBox {
+    order: 1;
+  }
+  .identiteBox {
+    order: 2;
+    flex: 1 1 100%;
+  }
+  .canalisationBox {
+    order: 3;
+  }
+  .typeVertical {
+    display: none;
+  }
+  .ligneAttributs,
+  .ligneListes {
+    grid-template-columns: 1fr;
+  }
+}

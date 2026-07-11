@@ -1,0 +1,8 @@
+label: "Métaphysique"
+position: 80
+link:
+  type: generated-index
+  title: Métaphysique
+  description: Description de toute la métaphysique.
+collapsed: true
+collapsible: true
