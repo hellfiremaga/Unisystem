@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
-import { categories, firstNames, surnames } from "@site/src/data/npcNames";
-import styles from "./styles.module.css"; 
+import { categories, firstNames, surnames } from "../../src/data/npcNames";
+import styles from "./styles.module.css";
 
 const GENDER_OPTIONS = [
   { id: "any", label: "Peu importe" },
