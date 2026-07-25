@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { categories, firstNames, surnames } from "../../data/npcNames";
+import { categories, firstNames, surnames } from "@site/src/data/npcNames";
 import styles from "./styles.module.css";
 
 const GENDER_OPTIONS = [
