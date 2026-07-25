@@ -1,0 +1,1170 @@
+---
+id: Ecran
+title: Synthèse - Écran
+description: Synthèse de l'écran du MJ
+slug: /SyntheseEcran
+sidebar_label: Synthèse - Écran
+sidebar_position: 90
+---
+
+import Sources from '@site/src/components/Sources';
+import Source from '@site/src/components/Source';
+import Link from '@docusaurus/Link';
+
+## Table des résultats
+
+[Table des résultats](./RegleChance#table-resultats)
+
+:::warning[rappel]
+
+Le niveau de succès des épreuves artistiques ne peuvent dépasser le niveau de compétence de l'artiste.
+
+:::
+
+<table>
+  <thead>
+    <tr>
+      <th>Résultat au jet</th>
+      <th>Niveau de succès</th>
+      <th>Bonus au prochain jet social</th>
+      <th>Gain de temps sur une tâche complexe</th>
+      <th>Dégâts en combat</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>9-10</td>
+      <td>1</td>
+      <td>+0</td>
+      <td>0%</td>
+      <td>Normaux</td>
+    </tr>
+    <tr>
+      <td>11-12</td>
+      <td>2</td>
+      <td>+1</td>
+      <td>10%</td>
+      <td>Normaux</td>
+    </tr>
+    <tr>
+      <td>13-14</td>
+      <td>3</td>
+      <td>+2</td>
+      <td>25%</td>
+      <td>Normaux</td>
+    </tr>
+    <tr>
+      <td>15-16</td>
+      <td>4</td>
+      <td>+3</td>
+      <td>50%</td>
+      <td>+1 avant le multiplicateur</td>
+    </tr>
+    <tr>
+      <td>17-20</td>
+      <td>5</td>
+      <td>+4</td>
+      <td>50%</td>
+      <td>+2 avant le multiplicateur</td>
+    </tr>
+    <tr>
+      <td>21-23</td>
+      <td>6</td>
+      <td>+5</td>
+      <td>50%</td>
+      <td>+3 avant le multiplicateur</td>
+    </tr>
+    <tr>
+      <td>24+</td>
+      <td>6 + 1 pour chaque 3 points au dessus de 23</td>
+      <td>+5 + 1 pour chaque 3 points au dessus de 23</td>
+      <td>50%</td>
+      <td>+3 avant le multiplicateur, + 1 pour chaque 3 points au dessus de 23</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+## Test de survie
+
+constitution + volonté
+
+Si PV < 5 => pénalité -1 à -5
+Si PV < 0 => Test de conscience (-1 / PV sous 0)
+Si PV < -10 => Test de survie (-1 / 10 PV sous 0 arrondi à l'inférieur)
+test de survie à chaque minute jusqu'à stabilisation (-1 cumulatif)
+
+Si PEnd < 5 => pénalité de -2
+Si PEnd < 0 => Test de conscience (-1 / 5 PEnd sous 0)
+
+Si PEss < moitié => pénalité de -1 mental
+Si PEss < 1 => pénalité de -3 + Test volonté difficile (-1 / 5 PEss sous 0) (si raté, attribut mental -1 temporaire __ou__ Défaut mental à 2)
+Si PEss < -30 => Test de survie (-1 / 10 PEss sous -30)
+
+---
+
+## Table de peur
+
+[Table de peur](./ReglePeur#table-peur)
+
+**Calcul de la peur :** D10 - Volonté + Pénalité peur inversée
+
+<table>
+  <thead>
+    <tr>
+      <th>Résultat au jet</th>
+      <th>Niveau de succès</th>
+      <th>Effets</th>
+      <th>Description</th>
+      <th>Essence perdue</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>9-10</td>
+      <td>1</td>
+      <td>Tremblements</td>
+      <td>Toutes les actions du personnage ont une pénalité de -2 pour les 2 prochains tours</td>
+      <td>1 point</td>
+    </tr>
+    <tr>
+      <td>11-12</td>
+      <td>2</td>
+      <td>Fuite</td>
+      <td>La victime s'enfuit en hurlant durant 1 tour. Si elle est coincée, elle peut combattre et agir de façon plus rationnelle</td>
+      <td>2 points</td>
+    </tr>
+    <tr>
+      <td>13-14</td>
+      <td>3</td>
+      <td>Réaction physique</td>
+      <td>La peur cause une réaction physique salissante (avec souvent des fonctions corporelles que nous vous laissons imaginer). Non seulement c'est embarrassant mais cela implique une pénalité de -1 à toutes les actions pendant D4 (2) tours.</td>
+      <td>D4 (2) points</td>
+    </tr>
+    <tr>
+      <td>15-16</td>
+      <td>4</td>
+      <td>Paralysie</td>
+      <td>Le personnage ne peut pas bouger pendant D4 (2) tours. Seule l'intervention des autres personnages lui permettra d'agir (en le secouant, le giflant ou le forçant à bouger)</td>
+      <td>D6 (3) points</td>
+    </tr>
+    <tr>
+      <td>17-20</td>
+      <td>5</td>
+      <td>Évanouissement</td>
+      <td>Le choc et la peur ont été si forts que le personnage s'évanouit. Un test difficile de constitution est demandé pour reprendre conscience. Il peut être tenté toutes les minutes ou chaque fois que quelqu'un essaie de réveiller le personnage</td>
+      <td>D10 x 4 (20) points d'endurance<br/>D8 (4) points d'essence</td>
+    </tr>
+    <tr>
+      <td>21-23</td>
+      <td>6</td>
+      <td>Hystérie totale</td>
+      <td>Le personnage crie, balbutie et est complètement inutile pendant D8 (4) tours</td>
+      <td>D10 (5) points</td>
+    </tr>
+    <tr>
+      <td>24+</td>
+      <td>6 + 1 pour chaque 3 points au dessus de 23</td>
+      <td>Encore pire</td>
+      <td>Les résultats sont laissés à l'imagination du MJ. Ils peuvent comprendre l'automutilation, des effets qui peuvent menacer la vie comme un arrêt cardiaque ou un coma, une folie durant plusieurs heures, ou pire...</td>
+      <td>Plus encore</td>
+    </tr>
+  </tbody>
+</table>
+
+### Table alternative
+
+**Calcul de la peur :** D10 - Volonté + Pénalité peur inversée
+
+<table>
+  <thead>
+    <tr>
+      <th>Niveau de succès</th>
+      <th>Essence perdue</th>
+      <th>Combat</th>
+      <th>Fuite</th>
+      <th>Sidération</th>
+      <th>Obéissance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1 (9-10)</td>
+      <td>1 point</td>
+      <td>Posture agressive et provocations, +2 aux jets d'attaque mais ne peut plus se défendre pendant 2 tours »</td>
+      <td>Recul instinctif, test simple de volonté pour résister, -2 à toutes actions pendant 2 tours si raté</td>
+      <td>Tremblements incontrôlables, -2 aux jets pendant 2 tours</td>
+      <td>Obéit à la première injonction de la menace, test simple de volonté -2 pour y résister</td>
+    </tr>
+    <tr>
+      <td>2 (11-12)</td>
+      <td>2 points</td>
+      <td>Rage aveugle : attaque tout ce qui bouge (allié comme ennemi) pendant 1 tour</td>
+      <td>Fuite hurlante 1 tour (peut combattre si coincé)</td>
+      <td>Statue de pierre : ne peut qu'observer 1 tour</td>
+      <td>Se prosterne, supplie et obéit pendant 1 tour</td>
+    </tr>
+    <tr>
+      <td>3 (13-14)</td>
+      <td>D4 (2) points</td>
+      <td>Accès de rage impuissante : frappe le sol, un mur ou lui-même, se blesse légèrement en serrant les poings ou son arme trop fort ; -1 à toutes actions pendant D4 tours</td>
+      <td>Nausée, vomissement, se blesse en trébuchant sur les obstacles ou alliés, -1 pendant D4 tours</td>
+      <td>Immobile, réaction physique salissante, -1 pendant D4 tours</td>
+      <td>Tremblements incontrôlables de la voix, promesses et négociations désespérées et incohérentes, impossible d'attaquer pendant D4 tours</td>
+    </tr>
+    <tr>
+      <td>4 (15-16)</td>
+      <td>D6 (3) points</td>
+      <td>Frappe dans le vide en hurlant, brise tout objet à sa portée (mobilier, décor, objets tenus), incapable de porter une attaque ciblée pendant D4 tours</td>
+      <td>Fuite éperdue pendant D4 tours</td>
+      <td>Paralysie totale ou répétition obsessionnelle d'un geste ou d'un mot, D4 tours</td>
+      <td>Effondrement soumis : pleure, supplie, est incapable d'agir sans ordre, D4 tours</td>
+    </tr>
+    <tr>
+      <td>5 (17-20)</td>
+      <td>D8 (4) points</td>
+      <td>Automutilation grave : se griffe, se mord jusqu'au sang, se cogne. 1 point de dégat par tour pendant D8 tours</td>
+      <td>Fuite hystérique, incapable de s'arrêter, D8 tours</td>
+      <td>Évanouissement sur place (voir [table de la peur](#table-peur))</td>
+      <td>Crise de panique paralysante avec hyperventilation, reste conscient mais inutilisable pendant D8 tours</td>
+    </tr>
+    <tr>
+      <td>6 (21-23)</td>
+      <td>D10 (5) points</td>
+      <td>Rage aveugle et amnésique : combat sans retenue ni discernement pendant D8 tours, ne distingue plus alliés et ennemis, ne peut faire aucun mouvement de défense, ne se souviendra de rien ensuite</td>
+      <td>Court jusqu'à s'effondrer d'épuisement</td>
+      <td>Mutisme catatonique : prostré, silencieux, regard vide, ne réagit à aucun stimulus extérieur pendant D8 tours</td>
+      <td>Dissociation sévère : agit comme un automate, obéit à des ordres simples mais n'a plus conscience de ses actes pendant D8 tours</td>
+    </tr>
+  </tbody>
+</table>
+
+A partir du cinquième niveau de succès, les effets deviennent très traumatisants pour le personnage qui recevra un défaut mental au choix du MJ sans bénéficier d'aucun bonus.
+
+---
+
+## Modificateurs aux épreuves et tests
+
+[Modificateurs aux épreuves et tests](./RegleChance#modificateurs)
+
+Initiative = D10 + Dextérité
+
+Métaphysique > Armes à distance > Corps à corps
+
+<table>
+  <thead>
+    <tr>
+      <th>Difficulté</th>
+      <th>Modificateur</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Routine</td>
+      <td>Pas de jet à moins d'une circonstance inhabituelle<br/>(traiter alors comme facile)</td>
+    </tr>
+    <tr>
+      <td>Facile</td>
+      <td>+5 ou plus</td>
+    </tr>
+    <tr>
+      <td>Modéré</td>
+      <td>+3 à +4</td>
+    </tr>
+    <tr>
+      <td>Moyen</td>
+      <td>+1 à +2</td>
+    </tr>
+    <tr>
+      <td>Éprouvant<br/>(inclut la plupart des jets de combat)</td>
+      <td>pas de modificateur</td>
+    </tr>
+    <tr>
+      <td>Difficile</td>
+      <td>-1 à -2</td>
+    </tr>
+    <tr>
+      <td>Très difficile</td>
+      <td>-3 à -5</td>
+    </tr>
+    <tr>
+      <td>Héroïque</td>
+      <td>-6 à -9</td>
+    </tr>
+    <tr>
+      <td>Presque impossible</td>
+      <td>-10 ou pire</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+## Table du role de la chance
+
+[Table du role de la chance](./RegleChance#role-chance)
+
+<table>
+  <thead>
+    <tr>
+      <th>Jet après le premier</th>
+      <th>Règle du 10</th>
+      <th>Règle du 1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>0</td>
+      <td>-5, relance</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>0</td>
+      <td>-4, relance</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>0</td>
+      <td>-3</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>0</td>
+      <td>-2</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>0</td>
+      <td>-1</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>+1</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>+2</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>+3</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>+4, relance</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>+5, relance</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+## Table des armures 
+
+[Table des armures](./RegleArmeArmure#table-armure)
+
+<table>
+  <thead>
+    <tr>
+      <th>Type d'armure</th>
+      <th>Valeur d'armure</th>
+      <th>Valeur d'encombrement</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Vêtements rembourrés / matelassés</td>
+      <td>D4 - 1 (1)</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>Veste en cuir</td>
+      <td>D4 (2)</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>Armure en cuir*</td>
+      <td>D6 + 1 (4)</td>
+      <td>Légère (-1)</td>
+    </tr>
+    <tr>
+      <td>Cotte de mailles*</td>
+      <td>D6 + 6 (9)</td>
+      <td>Moyenne (-2)</td>
+    </tr>
+    <tr>
+      <td>Armure de plaques et de mailles*</td>
+      <td>(D8 x 2) + 8 (16)</td>
+      <td>Lourde (-3)</td>
+    </tr>
+    <tr>
+      <td>Armure de plaques*</td>
+      <td>(D8 x 3) + 8 (20)</td>
+      <td>Très lourde (-5)</td>
+    </tr>
+    <tr>
+      <td>Armure de classe I**</td>
+      <td>D6 + 7 (10)</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>Armure de classe IIa**</td>
+      <td>(D6 x 2) + 9 (15)</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>Armure de classe II**</td>
+      <td>(D6 x 2) + 14 (20)</td>
+      <td>Légère (-1)</td>
+    </tr>
+    <tr>
+      <td>Armure de classe IIIa**</td>
+      <td>(D8 x 2) + 17 (25)</td>
+      <td>Moyenne (-2)</td>
+    </tr>
+    <tr>
+      <td>Armure de classe III**</td>
+      <td>(D8 x 3) + 18 (30)</td>
+      <td>Moyenne (-2)</td>
+    </tr>
+    <tr>
+      <td>Armure de classe IV**</td>
+      <td>(D8 x 5) + 20 (40)</td>
+      <td>Moyenne (-2)</td>
+    </tr>
+  </tbody>
+</table>
+
+\* Les armures anciennes (comme la cotte de mailles et l'armure de plaques) sont très rares en dehors d'événements de reconstitution historique (type Society for Creative Anachronism). De plus, les armures anciennes ne sont pas conçues pour stopper les balles à haute vitesse. Lorsque vous utilisez une armure ancienne, divisez la VA par 2 lorsqu'elle est touchée par des balles (par 3 lorsqu'elle est touchée par de vraies balles perforantes), et ne doublez pas la VA lorsqu'elle est touchée par des balles à pointe creuse.
+
+\*\* Les gilets « pare-balles » modernes sont faits de Kevlar et de matériaux composites. Les armures de classe III et IV comprennent du Kevlar rigide et des plaques d'acier pour une protection maximale (l'armure de classe IV est théoriquement capable de stopper des munitions perforantes de calibre .308). L'armure corporelle de l'armée américaine est de classe IV pour les unités de combat (tronc), avec un casque de classe III. Les équipes d'assaut du SWAT et du FBI (ainsi que les hommes en noir du Cartel) disposent d'une armure corporelle, de casques et de protections pour les membres de classe III ou IV. Les civils auront du mal à obtenir quoi que ce soit de plus lourd qu'un gilet de classe IIIa (tout ce qui dépasse ce niveau est difficile à dissimuler, et les autorités enquêteront certainement sur les personnes qui achètent des armures de combat lourdes).
+
+---
+
+## Valeur d'armure et capacité de dégâts des objets communs
+
+[Valeur d'armure et capacité de dégâts des objets communs](./RegleArmeArmure#table-objet)
+
+<table>
+  <thead>
+    <tr>
+      <th>Objet</th>
+      <th>Valeur d'armure</th>
+      <th>Capacité de dégâts</th>
+      <th>Valeur de barrière</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Verre de vin</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Bouteille en verre</td>
+      <td>1</td>
+      <td>5</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Fenêtre</td>
+      <td>1</td>
+      <td>3-5</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>Commode</td>
+      <td>3</td>
+      <td>5-10</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>Bureau</td>
+      <td>5</td>
+      <td>30</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>Ordinateur</td>
+      <td>4</td>
+      <td>10-20</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>Porte</td>
+      <td>5</td>
+      <td>30</td>
+      <td>10-12</td>
+    </tr>
+    <tr>
+      <td>Porte verrouillée</td>
+      <td>6-8</td>
+      <td>10-20</td>
+      <td>/</td>
+    </tr>
+    <tr>
+      <td>Porte renforcée</td>
+      <td>10-15</td>
+      <td>40-60</td>
+      <td>20-30</td>
+    </tr>
+    <tr>
+      <td>Porte renforcée verrouillée</td>
+      <td>20-25</td>
+      <td>30-50</td>
+      <td>/</td>
+    </tr>
+    <tr>
+      <td>Mur en bois</td>
+      <td>5 + 1 par 2.5 centimètre</td>
+      <td>20 par 2.5 centimètre</td>
+      <td>8 + 1 par 2.5 centimètre</td>
+    </tr>
+    <tr>
+      <td>Mur en brique</td>
+      <td>9 + 1 par 2.5 centimètre</td>
+      <td>30 par 2.5 centimètre</td>
+      <td>12 + 2 par 2.5 centimètre</td>
+    </tr>
+    <tr>
+      <td>Mur en béton</td>
+      <td>18 + 2 par 2.5 centimètre</td>
+      <td>50 par 2.5 centimètre</td>
+      <td>20 + 5 par 2.5 centimètre</td>
+    </tr>
+    <tr>
+      <td>Mur en béton armé</td>
+      <td>20 + 5 par 2.5 centimètre</td>
+      <td>75 par 2.5 centimètre</td>
+      <td>50 + 10 par 2.5 centimètre</td>
+    </tr>
+    <tr>
+      <td>Mur en fer</td>
+      <td>30 + 5 par 2.5 centimètre</td>
+      <td>100 par 2.5 centimètre</td>
+      <td>60 + 20 par 2.5 centimètre</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+## Table pour viser une partie spécifique du corps
+
+[Table pour viser une partie spécifique du corps](/RegleDegats#viser-corps)
+
+<table>
+  <thead>
+    <tr>
+      <th>Zone touchée</th>
+      <th>Malus au jet d'attaque</th>
+      <th>Effets</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Tête</td>
+      <td>-4</td>
+      <td>Contondants x 2<br/>Tranchant/Perforant x 3<br/>Dommage en points d'endurance x 4<br/>Balles : multiplicateur de dégâts +2</td>
+    </tr>
+    <tr>
+      <td>Cou</td>
+      <td>-5</td>
+      <td>Contondants x 2<br/>Tranchant/Perforant x 4<br/>Balles : multiplicateur de dégâts +1<br/>Une attaque tranchante à cet endroit qui fait assez de dégâts pour tuer entraîne une décapitation</td>
+    </tr>
+    <tr>
+      <td>Bras<br/>Jambe</td>
+      <td>-2</td>
+      <td>Les dégâts au-delà de 1/3 du total de points de vie rendent le membre infirme. Les dégâts supplémentaires sont perdus</td>
+    </tr>
+    <tr>
+      <td>Main<br/>Poignet<br/>Pied<br/>Cheville</td>
+      <td>-3</td>
+      <td>Les dégâts au-delà de 1/4 du total de points de vie rendent le membre infirme. Les dégâts supplémentaires sont perdus</td>
+    </tr>
+    <tr>
+      <td>Points vitaux (cœur, reins, foie)</td>
+      <td>-2</td>
+      <td>Contondants x 2<br/>Tranchant/Perforant x 3<br/>Balles : multiplicateur de dégâts +1</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+## Étapes d'un tour
+
+:::note[Étapes d'un tour]
+1. **Intentions :** Le MJ demande à chaque joueur ce que son personnage a l'intention de faire durant le tour suivant.
+
+2. **Initiative :** Le MJ détermine qui va attaquer en premier, ou décide de laisser le hasard le déterminer
+
+3. **Performance :** L'attaque, la défense, ainsi que les tests et épreuves hors combat sont effectués, en commençant par le personnage à la plus haute initiative.
+
+4. **Dégâts :** Tout dommage infligé par les résultats de l'étape précédente est appliqué à la ou les cibles (cela peut achever le combat).
+
+5. **Recommencer :** Les épreuves suivantes sont résolues et les dégâts infligés jusqu'à ce que tous les personnages aient eu une chance d'agir dans le tour.
+
+6. **Fin :** Le tour s'achève et le processus reprend à la première étape.
+:::
+
+---
+
+## Table des armes de corps à corps
+
+[Table des armes de corps à corps](./RegleArmeArmure#table-armes-cac)
+
+<table>
+  <thead>
+    <tr>
+      <th>Type d'arme</th>
+      <th>Dégâts</th>
+      <th>VE</th>
+      <th>Coût</th>
+      <th>Type</th>
+      <th>Dissimulation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Poing</td>
+      <td>D4 (2) x For</td>
+      <td>/</td>
+      <td>/</td>
+      <td>C</td>
+      <td>/</td>
+    </tr>
+    <tr>
+      <td>Pied</td>
+      <td>D4 (2) x (For + 1)</td>
+      <td>/</td>
+      <td>/</td>
+      <td>C</td>
+      <td>/</td>
+    </tr>
+
+    <tr>
+      <td>Poing américain</td>
+      <td>D6 (3) x (For + 1)</td>
+      <td>/</td>
+      <td>10$</td>
+      <td>C</td>
+      <td>Poche</td>
+    </tr>
+    <tr>
+      <td>Chaînes</td>
+      <td>D8 (4) x For</td>
+      <td>2</td>
+      <td>/</td>
+      <td>C</td>
+      <td>Poche</td>
+    </tr>
+    <tr>
+      <td>Petite massue<br/>Bâton</td>
+      <td>D6 (3) x (For - 1)</td>
+      <td>1</td>
+      <td>10$</td>
+      <td>C</td>
+      <td>Poche</td>
+    </tr>
+    <tr>
+      <td>Matraque de policier<br/>Grand bâton</td>
+      <td>D6 (3) x For</td>
+      <td>1</td>
+      <td>20$</td>
+      <td>C</td>
+      <td>Veste</td>
+    </tr>
+    <tr>
+      <td>Bâton (coup court)</td>
+      <td>D6 (3) x For</td>
+      <td>2</td>
+      <td>150$</td>
+      <td>C</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Bâton (balayage)</td>
+      <td>D8 (4) x (For + 1)</td>
+      <td/>
+      <td/>
+      <td>C2</td>
+      <td/>
+    </tr>
+    <tr>
+      <td>Batte de baseball<br/>Grande massue<br/>Tuyau<br/>Chaise</td>
+      <td>D8 (4) x For</td>
+      <td>1</td>
+      <td>50$</td>
+      <td>C&</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Petite masse<br/>Marteau</td>
+      <td>D8 (4) x For</td>
+      <td>1</td>
+      <td>100$</td>
+      <td>C</td>
+      <td>Veste</td>
+    </tr>
+    <tr>
+      <td>Masse</td>
+      <td>D10 (5) x For</td>
+      <td>2</td>
+      <td>200$</td>
+      <td>C&</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Grande masse</td>
+      <td>D12 (6) x (For + 1)</td>
+      <td>3</td>
+      <td>300$</td>
+      <td>C2</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>Petit couteau</td>
+      <td>D4 (2) x (For - 1)</td>
+      <td>1</td>
+      <td>20$</td>
+      <td>T</td>
+      <td>Poche</td>
+    </tr>
+    <tr>
+      <td>Couteau</td>
+      <td>D4 (2) x For</td>
+      <td>1</td>
+      <td>50$</td>
+      <td>T</td>
+      <td>Veste</td>
+    </tr>
+    <tr>
+      <td>Épée courte<br/>Grand couteau</td>
+      <td>D6 (3) x For</td>
+      <td>1</td>
+      <td>100$</td>
+      <td>T</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Fleuret</td>
+      <td>D6 (3) x For</td>
+      <td>1</td>
+      <td>150$</td>
+      <td>T</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Rapière (tranchant)</td>
+      <td>D6 (3) x For</td>
+      <td>1</td>
+      <td>300$</td>
+      <td>T&</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Rapière (estoc)</td>
+      <td>D8 (4) x For</td>
+      <td/>
+      <td/>
+      <td/>
+      <td/>
+    </tr>
+    <tr>
+      <td>Katana</td>
+      <td>D10 (5) x For</td>
+      <td>1</td>
+      <td>1000$</td>
+      <td>T&</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Épée large</td>
+      <td>D8 (4) x For</td>
+      <td>2</td>
+      <td>300$</td>
+      <td>T&</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Épée bâtarde</td>
+      <td>D10 (5) x For</td>
+      <td>2</td>
+      <td>400$</td>
+      <td>T&</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Épée longue</td>
+      <td>D12 (6) x (For + 1)</td>
+      <td>4</td>
+      <td>500$</td>
+      <td>T2</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>Hache à bois<br/>Hache de pompier</td>
+      <td>D8 (4) x For</td>
+      <td>1</td>
+      <td>50$</td>
+      <td>T&</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Hache de bataille</td>
+      <td>(D8 + 1) (5) x For</td>
+      <td>2</td>
+      <td>200$</td>
+      <td>T&</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Grande hache</td>
+      <td>D12 (6) x (For + 1)</td>
+      <td>3</td>
+      <td>400$</td>
+      <td>T2</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>Lance</td>
+      <td>D6 (3) x For</td>
+      <td>2</td>
+      <td>300$</td>
+      <td>T&</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>Lance (charge)</td>
+      <td>D8 (4) x (For + 1)</td>
+      <td/>
+      <td/>
+      <td/>
+      <td/>
+    </tr>
+    <tr>
+      <td>Hallebarde</td>
+      <td>D12 (6) x (For + 2)</td>
+      <td>5</td>
+      <td>400$</td>
+      <td>T2</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>Bouteille cassée</td>
+      <td>(D4 - 1) (1) x For</td>
+      <td>/</td>
+      <td>/</td>
+      <td>T</td>
+      <td>Poche</td>
+    </tr>
+    <tr>
+      <td>Pelle</td>
+      <td>D8 (4) x For</td>
+      <td>1</td>
+      <td>10$</td>
+      <td>T&</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Tronçonneuse</td>
+      <td>D10 (5) x For</td>
+      <td>10</td>
+      <td>200$</td>
+      <td>T&</td>
+      <td>Aucune</td>
+    </tr>
+  </tbody>
+</table>
+
+C : Armes contendantes (pouvant faire des dégâts sur l'endurance, voir [mettre les gens K.O.](/RegleBlessure#mettre-KO))
+T : Armes tranchantes
+& : Ces armes peuvent être tenues à deux mains.
+2 : Ces armes doivent être tenues à deux mains (le bonus de dégâts est déjà pris en compte).
+
+---
+
+## Table des armes à distance
+
+[Table des armes à distance](./RegleArmeArmure#table-armes-distance)
+
+<table>
+  <thead>
+    <tr>
+      <th>Arme</th>
+      <th>Portée</th>
+      <th>Dégât</th>
+      <th>Capacité</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Pierre lancée</td>
+      <td>3/7/10/13/20</td>
+      <td>1 x For</td>
+      <td>/</td>
+    </tr>
+    <tr>
+      <td>Couteau lancé</td>
+      <td>3/5/8/10/13</td>
+      <td>D4 (2) x (For - 1)</td>
+      <td>/</td>
+    </tr>
+    <tr>
+      <td>Arc court</td>
+      <td>5/13/40/65/100</td>
+      <td>D6 (3) x For</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>Arc long/composite</td>
+      <td>10/30/50/100/200</td>
+      <td>D8 (4) x For</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>Pistolet</td>
+      <td>3/10/20/60/120</td>
+      <td/>
+      <td/>
+    </tr>
+    <tr>
+      <td>calibre .22</td>
+      <td/>
+      <td>D4 x 2 (4)</td>
+      <td>8-10</td>
+    </tr>
+    <tr>
+      <td>calibre .32</td>
+      <td/>
+      <td>D6 x 2 (6)</td>
+      <td>6-9</td>
+    </tr>
+    <tr>
+      <td>calibre .38</td>
+      <td/>
+      <td>D6 x 3 (9)</td>
+      <td>6-8</td>
+    </tr>
+    <tr>
+      <td>calibre 9mm</td>
+      <td/>
+      <td>D6 x 4 (12)</td>
+      <td>10-15</td>
+    </tr>
+    <tr>
+      <td>calibre 10mm</td>
+      <td/>
+      <td>D6 x 5 (15)</td>
+      <td>10-15</td>
+    </tr>
+    <tr>
+      <td>calibre .45</td>
+      <td/>
+      <td>D8 x 4 (16)</td>
+      <td>7-10</td>
+    </tr>
+    <tr>
+      <td>Pistolet à haute vélocité</td>
+      <td>4/15/30/90/180</td>
+      <td/>
+      <td/>
+    </tr>
+    <tr>
+      <td>.357 magnum</td>
+      <td/>
+      <td>D8 x 4 (16)</td>
+      <td>6-10</td>
+    </tr>
+    <tr>
+      <td>.44 magnum</td>
+      <td/>
+      <td>D6 x 6 (18)</td>
+      <td>6-10</td>
+    </tr>
+    <tr>
+      <td>Pistolet-mitrailleur</td>
+      <td>3/30/60/200/500</td>
+      <td/>
+      <td/>
+    </tr>
+    <tr>
+      <td>calibre 9mm</td>
+      <td/>
+      <td>D6 x 4 (12)</td>
+      <td>20-40</td>
+    </tr>
+    <tr>
+      <td>Fusil civil</td>
+      <td>10/50/150/600/2000</td>
+      <td/>
+      <td/>
+    </tr>
+    <tr>
+      <td>.22 LR</td>
+      <td/>
+      <td>D4 x 4 (8)</td>
+      <td>1-10</td>
+    </tr>
+    <tr>
+      <td>5.56 mm</td>
+      <td/>
+      <td>D8 x 4 (16)</td>
+      <td>1-30</td>
+    </tr>
+    <tr>
+      <td>.30-06</td>
+      <td/>
+      <td>D8 x 6 (24)</td>
+      <td>1-10</td>
+    </tr>
+    <tr>
+      <td>7.62 mm</td>
+      <td/>
+      <td>D8 x 5 (20)</td>
+      <td>1-30</td>
+    </tr>
+    <tr>
+      <td>Fusil de chasse (calibre 12)</td>
+      <td/>
+      <td/>
+      <td/>
+    </tr>
+    <tr>
+      <td>Plomb fin</td>
+      <td>10/30/50/100/200</td>
+      <td>D6 x 5 (15)</td>
+      <td>1-8</td>
+    </tr>
+    <tr>
+      <td>Chevrotine</td>
+      <td>10/30/50/100/200</td>
+      <td>D8 x 6 (24)</td>
+      <td>1-8</td>
+    </tr>
+    <tr>
+      <td>Balle</td>
+      <td>5/50/100/200/300</td>
+      <td>D8 x 5 (20)</td>
+      <td>1-8</td>
+    </tr>
+    <tr>
+      <td>Fusil d'assaut (totalement automatique)</td>
+      <td>10/50/150/600/2000</td>
+      <td/>
+      <td/>
+    </tr>
+    <tr>
+      <td>5.56 mm</td>
+      <td/>
+      <td>D8 x 4 (16)</td>
+      <td>20-30</td>
+    </tr>
+    <tr>
+      <td>7.62 mm</td>
+      <td/>
+      <td>D8 x 5 (20)</td>
+      <td>20-30</td>
+    </tr>
+    <tr>
+      <td>Fusil de sniper</td>
+      <td/>
+      <td/>
+      <td/>
+    </tr>
+    <tr>
+      <td>7.62 mm</td>
+      <td>15/75/225/900/2000</td>
+      <td>D8 x 5 (20)</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <td>calibre .50</td>
+      <td>15/75/250/1200/5000</td>
+      <td>D10 x 6 (30)</td>
+      <td>10</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+## Modificateur des combats à distance
+
+[Modificateurs des combats à distance](./RegleCombat#table-modificateurs-distance)
+
+<table>
+  <thead>
+    <tr>
+      <th>Portée</th>
+      <th>Effet</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A bout portant</td>
+      <td>+1 aux épreuves de combat<br/>+1 au multiplicateur de dégâts</td>
+    </tr>
+    <tr>
+      <td>Courte</td>
+      <td>/</td>
+    </tr>
+    <tr>
+      <td>Moyenne</td>
+      <td>-1 aux épreuves de combat</td>
+    </tr>
+    <tr>
+      <td>Longue</td>
+      <td>-3 aux épreuves de combat<br/>-1 au multiplicateur de dégâts</td>
+    </tr>
+    <tr>
+      <td>Extrême</td>
+      <td>-6 aux épreuves de combat<br/>-2 au multiplicateur de dégâts</td>
+    </tr>
+    <tr>
+      <td>Lunette de visée</td>
+      <td>+2 à +5 aux épreuves pour viser</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+## Modificateur des combats
+
+[Modificateurs des combats](./RegleCombat#table-modificateurs)
+
+<table>
+  <thead>
+    <tr>
+      <th>Éclairage</th>
+      <th>Effet</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Faible (allées sombre, lumière de bougie, lumière de la lune)</td>
+      <td>-1 aux épreuves de combat</td>
+    </tr>
+    <tr>
+      <td>Mauvais (nuit sans lune, sous-sol)</td>
+      <td>-4 aux épreuves de combat</td>
+    </tr>
+    <tr>
+      <td>Noir total</td>
+      <td>Utilisez un D10 sans modificateurs, seul un 9 ou 10 naturel pourra atteindre sa cible. Si le personnage réussit un test difficile de perception, il pourra ajouter chaque niveau de succès au prochain jet, tenant compte de l'usage des autres sens pour détecter la cible.</td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,925 @@
+---
+id: ArmeArmure
+title: Règles - Armes & Armures
+description: Description des armes & armures
+slug: /RegleArmeArmure
+sidebar_label: Armes & Armures
+sidebar_position: 60
+---
+
+import Sources from '@site/src/components/Sources';
+import Source from '@site/src/components/Source';
+import Link from '@docusaurus/Link';
+
+# Armes & Armures
+
+## Briser des choses  {/* #briser-chose */}
+
+On prétend que la race humaine (ou parfois, juste la civilisation occidentale) est douée pour deux choses : tuer des gens et casser des objets.
+
+En termes de jeu, tous les objets (portes, bouteilles, voitures, tanks...) ont une capacité de dégâts, une valeur d'armure et une valeur de barrière. La capacité de dégâts, c'est le nombre de points de dommage qu'il faut pour les détruire ou simplement les mettre hors d'usage. On peut résumer en disant que cela remplace, pour les objets, les points de vie pour les êtres vivants. La Valeur d'Armure (VA), c'est le montant de dégâts qui peut être absorbé par un objet sans qu'il prenne de dommage. La valeur barrière indique la protection qu'ils peuvent fournir à quelqu'un qui s'abriterait derrière. En effet, la valeur barrière agit comme une "armure" qu'une attaque doit traverser pour atteindre ce qui se trouve derrière l'objet.
+
+La capacité de dégâts et la valeur de barrière sont deux choses différentes. Par exemple, cela fait plus de dégâts de détruire totalement une porte que de tirer une balle à travers (et blesser quiconque se trouve derrière). En grande partie, la capacité de dégâts mesure combien il faut de dommage pour empêcher un objet de fonctionner, ou de faire un large trou à travers (un rayon d'un mètre dans le cas d'un mur).
+
+Généralement, le MJ devrait s'inquiéter seulement de la capacité de dégâts des objets, et uniquement lorsque le scénario l'exige réellement. Si des gens veulent détruire une simple vitre, ils devraient le faire sans avoir à déterminer les dégâts. D'un autre côté, si les personnages utilisent une hache pour défoncer une porte avant que le feu qui fait rage derrière eux ne dévore toute la maison dans laquelle ils sont piégés, quelques jets pour savoir combien de temps ils mettront à s'échapper, peuvent ajouter à la tension.
+
+*Par exemple, Lucas est un policier avec une force de 4 qui tente d'ouvrir la porte d'un coup de pied, comme à la télévision. Ses dégâts au coup de pied sont de D4 x 5 (10). Il fait une épreuve d'attaque (avec un bonus de +5, car la porte ne peut pas esquiver), et obtient un bonus de +2 aux dégâts. Le joueur fait un 3, ce qui donne un 5 avec le bonus, pour un total de 25 points. La serrure de la porte a une VA de 6 et une capacité de dégâts de 15, donc il la casse et la porte s'ouvre d'un seul coup. S'il avait tenté de faire sauter une serrure renforcée (VA 20, CD 30), non seulement il n'aurait pas enfoncé la porte, mais le MJ aurait été en droit de laisser Lucas encaisser les dégâts qu'il infligeait, lui brisant tous les os du pied !*
+
+*Un autre exemple, le criminel à l'intérieur voit Lucas par le judas et décide de tirer sur lui à travers la porte ! Il tire avec un .45 à bout portant (seulement la porte et deux mètres entre lui et Lucas). Les dégâts se montent à 32 points. La porte a une valeur de barrière de 12, donc 20 points passent et Lucas, qui ne porte pas d'armure, prend un total de 40 points de dégâts (les dommages causés par les balles sont doublés). Il tombe par terre, inconscient mais encore en vie. Si la porte n'avait pas été entre eux, il aurait encaissé un total de 64 points (32 points doublés), et il serait probablement mort. Bien sûr, si le criminel avait tiré dans une porte de 2,5 cm d'acier (VB 80), ce coup de feu aurait certainement ricoché, avec une bonne chance de revenir droit sur lui !*
+
+<Sources>
+  <Source livre="WC2" page="148" />
+</Sources>
+
+### Table des valeurs d'armure et des capacités de dégâts des objets communs  {/* #table-objet */}
+
+<table>
+  <thead>
+    <tr>
+      <th>Objet</th>
+      <th>Valeur d'armure</th>
+      <th>Capacité de dégâts</th>
+      <th>Valeur de barrière</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Verre de vin</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Bouteille en verre</td>
+      <td>1</td>
+      <td>5</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Fenêtre</td>
+      <td>1</td>
+      <td>3-5</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>Commode</td>
+      <td>3</td>
+      <td>5-10</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>Bureau</td>
+      <td>5</td>
+      <td>30</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>Ordinateur</td>
+      <td>4</td>
+      <td>10-20</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>Porte</td>
+      <td>5</td>
+      <td>30</td>
+      <td>10-12</td>
+    </tr>
+    <tr>
+      <td>Porte verrouillée</td>
+      <td>6-8</td>
+      <td>10-20</td>
+      <td>/</td>
+    </tr>
+    <tr>
+      <td>Porte renforcée</td>
+      <td>10-15</td>
+      <td>40-60</td>
+      <td>20-30</td>
+    </tr>
+    <tr>
+      <td>Porte renforcée verrouillée</td>
+      <td>20-25</td>
+      <td>30-50</td>
+      <td>/</td>
+    </tr>
+    <tr>
+      <td>Mur en bois</td>
+      <td>5 + 1 par 2.5 centimètre</td>
+      <td>20 par 2.5 centimètre</td>
+      <td>8 + 1 par 2.5 centimètre</td>
+    </tr>
+    <tr>
+      <td>Mur en brique</td>
+      <td>9 + 1 par 2.5 centimètre</td>
+      <td>30 par 2.5 centimètre</td>
+      <td>12 + 2 par 2.5 centimètre</td>
+    </tr>
+    <tr>
+      <td>Mur en béton</td>
+      <td>18 + 2 par 2.5 centimètre</td>
+      <td>50 par 2.5 centimètre</td>
+      <td>20 + 5 par 2.5 centimètre</td>
+    </tr>
+    <tr>
+      <td>Mur en béton armé</td>
+      <td>20 + 5 par 2.5 centimètre</td>
+      <td>75 par 2.5 centimètre</td>
+      <td>50 + 10 par 2.5 centimètre</td>
+    </tr>
+    <tr>
+      <td>Mur en fer</td>
+      <td>30 + 5 par 2.5 centimètre</td>
+      <td>100 par 2.5 centimètre</td>
+      <td>60 + 20 par 2.5 centimètre</td>
+    </tr>
+  </tbody>
+</table>
+
+<Sources>
+  <Source livre="WC2" page="149" />
+</Sources>
+
+---
+
+## Armure
+
+Depuis que le premier homme des cavernes a décidé de porter une fourrure supplémentaire pour protéger son corps des griffes d'un tigre aux dents de sabre, les gens ont toujours essayé toutes sortes de matériaux pour se protéger des attaques. Tissu épais, cuir, bois, métal, céramique, plastique ont été utilisés à un moment ou à un autre pour dévier la pointe des lances ou les balles, pour amortir les coups et, avec un peu de chance, immuniser le porteur. Dans Sorcellerie, les armures jouent, au mieux, un rôle mineur. Beaucoup de gens de l'ère moderne, à l'exception des officiers de police, des militaires et de quelques criminels, portent rarement des armures quelles qu'elles soient.
+
+Toute protection a une valeur d'armure (VA). Les VA sont exprimées un peu comme les effets des dégâts, avec un nombre variable (en général un jet de dé) et un multiplicateur, et une valeur ajoutée à ce jet. Cela représente le fait qu'aucun système d'armure n'offre la même protection sur toutes les parties du corps. Lorsqu'un personnage est touché, lancez le dé de base et multipliez-le par le nombre indiqué par le multiplicateur, ajoutez la valeur fixe et soustrayez le résultat du nombre de points de dégâts infligés. Si le résultat de l'armure est supérieur ou égal au résultat des dégâts, le personnage ne prend aucun dégât.
+
+<Sources>
+  <Source livre="WC1" page="117" />
+  <Source livre="WC2" page="143" />
+</Sources>
+
+### Encombrement
+
+L'un des problèmes que pose le port d'une armure, c'est qu'elle ralentit le personnage et rend certaines choses difficiles (comme être silencieux ou réagir rapidement face au danger). Ces problèmes se mesurent avec la Valeur d'Encombrement (VE) d'armure. En général, une armure avec un encombrement léger apportera une pénalité de -1 à la vitesse et aux tests ou épreuves demandant du silence (comme [furtivité](./Competences#furtivite)) ou une réaction rapide (comme la plupart des jets d'initiative). Un encombrement moyen entraîne une pénalité de -2 à tout ceci. Un encombrement lourd augmente la pénalité à -3 et un encombrement très lourd donne une pénalité de -5.
+
+En règle optionnelle, les personnages avec une force importante peuvent réduire les pénalités d'encombrement (sauf celles aux épreuves demandées pour rester silencieux). Chaque niveau de force au-dessus de 3 réduit les pénalités de 1. Donc, un personnage avec une force de 5 n'aura pas de pénalité à la vitesse ou à l'initiative lorsqu'il porte une armure d'encombrement léger ou moyen.
+
+<Sources>
+  <Source livre="WC2" page="143" />
+</Sources>
+
+### Types d'armure et superposition
+
+Les personnages peuvent porter différents types d'armures sur différentes parties du corps (un casque et une armure légère de Kevlar par exemple). Si les règles optionnelles de visée sont utilisées, alors, utilisez juste la valeur d'armure qui s'applique à cette zone précise. Certains personnages voudront porter deux types d'armure l'une sur l'autre, c'est particulièrement usuel dans les scénarios historiques ou fantastiques où les types d'armure et de rembourrage peuvent être combinés. Les armures modernes ne sont pas faites pour être superposées et porter un gilet Kevlar sur un autre gilet Kevlar se révélera extrêmement inconfortable, et seulement possible si le Kevlar le plus léger est utilisé. Ce n'est pas aussi efficace que cela pourrait le paraître au départ. En général, lorsque vous superposez des armures, ajoutez la valeur moyenne de l'armure la plus faible, divisée par deux, à la VA de la couche la plus lourde et augmentez l'encombrement d'un niveau.
+
+<Sources>
+  <Source livre="WC2" page="143" />
+</Sources>
+
+---
+
+## Table d'armure  {/* #table-armure */}
+
+<table>
+  <thead>
+    <tr>
+      <th>Type d'armure</th>
+      <th>Valeur d'armure</th>
+      <th>Valeur d'encombrement</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Vêtements rembourrés / matelassés</td>
+      <td>D4 - 1 (1)</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>Veste en cuir</td>
+      <td>D4 (2)</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>Armure en cuir*</td>
+      <td>D6 + 1 (4)</td>
+      <td>Légère (-1)</td>
+    </tr>
+    <tr>
+      <td>Cotte de mailles*</td>
+      <td>D6 + 6 (9)</td>
+      <td>Moyenne (-2)</td>
+    </tr>
+    <tr>
+      <td>Armure de plaques et de mailles*</td>
+      <td>(D8 x 2) + 8 (16)</td>
+      <td>Lourde (-3)</td>
+    </tr>
+    <tr>
+      <td>Armure de plaques*</td>
+      <td>(D8 x 3) + 8 (20)</td>
+      <td>Très lourde (-5)</td>
+    </tr>
+    <tr>
+      <td>Armure de classe I**</td>
+      <td>D6 + 7 (10)</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>Armure de classe IIa**</td>
+      <td>(D6 x 2) + 9 (15)</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>Armure de classe II**</td>
+      <td>(D6 x 2) + 14 (20)</td>
+      <td>Légère (-1)</td>
+    </tr>
+    <tr>
+      <td>Armure de classe IIIa**</td>
+      <td>(D8 x 2) + 17 (25)</td>
+      <td>Moyenne (-2)</td>
+    </tr>
+    <tr>
+      <td>Armure de classe III**</td>
+      <td>(D8 x 3) + 18 (30)</td>
+      <td>Moyenne (-2)</td>
+    </tr>
+    <tr>
+      <td>Armure de classe IV**</td>
+      <td>(D8 x 5) + 20 (40)</td>
+      <td>Moyenne (-2)</td>
+    </tr>
+  </tbody>
+</table>
+
+\* Les armures anciennes (comme la cotte de mailles et l'armure de plaques) sont très rares en dehors d'événements de reconstitution historique (type Society for Creative Anachronism). De plus, les armures anciennes ne sont pas conçues pour stopper les balles à haute vitesse. Lorsque vous utilisez une armure ancienne, divisez la VA par 2 lorsqu'elle est touchée par des balles (par 3 lorsqu'elle est touchée par de vraies balles perforantes), et ne doublez pas la VA lorsqu'elle est touchée par des balles à pointe creuse.
+
+\*\* Les gilets « pare-balles » modernes sont faits de Kevlar et de matériaux composites. Les armures de classe III et IV comprennent du Kevlar rigide et des plaques d'acier pour une protection maximale (l'armure de classe IV est théoriquement capable de stopper des munitions perforantes de calibre .308). L'armure corporelle de l'armée américaine est de classe IV pour les unités de combat (tronc), avec un casque de classe III. Les équipes d'assaut du SWAT et du FBI (ainsi que les hommes en noir du Cartel) disposent d'une armure corporelle, de casques et de protections pour les membres de classe III ou IV. Les civils auront du mal à obtenir quoi que ce soit de plus lourd qu'un gilet de classe IIIa (tout ce qui dépasse ce niveau est difficile à dissimuler, et les autorités enquêteront certainement sur les personnes qui achètent des armures de combat lourdes).
+
+:::tip
+
+Cette table a beaucoup varié entre les éditions. J'ai retenu la table de la seconde édition d'Armageddon qui me semble la plus à jour.
+
+:::
+
+<Sources>
+  <Source livre="WC1" page="118" />
+  <Source livre="WC2" page="147" />
+</Sources>
+
+---
+
+## Explosifs
+
+:::note[Grenades offensives et défensives]
+
+Ces deux termes peuvent être quelque peu déroutants pour les « civils », car les grenades offensives ont en réalité moins de « punch » que les grenades défensives. La raison en est simple : les grenades défensives sont destinées à être utilisées par des troupes se trouvant dans des tranchées ou d'autres fortifications ; leur rayon d'explosion est souvent supérieur à la distance à laquelle elles peuvent être lancées, de sorte que les utilisateurs doivent les jeter puis se mettre à l'abri. Les grenades offensives sont quant à elles destinées à être utilisées par des troupes qui se trouvent relativement à découvert ; elles ont un rayon d'explosion plus petit afin que les attaquants ne soient pas pris dans le souffle lorsqu'ils s'approchent de l'objectif.
+
+:::
+
+:::note[Se défendre contre les grenades]
+
+La compétence [esquive](./Competences#esquive) peut être utilisée contre les attaques à la grenade. Si un abri (tranchées, murs, etc.) est disponible, une réussite place cet abri entre le personnage et l'explosion (voir [protection](#briser-chose)). Si aucun abri n'est présent à proximité (terrain découvert, etc.), une réussite réduit le multiplicateur de dégâts de 1 par niveau de réussite du test d'esquive.
+
+:::
+
+<Sources>
+  <Source livre="WC1" page="116" />
+  <Source livre="WC2" page="139" />
+</Sources>
+
+### Zones d'effet des explosifs
+
+Ces zones sont exprimées sous forme de rayon (la distance entre le centre de l'explosion et le bord de la zone circulaire qu'elle affecte) en mètres.
+
+<table>
+  <thead>
+    <tr>
+      <th>Type d'explosif</th>
+      <th>Épicentre</th>
+      <th>Effet général</th>
+      <th>Portée maximale</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Grenade offensive</td>
+      <td>1</td>
+      <td>3</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>Grenade défensive</td>
+      <td>2</td>
+      <td>6</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>Grenade de 40mm</td>
+      <td>2</td>
+      <td>6</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>Munition de mortier</td>
+      <td>3</td>
+      <td>8</td>
+      <td>15</td>
+    </tr>
+  </tbody>
+</table>
+
+<Sources>
+  <Source livre="WC1" page="116" />
+  <Source livre="WC2" page="139" />
+</Sources>
+
+### Dommage d'effet des explosifs
+
+Chaque arme a trois valeurs de dégâts s'appliquant à chacune des trois portées. Si une bombe, un obus ou une grenade explose en contact direct avec la cible, les dégâts à épicentre sont doublés contre cette cible.
+
+<table>
+  <thead>
+    <tr>
+      <th>Type d'explosif</th>
+      <th>Épicentre</th>
+      <th>Effet général</th>
+      <th>Portée maximale</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Grenade offensive</td>
+      <td>D6 x 8 (24)</td>
+      <td>D6 x 6 (18)</td>
+      <td>D6 x 2 (6)</td>
+    </tr>
+    <tr>
+      <td>Grenade défensive</td>
+      <td>D6 x 10 (30)</td>
+      <td>D6 x 8 (24)</td>
+      <td>D6 x 3 (9)</td>
+    </tr>
+    <tr>
+      <td>Grenade de 40mm</td>
+      <td>D6 x 12 (36)</td>
+      <td>D6 x 10 (30)</td>
+      <td>D6 x 4 (12)</td>
+    </tr>
+    <tr>
+      <td>Munition de mortier</td>
+      <td>D8 x 10 (40)</td>
+      <td>D8 x 8 (32)</td>
+      <td>D8 x 4 (16)</td>
+    </tr>
+  </tbody>
+</table>
+
+<Sources>
+  <Source livre="WC1" page="116" />
+  <Source livre="WC2" page="139" />
+</Sources>
+
+---
+
+## Table d'arme de corps à corps  {/* #table-armes-cac */}
+
+<table>
+  <thead>
+    <tr>
+      <th>Type d'arme</th>
+      <th>Dégâts</th>
+      <th>VE</th>
+      <th>Coût</th>
+      <th>Type</th>
+      <th>Dissimulation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Poing</td>
+      <td>D4 (2) x For</td>
+      <td>/</td>
+      <td>/</td>
+      <td>C</td>
+      <td>/</td>
+    </tr>
+    <tr>
+      <td>Pied</td>
+      <td>D4 (2) x (For + 1)</td>
+      <td>/</td>
+      <td>/</td>
+      <td>C</td>
+      <td>/</td>
+    </tr>
+
+    <tr>
+      <td>Poing américain</td>
+      <td>D6 (3) x (For + 1)</td>
+      <td>/</td>
+      <td>10$</td>
+      <td>C</td>
+      <td>Poche</td>
+    </tr>
+    <tr>
+      <td>Chaînes</td>
+      <td>D8 (4) x For</td>
+      <td>2</td>
+      <td>/</td>
+      <td>C</td>
+      <td>Poche</td>
+    </tr>
+    <tr>
+      <td>Petite massue<br/>Bâton</td>
+      <td>D6 (3) x (For - 1)</td>
+      <td>1</td>
+      <td>10$</td>
+      <td>C</td>
+      <td>Poche</td>
+    </tr>
+    <tr>
+      <td>Matraque de policier<br/>Grand bâton</td>
+      <td>D6 (3) x For</td>
+      <td>1</td>
+      <td>20$</td>
+      <td>C</td>
+      <td>Veste</td>
+    </tr>
+    <tr>
+      <td>Bâton (coup court)</td>
+      <td>D6 (3) x For</td>
+      <td>2</td>
+      <td>150$</td>
+      <td>C</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Bâton (balayage)</td>
+      <td>D8 (4) x (For + 1)</td>
+      <td/>
+      <td/>
+      <td>C2</td>
+      <td/>
+    </tr>
+    <tr>
+      <td>Batte de baseball<br/>Grande massue<br/>Tuyau<br/>Chaise</td>
+      <td>D8 (4) x For</td>
+      <td>1</td>
+      <td>50$</td>
+      <td>C&</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Petite masse<br/>Marteau</td>
+      <td>D8 (4) x For</td>
+      <td>1</td>
+      <td>100$</td>
+      <td>C</td>
+      <td>Veste</td>
+    </tr>
+    <tr>
+      <td>Masse</td>
+      <td>D10 (5) x For</td>
+      <td>2</td>
+      <td>200$</td>
+      <td>C&</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Grande masse</td>
+      <td>D12 (6) x (For + 1)</td>
+      <td>3</td>
+      <td>300$</td>
+      <td>C2</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>Petit couteau</td>
+      <td>D4 (2) x (For - 1)</td>
+      <td>1</td>
+      <td>20$</td>
+      <td>T</td>
+      <td>Poche</td>
+    </tr>
+    <tr>
+      <td>Couteau</td>
+      <td>D4 (2) x For</td>
+      <td>1</td>
+      <td>50$</td>
+      <td>T</td>
+      <td>Veste</td>
+    </tr>
+    <tr>
+      <td>Épée courte<br/>Grand couteau</td>
+      <td>D6 (3) x For</td>
+      <td>1</td>
+      <td>100$</td>
+      <td>T</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Fleuret</td>
+      <td>D6 (3) x For</td>
+      <td>1</td>
+      <td>150$</td>
+      <td>T</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Rapière (tranchant)</td>
+      <td>D6 (3) x For</td>
+      <td>1</td>
+      <td>300$</td>
+      <td>T&</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Rapière (estoc)</td>
+      <td>D8 (4) x For</td>
+      <td/>
+      <td/>
+      <td/>
+      <td/>
+    </tr>
+    <tr>
+      <td>Katana</td>
+      <td>D10 (5) x For</td>
+      <td>1</td>
+      <td>1000$</td>
+      <td>T&</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Épée large</td>
+      <td>D8 (4) x For</td>
+      <td>2</td>
+      <td>300$</td>
+      <td>T&</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Épée bâtarde</td>
+      <td>D10 (5) x For</td>
+      <td>2</td>
+      <td>400$</td>
+      <td>T&</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Épée longue</td>
+      <td>D12 (6) x (For + 1)</td>
+      <td>4</td>
+      <td>500$</td>
+      <td>T2</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>Hache à bois<br/>Hache de pompier</td>
+      <td>D8 (4) x For</td>
+      <td>1</td>
+      <td>50$</td>
+      <td>T&</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Hache de bataille</td>
+      <td>(D8 + 1) (5) x For</td>
+      <td>2</td>
+      <td>200$</td>
+      <td>T&</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Grande hache</td>
+      <td>D12 (6) x (For + 1)</td>
+      <td>3</td>
+      <td>400$</td>
+      <td>T2</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>Lance</td>
+      <td>D6 (3) x For</td>
+      <td>2</td>
+      <td>300$</td>
+      <td>T&</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>Lance (charge)</td>
+      <td>D8 (4) x (For + 1)</td>
+      <td/>
+      <td/>
+      <td/>
+      <td/>
+    </tr>
+    <tr>
+      <td>Hallebarde</td>
+      <td>D12 (6) x (For + 2)</td>
+      <td>5</td>
+      <td>400$</td>
+      <td>T2</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>Bouteille cassée</td>
+      <td>(D4 - 1) (1) x For</td>
+      <td>/</td>
+      <td>/</td>
+      <td>T</td>
+      <td>Poche</td>
+    </tr>
+    <tr>
+      <td>Pelle</td>
+      <td>D8 (4) x For</td>
+      <td>1</td>
+      <td>10$</td>
+      <td>T&</td>
+      <td>Imperméable</td>
+    </tr>
+    <tr>
+      <td>Tronçonneuse</td>
+      <td>D10 (5) x For</td>
+      <td>10</td>
+      <td>200$</td>
+      <td>T&</td>
+      <td>Aucune</td>
+    </tr>
+  </tbody>
+</table>
+
+C : Armes contendantes (pouvant faire des dégâts sur l'endurance, voir [mettre les gens K.O.](/RegleBlessure#mettre-KO))
+T : Armes tranchantes
+& : Ces armes peuvent être tenues à deux mains.
+2 : Ces armes doivent être tenues à deux mains (le bonus de dégâts est déjà pris en compte).
+
+:::tip
+
+Cette table varie entre les éditions. J'ai retenu la table de la seconde édition d'Armageddon qui me semble la plus à jour en faisant quelques ajouts personnalisés.
+
+:::
+
+<Sources>
+  <Source livre="WC1" page="116" />
+  <Source livre="WC2" page="144" />
+</Sources>
+
+---
+
+## Table d'arme à distance  {/* #table-armes-distance */}
+
+Pour toutes les statistiques des armes à distance, des valeurs approximatives ont été utilisées. Les experts en armement sont libres d'utiliser des portées plus précises ou d'intégrer les dernières statistiques, selon l'arme spécifique employée. Notez que le type de balle modifie les dégâts.
+
+<table>
+  <thead>
+    <tr>
+      <th>Arme</th>
+      <th>Portée</th>
+      <th>Dégât</th>
+      <th>Capacité</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Pierre lancée</td>
+      <td>3/7/10/13/20</td>
+      <td>1 x For</td>
+      <td>/</td>
+    </tr>
+    <tr>
+      <td>Couteau lancé</td>
+      <td>3/5/8/10/13</td>
+      <td>D4 (2) x (For - 1)</td>
+      <td>/</td>
+    </tr>
+    <tr>
+      <td>Arc court</td>
+      <td>5/13/40/65/100</td>
+      <td>D6 (3) x For</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>Arc long/composite</td>
+      <td>10/30/50/100/200</td>
+      <td>D8 (4) x For</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>Pistolet</td>
+      <td>3/10/20/60/120</td>
+      <td/>
+      <td/>
+    </tr>
+    <tr>
+      <td>calibre .22</td>
+      <td/>
+      <td>D4 x 2 (4)</td>
+      <td>8-10</td>
+    </tr>
+    <tr>
+      <td>calibre .32</td>
+      <td/>
+      <td>D6 x 2 (6)</td>
+      <td>6-9</td>
+    </tr>
+    <tr>
+      <td>calibre .38</td>
+      <td/>
+      <td>D6 x 3 (9)</td>
+      <td>6-8</td>
+    </tr>
+    <tr>
+      <td>calibre 9mm</td>
+      <td/>
+      <td>D6 x 4 (12)</td>
+      <td>10-15</td>
+    </tr>
+    <tr>
+      <td>calibre 10mm</td>
+      <td/>
+      <td>D6 x 5 (15)</td>
+      <td>10-15</td>
+    </tr>
+    <tr>
+      <td>calibre .45</td>
+      <td/>
+      <td>D8 x 4 (16)</td>
+      <td>7-10</td>
+    </tr>
+    <tr>
+      <td>Pistolet à haute vélocité</td>
+      <td>4/15/30/90/180</td>
+      <td/>
+      <td/>
+    </tr>
+    <tr>
+      <td>.357 magnum</td>
+      <td/>
+      <td>D8 x 4 (16)</td>
+      <td>6-10</td>
+    </tr>
+    <tr>
+      <td>.44 magnum</td>
+      <td/>
+      <td>D6 x 6 (18)</td>
+      <td>6-10</td>
+    </tr>
+    <tr>
+      <td>Pistolet-mitrailleur</td>
+      <td>3/30/60/200/500</td>
+      <td/>
+      <td/>
+    </tr>
+    <tr>
+      <td>calibre 9mm</td>
+      <td/>
+      <td>D6 x 4 (12)</td>
+      <td>20-40</td>
+    </tr>
+    <tr>
+      <td>Fusil civil</td>
+      <td>10/50/150/600/2000</td>
+      <td/>
+      <td/>
+    </tr>
+    <tr>
+      <td>.22 LR</td>
+      <td/>
+      <td>D4 x 4 (8)</td>
+      <td>1-10</td>
+    </tr>
+    <tr>
+      <td>5.56 mm</td>
+      <td/>
+      <td>D8 x 4 (16)</td>
+      <td>1-30</td>
+    </tr>
+    <tr>
+      <td>.30-06</td>
+      <td/>
+      <td>D8 x 6 (24)</td>
+      <td>1-10</td>
+    </tr>
+    <tr>
+      <td>7.62 mm</td>
+      <td/>
+      <td>D8 x 5 (20)</td>
+      <td>1-30</td>
+    </tr>
+    <tr>
+      <td>Fusil de chasse (calibre 12)</td>
+      <td/>
+      <td/>
+      <td/>
+    </tr>
+    <tr>
+      <td>Plomb fin</td>
+      <td>10/30/50/100/200</td>
+      <td>D6 x 5 (15)</td>
+      <td>1-8</td>
+    </tr>
+    <tr>
+      <td>Chevrotine</td>
+      <td>10/30/50/100/200</td>
+      <td>D8 x 6 (24)</td>
+      <td>1-8</td>
+    </tr>
+    <tr>
+      <td>Balle</td>
+      <td>5/50/100/200/300</td>
+      <td>D8 x 5 (20)</td>
+      <td>1-8</td>
+    </tr>
+    <tr>
+      <td>Fusil d'assaut (totalement automatique)</td>
+      <td>10/50/150/600/2000</td>
+      <td/>
+      <td/>
+    </tr>
+    <tr>
+      <td>5.56 mm</td>
+      <td/>
+      <td>D8 x 4 (16)</td>
+      <td>20-30</td>
+    </tr>
+    <tr>
+      <td>7.62 mm</td>
+      <td/>
+      <td>D8 x 5 (20)</td>
+      <td>20-30</td>
+    </tr>
+    <tr>
+      <td>Fusil de sniper</td>
+      <td/>
+      <td/>
+      <td/>
+    </tr>
+    <tr>
+      <td>7.62 mm</td>
+      <td>15/75/225/900/2000</td>
+      <td>D8 x 5 (20)</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <td>calibre .50</td>
+      <td>15/75/250/1200/5000</td>
+      <td>D10 x 6 (30)</td>
+      <td>10</td>
+    </tr>
+  </tbody>
+</table>
+
+**Portée :** Ces chiffres sont exprimés en mètres et reflètent les portées : à bout portant, courte, moyenne, longue et extrême. Les portées indiquées sont des limites : tout ce qui est en dessous de la limite est considéré comme étant dans cette catégorie de portée, tout ce qui la dépasse passe au niveau de portée suivant. Notez que la plupart des balles continueront de voyager sur une distance considérable après avoir dépassé la portée extrême et peuvent encore être mortelles, mais la chance de toucher la cible désignée est pratiquement nulle.
+
+**Dégâts :** Les dégâts infligés par les balles les plus courantes pour un type d'arme donné sont indiqués.
+
+**Capacité :** La capacité du chargeur indique combien de balles sont contenues dans une arme entièrement chargée. Il existe cependant une grande variété. Pour presque n'importe quel calibre donné, par exemple, un fusil peut être à verrou monocoup, à bascule, ou semi-automatique avec un chargeur de 30 balles. Les revolvers ont 5 à 6 coups, tandis que les armes semi-automatiques peuvent avoir de 15 à 17 cartouches (des lois récentes aux États-Unis restreignant la taille des chargeurs à 10 cartouches sont en vigueur, mais sont facilement contournées). Une fourchette est donnée, allant des plus petits chargeurs et revolvers jusqu'aux plus grands disponibles sur le marché.
+
+:::tip
+
+J'ajoute ce tableau ([source : wikipedia](https://fr.wikipedia.org/wiki/Calibre_(arme_%C3%A0_feu))) pour aider à trouver la correspondance de calibre entre taille US, OTAN et européennes avec quelques exemples. A noter que même si les calibres sont équivalents, ils ne sont pas pour autant interchangeables : les balles peuvent varier de longueur, de forme, donc une arme ne peut généralement utiliser qu'un seul calibre.
+
+<table>
+  <thead>
+    <tr>
+      <th>Calibre</th>
+      <th>Exemple de munitions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>5.56mm / .22</td>
+      <td>.22 Court, .22 LR, 5.56 OTAN, .223 Remington, .224 Valkyrie</td>
+    </tr>
+    <tr>
+      <td>.30</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>7.62mm / .32</td>
+      <td>7.62 OTAN, .300 Winchester Magnum, .30" Russian, .308 Winchester, .30-06 Springfield, .32 ACP, 7.65 Browning</td>
+    </tr>
+    <tr>
+      <td>9mm / .38</td>
+      <td>9x19mm Parabellum, .38 Super, .380 ACP, .38 Special, .357 Magnum, .357 SIG</td>
+    </tr>
+    <tr>
+      <td>10mm / .40</td>
+      <td>10mm Auto, .40 S&W</td>
+    </tr>
+    <tr>
+      <td>11mm / .44</td>
+      <td>.44 Magnum, .44-40 WCF, .44 Special</td>
+    </tr>
+    <tr>
+      <td>11.43mm / .45</td>
+      <td>.45 ACP, .45 Colt</td>
+    </tr>
+    <tr>
+      <td>12.7mm / .50</td>
+      <td>12,7x99mm OTAN, .50 BMG</td>
+    </tr>
+  </tbody>
+</table>
+:::
+
+
+<Sources>
+  <Source livre="WC1" page="117" />
+  <Source livre="WC2" page="146" />
+</Sources>
