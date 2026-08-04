@@ -12,6 +12,7 @@ toc_max_heading_level: 2
 import Sources from '@site/src/components/Sources';
 import Source from '@site/src/components/Source';
 import Link from '@docusaurus/Link';
+import Roll from '@site/src/components/Roll';
 
 # Bases
 
@@ -168,7 +169,7 @@ Il y a deux types de tests : simple et difficile. Les tests simples sont relativ
 
 Les tests difficiles sont des défis. Soulever quelque chose avec une seule main est un test de force difficile. Dans ces cas, seule la valeur de l'attribut concerné est ajoutée, sans la doubler. Cela bien sûr réduit les chances de succès.
 
-*Par exemple, Kathy, qui joue la mage Wicce Lilith, erre dans la forêt, seule, la nuit. Ce que Lilith ne sait pas, c'est que le corps réanimé d'un tueur en série rôde dans ces bois et se rapproche de la sorcière qui ne se doute de rien. Le MJ demande à Kathy de faire un test simple de perception. Les bois sont assez calmes et l'implacable n'est pas connu pour sa subtilité. La créature n'essaie même pas d'être silencieuse, ce qui explique pourquoi le MJ ne demande qu'un test simple. La perception de Lilith est de 4 qui, doublée, ajoute 8 au jet de dé. Kathy obtient un 7, ce qui donne un total de 15. Le MJ dit "Lilith, tu entends un grognement guttural qui vient de derrière toi. Quelque chose court à travers la forêt vers toi. Cela devrait t'atteindre dans moins d'une minute. C'est si bruyant que tu l'entends à cette distance. Que fais-tu?"*
+*Par exemple, Kathy, qui joue la mage Wicce Lilith, erre dans la forêt, seule, la nuit. Ce que Lilith ne sait pas, c'est que le corps réanimé d'un tueur en série rôde dans ces bois et se rapproche de la sorcière qui ne se doute de rien. Le MJ demande à Kathy de faire un <Roll difficulty="simple">test simple de Perception</Roll>. Les bois sont assez calmes et l'implacable n'est pas connu pour sa subtilité. La créature n'essaie même pas d'être silencieuse, ce qui explique pourquoi le MJ ne demande qu'un test simple. La perception de Lilith est de 4 qui, doublée, ajoute 8 au jet de dé. Kathy obtient un 7, ce qui donne un total de 15. Le MJ dit "Lilith, tu entends un grognement guttural qui vient de derrière toi. Quelque chose court à travers la forêt vers toi. Cela devrait t'atteindre dans moins d'une minute. C'est si bruyant que tu l'entends à cette distance. Que fais-tu?"*
 
 <Sources>
   <Source livre="WC" page="105" />
@@ -206,7 +207,7 @@ Parfois, un personnage doit essayer de faire des choses qu'il n'a pas appris à 
 
 Certaines compétences demandent tellement d'entraînement que les gens non préparés n'ont aucune chance d'y arriver. Une pénalité de -6 à -10 peut être appliquée si le personnage essaye de réussir des actions très complexes. Par exemple, essayer de pratiquer de la chirurgie sans aucune autre aide que quelques manuels médicaux obtient une pénalité de -10. Le MJ peut décider que l'épreuve rate automatiquement (ou, pour conserver le suspense, il peut leur laisser jeter les dés tout de même, et qui sait, ils peuvent être chanceux).
 
-*Par exemple, James joue le rôle de Josh, 12 ans, doué de pouvoirs psychiques. Josh est en voiture avec son père. Soudain, son père s'écroule sur le volant, inconscient (Josh ne sait pas que sa famille est la cible d'un sorcier malveillant, et son père vient juste de faire un AVC quasi fatal). Le gosse de 12 ans, terrifié, tente d'arrêter le véhicule avant qu'il ne s'écrase contre les voitures venant en sens inverse. Cette épreuve devrait normalement se résoudre en utilisant dextérité et conduite, mais Josh n'a pas cette compétence ! Une pénalité de -2 est déterminée pour ce manque de compétence. Josh a une dextérité de 4, il ajoute donc seulement 2 (4 - 2 de pénalité) au jet d'un D10. S'il obtient un total de 9 ou plus (ce qui demande un résultat au jet de 7 ou plus), Josh réussit à actionner les freins et à arrêter la voiture sans causer d'accident. Sinon, ses tentatives paniquées peuvent faire déraper la voiture, la faire partir en tête-à-queue, ou pire encore.*
+*Par exemple, James joue le rôle de Josh, 12 ans, doué de pouvoirs psychiques. Josh est en voiture avec son père. Soudain, son père s'écroule sur le volant, inconscient (Josh ne sait pas que sa famille est la cible d'un sorcier malveillant, et son père vient juste de faire un AVC quasi fatal). Le gosse de 12 ans, terrifié, tente d'arrêter le véhicule avant qu'il ne s'écrase contre les voitures venant en sens inverse. Cette épreuve devrait normalement se résoudre en utilisant <Roll>Dextérité + Conduite</Roll>, mais Josh n'a pas cette compétence ! Une pénalité de -2 est déterminée pour ce manque de compétence. Josh a une dextérité de 4, il ajoute donc seulement 2 (4 - 2 de pénalité) au jet d'un D10. S'il obtient un total de 9 ou plus (ce qui demande un résultat au jet de 7 ou plus), Josh réussit à actionner les freins et à arrêter la voiture sans causer d'accident. Sinon, ses tentatives paniquées peuvent faire déraper la voiture, la faire partir en tête-à-queue, ou pire encore.*
 
 <Sources>
   <Source livre="WC" page="106" />
@@ -221,11 +222,11 @@ Parfois, un personnage peut essayer de faire quelque chose et un autre personnag
 
 Les tests ou les épreuves en résistance utilisent les mêmes règles de base que celles ci-dessus avec quelques ajouts. Les deux protagonistes doivent faire un jet et ajouter l'attribut ou la compétence appropriée. Les résultats sont ensuite comparés et le total le plus élevé, après ajout des modificateurs, est le gagnant. Certains exemples de test ou d'épreuve en résistance sont donnés ci-dessous.
 
-**Bras de fer :** Cela demande aux deux parties de faire un test simple de force. Le résultat le plus haut est le gagnant. Pour des raisons d'ambiance, la lutte doit durer plus d'un jet de dé et aucun gagnant ne doit être déclaré jusqu'à ce qu'un certain nombre de victoires soit enregistré (deux sur trois par exemple).
+**Bras de fer :** Cela demande aux deux parties de faire un <Roll difficulty="simple">test simple de Force</Roll>. Le résultat le plus haut est le gagnant. Pour des raisons d'ambiance, la lutte doit durer plus d'un jet de dé et aucun gagnant ne doit être déclaré jusqu'à ce qu'un certain nombre de victoires soit enregistré (deux sur trois par exemple).
 
-**Poursuite à pied :** Les deux protagonistes utilisent dextérité et constitution. Si une personne part en premier, elle ajoute +2 à son jet. Celui qui a la plus haute vitesse ajoute la différence entre les deux vitesses. Soustrayez juste la vitesse la plus basse à la plus haute et ajoutez le tout au jet du personnage le plus rapide. Le vainqueur réussira soit à rattraper l'autre, soit à semer son poursuivant suivant son intention.
+**Poursuite à pied :** Les deux protagonistes utilisent <Roll>Dextérité + Constitution</Roll>. Si une personne part en premier, elle ajoute +2 à son jet. Celui qui a la plus haute vitesse ajoute la différence entre les deux vitesses. Soustrayez juste la vitesse la plus basse à la plus haute et ajoutez le tout au jet du personnage le plus rapide. Le vainqueur réussira soit à rattraper l'autre, soit à semer son poursuivant suivant son intention.
 
-**Se faufiler :** La personne qui le fait doit utiliser dextérité + furtivité. La cible fait juste un test simple de perception ou perception + observation.
+**Se faufiler :** La personne qui le fait doit utiliser <Roll>Dextérité + Furtivité</Roll>. La cible fait juste un <Roll difficulty="simple">test simple de Perception</Roll> ou <Roll>Perception + Observation</Roll>.
 
 **Combat :** Le combat est décrit plus loin dans ce chapitre (voir [cette page](./RegleCombat)). La plupart des actions de combat consistent en des épreuves ou des tests résistés.
 

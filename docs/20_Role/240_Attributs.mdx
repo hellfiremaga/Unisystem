@@ -10,6 +10,8 @@ sidebar_position: 40
 import Sources from '@site/src/components/Sources';
 import Source from '@site/src/components/Source';
 import Link from '@docusaurus/Link';
+import Roll from '@site/src/components/Roll';
+
 
 # Attributs
 
@@ -306,7 +308,7 @@ Contrairement aux humains, les immortels peuvent augmenter un attribut de 3 nive
 
 Les héritiers gagnent un +1 dans un seul de leurs attributs mentaux. Les maximums restent inchangés.
 
-### Force
+### Force  {/* #force */}
 
 Mesure des capacités physiques du personnage, la force détermine les dégâts que peut faire un personnage avec des armes de mêlée, le poids qu'il peut porter, et sa puissance physique. Elle contribue également à déterminer la quantité de dégâts et d'efforts qu'il peut endurer avant de s'écrouler.
 
@@ -349,7 +351,7 @@ La force est utile pour les personnes qui font beaucoup d'efforts physiques ou t
 
 Réduisez le poids maximum de 10 % quand il faut jeter ce poids. Le poids maximum que le personnage peut porter sans perdre trop de vitesse ou d'agilité correspond à la moitié du poids qu'il peut soulever.
 
-Un personnage peut dépasser ses limites et essayer de soulever un poids supérieur en faisant un test simple de Force. Chaque niveau de succès atteint permet au personnage de soulever 10% de plus que le poids maximum. Cet effort coûte au personnage D4 points d'endurance par niveau de succès au test. Un échec signifie que le personnage subit D4 dégâts car il force trop et se blesse.
+Un personnage peut dépasser ses limites et essayer de soulever un poids supérieur en faisant un <Roll difficulty="simple">test simple de Force</Roll>. Chaque niveau de succès atteint permet au personnage de soulever 10% de plus que le poids maximum. Cet effort coûte au personnage D4 points d'endurance par niveau de succès au test. Un échec signifie que le personnage subit D4 dégâts car il force trop et se blesse.
 
 <Sources>
   <Source livre="WC1" page="60" />
@@ -452,7 +454,7 @@ Une fois que les attributs primaires sont déterminés, quelques calculs rapides
 
 Certains personnages ont des attributs de 0 ou même des valeurs négatives. Ces niveaux représentent des attributs qui sont bien en dessous de la moyenne. Des règles spéciales pour déterminer les attributs secondaires sont requises dans ce cas. Lorsque vous traitez avec des attributs primaires bas, considérez-les comme étant égaux à 1 pour le calcul. Si l'attribut est négatif, soustrayez-le ensuite de l'attribut secondaire obtenu.
 
-*Par exemple, Dell est un garçon frêle et maladif avec une Force de -1 et une Constitution de 0. Pour déterminer les points de vie de Dell, considérez le -1 et le 0 comme des « 1 », ce qui donne une base de 18 points de vie (2 x 4 plus la base de 10). Réduisez ensuite cela à 17 points de vie — la valeur négative étant soustraite du total.*
+*Par exemple, Dell est un garçon frêle et maladif avec une force de -1 et une constitution de 0. Pour déterminer les points de vie de Dell, considérez le -1 et le 0 comme des « 1 », ce qui donne une base de 18 points de vie (2 x 4 plus la base de 10). Réduisez ensuite cela à 17 points de vie — la valeur négative étant soustraite du total.*
 
 :::
 
@@ -464,6 +466,8 @@ Certains personnages ont des attributs de 0 ou même des valeurs négatives. Ces
 ### <span className="points-vie">Points de vie</span>
 
 Cet attribut détermine la santé physique du personnage. La force et la constitution du personnage sont des facteurs majeurs. Un grand athlète musclé survit mieux aux chocs qu'un pauvre type frêle, toujours enrhumé et qui ne fait pas de sport. D'un autre coté, une balle dans la tête ou un grand coup de hache tueront les deux personnages avec la même aisance. Les points de vie indiquent le montant de dégâts physiques que le personnage peut supporter avant d'être mis hors de combat. D'autres facteurs peuvent également drainer la réserve de points de vie notamment la maladie, la fatigue extrême et les attaques surnaturelles.
+
+**Bonus :** Chaque niveau de la qualité [dur à cuire](./QualiteDefaut#course) ajoute 3 points de vie au personnage.
 
 <table>
   <thead>
@@ -561,6 +565,9 @@ Cet attribut détermine la santé physique du personnage. La force et la constit
 
 Les points d'endurance sont la mesure de la capacité du personnage à supporter la fatigue et l'épuisement avant de s'écrouler. Comme les points de vie, les points d'endurance utilisent la force et la constitution, mais également la volonté, prenant en compte la possibilité des gens à dépasser leurs limites physiques par la pure force de leur volonté. Plus le personnage a de points d'endurance, plus longtemps il peut nager, lever des poids, courir, etc. Lorsque le personnage s'épuise, il commence à perdre des points d'endurance. Lorsque ces points tombent à 0, le personnage s'évanouit tôt ou tard d'épuisement. De plus, dans certain cas, les dégâts légers d'attaques non mortelles sont soustraits des points d'endurance au lieu des points de vie.
 
+**Bonus :**
+- Chaque niveau de [course (marathon)](./Competences#course) ajoute un point au total d'endurance.
+
 <table>
   <thead>
     <tr>
@@ -655,6 +662,12 @@ L'essence est le montant d'énergie spirituelle qu'un personnage renferme en lui
 
 Bien que l'essence soit utilisée d'abord dans la pratique de la magie, elle peut aussi être temporairement drainée par des émotions fortes (comme la peur et la haine), et par des attaques de certaines créatures surnaturelles. Drainer entièrement un humain de son essence peut le mener à la mort.
 
+**Bonus :**
+- Chaque niveau de la qualité [âge](./QualiteDefaut#age) ajoute un nombre point d'essence au total égal à la volonté du personnage.
+- Chaque niveau de la qualité [âme ancienne](./QualiteDefaut#ame-ancienne) ajoute 6 points d'essence au total.
+- Chaque qualité [talent artistique](./QualiteDefaut#talent-artistique) ajoute 12 points au total de point d'essence du personnage.
+- Les psioniques ajoutent leurs force et art de chaque pouvoir à leur total de points d'essence.
+
 <table>
   <thead>
     <tr>
@@ -665,7 +678,6 @@ Bien que l'essence soit utilisée d'abord dans la pratique de la magie, elle peu
   <tbody>
     <tr>
       <td>[Humain](./TypesPersonnages#elu3)</td>
-      <td>∑ attribut</td>
     </tr>
     <tr>
       <td>[Bast (forme chat)](./TypesPersonnages#bast3)</td>

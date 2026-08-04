@@ -10,6 +10,7 @@ sidebar_position: 70
 import Sources from '@site/src/components/Sources';
 import Source from '@site/src/components/Source';
 import Link from '@docusaurus/Link';
+import Roll from '@site/src/components/Roll';
 
 # Blessures & récupération
 
@@ -28,7 +29,7 @@ Pour décrire les blessures d'une personne, le MJ est encouragé à aller au-del
 
 Durant un combat ou d'autres situations tendues, l'adrénaline empêche les blessures, sauf les plus graves, d'affecter les performances du personnage. Un personnage réduit à moins de 5 points de vie est sévèrement blessé. Il sera difficile de faire quoi que ce soit sans que le personnage ne soit sous l'emprise de l'adrénaline. La plupart des actions souffrent d'une pénalité de -1 à -5, à cause de la douleur et du choc.
 
-À 0 point de vie ou moins, le personnage sera assommé, choqué et semi inconscient. Un test de volonté + constitution est nécessaire pour que le personnage se remette sur pied. Un tel test reçoit une pénalité du montant des points en dessous de zéro. En atteignant -10 points ou moins, il y a des chances pour que le personnage meure (voir [test de survie et conscience](#test-survie)).
+À 0 point de vie ou moins, le personnage sera assommé, choqué et semi inconscient. Un test de <Roll>Volonté + Constitution</Roll> est nécessaire pour que le personnage se remette sur pied. Un tel test reçoit une pénalité du montant des points en dessous de zéro. En atteignant -10 points ou moins, il y a des chances pour que le personnage meure (voir [test de survie et conscience](#test-survie)).
 
 <Sources>
   <Source livre="WC1" page="118" />
@@ -50,7 +51,7 @@ Si le joueur annonce que son personnage est en train d'effectuer une attaque non
 
 ### Test de survie et conscience  {/* #test-survie */}
 
-Lorsqu'un personnage tombe à -10 points de vie, il peut être tué immédiatement. Pour voir si cela se produit, le personnage fait un test de survie. Les tests de survie sont une forme spéciale de test d'attribut, utilisant constitution + volonté et avec une pénalité de -1 pour chaque 10 points de vie en dessous de 0 (arrondis à l'inférieur).
+Lorsqu'un personnage tombe à -10 points de vie, il peut être tué immédiatement. Pour voir si cela se produit, le personnage fait un test de survie. Les tests de survie sont une forme spéciale de test d'attribut, utilisant <Roll>Constitution + Volonté</Roll> et avec une pénalité de -1 pour chaque 10 points de vie en dessous de 0 (arrondis à l'inférieur).
 
 Ce test de survie détermine seul si le personnage tombe raide mort ou non, là, sur le champ. Réussir le test ne signifie pas que le personnage est sorti d'affaire. À moins de soins médicaux, le personnage peut mourir en quelques minutes, et un nouveau test de survie est nécessaire, avec une pénalité cumulative de -1.
 
@@ -107,15 +108,15 @@ Ce duel court mais mortel se déroule dans une ruelle, la nuit. Les flics sont �
 
 Lorsque le suspect sort de l'entrée, ses intentions sont claires : il va arroser la ruelle et éliminer les deux flics. Les flics sont prêts à tirer au premier signe de danger, mais aucun d'eux n'a [vigilance](./QualiteDefaut#vigilance) ou [vivacité](./QualiteDefaut#vivacite). La plupart des gens (même les flics) hésitent lorsqu'ils voient quelqu'un préparer une arme mortelle.
 
-Muldoon prend son temps pour viser ; en termes de jeu, il attend la fin du tour pour tirer. Ryan, moins expérimenté et plus terrifié, tire sans viser. Les malus de portée et d'obscurité donnent un malus total de -2. Le joueur de Ryan lance un D10, soustrait 2 et ajoute la Dextérité et la compétence Pistolet du personnage. Le jet de dé donne 6, modifié à 4 par les malus, puis monté à un total de 8 grâce à la compétence et l'attribut — un échec. La balle frôle le suspect et fait voler en éclats une fenêtre quelque part derrière lui.
+Muldoon prend son temps pour viser ; en termes de jeu, il attend la fin du tour pour tirer. Ryan, moins expérimenté et plus terrifié, tire sans viser. Les malus de portée et d'obscurité donnent un malus total de -2. Le joueur de Ryan lance un D10, soustrait 2 et ajoute <Roll>Dextérité + Arme à feu (pistolet)</Roll> du personnage. Le jet de dé donne 6, modifié à 4 par les malus, puis monté à un total de 8 grâce à la compétence et l'attribut — un échec. La balle frôle le suspect et fait voler en éclats une fenêtre quelque part derrière lui.
 
 À peu près au même moment, le suspect tire une rafale d'une seule main dans le noir. Il n'y a pas de malus de portée, mais utiliser un pistolet-mitrailleur d'une seule main inflige un malus de -2 (décision du MJ), et l'obscurité ajoute un autre -1. Le total du suspect, en additionnant tous les malus et bonus, est de 11 — deux niveaux de réussite. Deux balles touchent Ryan.
 
 Les dégâts du Uzi sont de 1D6 x 4 (12). Les deux jets de dégâts donnent 8 et 16. Ryan porte un gilet de classe IIa (valeur d'armure de 1D6 x 2 + 9(15)) ; les deux jets d'armure sont respectivement de 11 et 13. Après avoir soustrait la valeur d'armure des dégâts, Ryan subit un total de 3 points de dégâts, qui sont doublés (le suspect utilise des balles normales) pour un total de 6 points — des côtes fêlées mais aucun dégât mortel.
 
-Ryan doit réussir un test simple de volonté pour garder son calme après s'être fait tirer dessus. Cela implique un malus égal aux dégâts subis — soit un malus de -6 au jet. Sans surprise, il échoue et s'effondre en hurlant.
+Ryan doit réussir un <Roll difficulty="simple">test simple de Volonté</Roll> pour garder son calme après s'être fait tirer dessus. Cela implique un malus égal aux dégâts subis — soit un malus de -6 au jet. Sans surprise, il échoue et s'effondre en hurlant.
 
-Muldoon a ses propres problèmes. Pour résister à l'envie de s'enfuir ou de faire quoi que ce soit d'autre que de rester là, il doit réussir un test de volonté ; il y parvient. Il a passé le début du tour à viser. Son jet pour viser (perception et armes à feu (pistolet)) donne deux niveaux de réussite, suffisants pour neutraliser les malus de portée et d'obscurité. Il tire deux fois (le second tir subit un malus de -1). Les totaux sont de 11 et 14, largement suffisants pour placer les deux balles dans le torse de la cible affolée.
+Muldoon a ses propres problèmes. Pour résister à l'envie de s'enfuir ou de faire quoi que ce soit d'autre que de rester là, il doit réussir un <Roll difficulty="simple">test simple de Volonté</Roll> ; il y parvient. Il a passé le début du tour à viser. Son jet pour viser (<Roll>Perception + Armes à feu (pistolet)</Roll>) donne deux niveaux de réussite, suffisants pour neutraliser les malus de portée et d'obscurité. Il tire deux fois (le second tir subit un malus de -1). Les totaux sont de 11 et 14, largement suffisants pour placer les deux balles dans le torse de la cible affolée.
 
 Le suspect ne se mettait pas à l'abri (il a passé tout le tour à tirer avec son arme), il n'a donc aucune défense contre l'attaque. De plus, il ne porte aucune armure. Les jets de dégâts des deux tirs sont respectivement de 12 et 18 points. Ils sont doublés (dégâts normaux des balles), pour un total de 60 (24 + 32) points de dégâts. Le suspect n'avait que 30 points de vie, il se retrouve donc à -30 points de vie. Il doit éviter la mort instantanée en lançant le dé et en ajoutant sa constitution et sa volonté (2 et 1, respectivement), avec un malus de -3 (chaque tranche de 10 points en dessous de 0 ajoute un malus de -1 au test de survie) : 2 + 1 - 3 donne 0. Il n'aurait survécu qu'avec un jet de 9 ou plus.
 
@@ -163,7 +164,7 @@ D'accord, donc un personnage a été blessé et a survécu, et après ? Le corps
 
 ### Soin médical  {/* #soin-medical */} 
 
-Une épreuve d'intelligence + premiers soins redonne 1 point de vie par niveau de succès obtenu. Pratiquer des premiers soins sur soi-même est possible, mais avec un modificateur de -2. Une épreuve est autorisée pour chaque blessure infligée. Cela demande que les joueurs gardent une trace du nombre de blessures subies en plus de la perte de points de vie. Si cela ralentit le jeu, laissez tomber et n'autorisez qu'une épreuve par combat.
+Une épreuve d'<Roll>Intelligence + Premiers soins</Roll> redonne 1 point de vie par niveau de succès obtenu. Pratiquer des premiers soins sur soi-même est possible, mais avec un modificateur de -2. Une épreuve est autorisée pour chaque blessure infligée. Cela demande que les joueurs gardent une trace du nombre de blessures subies en plus de la perte de points de vie. Si cela ralentit le jeu, laissez tomber et n'autorisez qu'une épreuve par combat.
 
 Un personnage récupère 1 point de vie par niveau de constitution par jour de repos sous surveillance médicale jusqu'à ce qu'il atteigne 0 points ou plus. Après cela, il récupère 2 points de vie par jour. *En suivant l'exemple donné précédemment (46 points en temps normal, -24 après blessures), petit Tim aurait recouvré 5 points de vie par jour dans un hôpital jusqu'à revenir à 0 points de vie (cela prendrait 5 jours de soins intensifs). Ensuite, il resterait 23 jours au lit pour se remettre totalement. Au total, c'est presque un mois de repos au lit (et seulement parce qu'il a une bonne constitution, une personne normale descendant à -24 points - en supposant qu'elle survive - passerait plus d'un mois à l'hôpital).*
 
@@ -389,7 +390,7 @@ La plupart du temps, les seuls personnages qui ont à se préoccuper de la perte
 
 Lorsqu'un personnage est submergé par la peur (voir [Test de peur](./ReglePeur#test-peur)), la colère ou une autre émotion forte, le personnage peut perdre des points d'essence. Un personnage qui a perdu la moitié de sa réserve d'essence se sent comme engourdi et il est difficile de faire naître chez lui une réaction émotionnelle forte. De plus, les épreuves mentales sont accomplies avec une pénalité de -1 jusqu'à ce que la moitié de l'essence perdue soit récupérée.
 
-Lorsque la réserve d'essence est gravement entamée, les choses deviennent plus sérieuses. À 1 ou 0 points d'essence, la victime sombre dans une profonde dépression. Tous les tests et épreuves subissent une pénalité de -3, et la personne trouve difficile de se concentrer ou de se soucier de quoi que ce soit. Si l'essence est réduite en dessous de 0, la victime doit passer un test difficile de volonté à -1 pour chaque groupe de 5 points d'essence en dessous de 0. S'il le rate, il peut soit perdre temporairement un niveau dans un attribut mental (le MJ peut laisser le joueur choisir lequel), soit gagner temporairement un défaut mental valant au moins 2 points.
+Lorsque la réserve d'essence est gravement entamée, les choses deviennent plus sérieuses. À 1 ou 0 points d'essence, la victime sombre dans une profonde dépression. Tous les tests et épreuves subissent une pénalité de -3, et la personne trouve difficile de se concentrer ou de se soucier de quoi que ce soit. Si l'essence est réduite en dessous de 0, la victime doit passer un <Roll difficulty="difficile">test difficile de Volonté</Roll> à -1 pour chaque groupe de 5 points d'essence en dessous de 0. S'il le rate, il peut soit perdre temporairement un niveau dans un attribut mental (le MJ peut laisser le joueur choisir lequel), soit gagner temporairement un défaut mental valant au moins 2 points.
 
 Si l'essence est réduite à -30 ou moins, le personnage doit en plus passer un test de survie, avec une pénalité de -1 pour chaque groupe de 10 points en dessous de -30. Les personnages tués par drain d'essence ne présentent aucune cause apparente de mort. La science médicale sera bien en peine de diagnostiquer autre chose qu'un "arrêt cardiaque" (ce qui signifie simplement que le cœur s'est arrêté de battre).
 

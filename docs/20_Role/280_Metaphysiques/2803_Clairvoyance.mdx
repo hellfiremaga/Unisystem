@@ -9,27 +9,44 @@ sidebar_position: 803
 
 import Sources from '@site/src/components/Sources';
 import Source from '@site/src/components/Source';
+import Roll from '@site/src/components/Roll';
 
 # <span className="font-clairvoyance">Clairvoyance</span>
+
+Depuis que l'humanité a conquis le don de conscience de soi (et peut être même avant), certaines personnes ont été bénies de sens et d'aptitudes au-delà du physique. Quelques privilégiés ont toujours été capables de lire dans les esprits des autres, de saisir des bribes du passé et du futur, et même d'affecter le monde directement sans autres outils que la force de leur volonté. Ces pouvoirs ont longtemps été connus sous le nom de "clairvoyance" ou "d'extralucide", comme nombre de ces aptitudes impliquent de sentir ou de voir des choses dépassant le cadre des cinq sens. La science a aussi catalogué ces pouvoirs, les appelant PES (Perception Extra-Sensorielle) et aptitudes psychiques ou psioniques. De tous les pouvoirs d'élus, la clairvoyance est la plus largement acceptée par le public. Son existence ne fait plus de doute pour la plupart des gens, bien que la communauté scientifique la nie encore vigoureusement. La plupart des gens n'ont pas eu affaire à ces pouvoirs, et ils sont susceptibles de réagir à de telles démonstrations par de la peur ou de la haine.
+
+La clairvoyance ne demande pas de rituels ou d'invocations, bien que certains psioniques aient un entraînement de mage et puissent utiliser les deux arts. Contrairement à la magie, la clairvoyance n'implique pas l'invocation de forces extérieures pour accomplir des épreuves, le pouvoir est entièrement interne. De plus, contrairement à la magie, les profanes ne peuvent pas neutraliser ces aptitudes.
 
 <Sources>
   <Source livre="WC1" page="167" />
   <Source livre="WC2" page="225" />
+  <Source livre="A1" page="136" />
   <Source livre="A2" page="225" />
 </Sources>
 
 ---
 
+
+
+
+
 ## <span className="font-clairvoyance">Pouvoirs psioniques</span>
+
+Chaque pouvoir de psionique est une branche du même arbre. Tous les pouvoirs sont apparentés, et tous les psioniques ont le potentiel de développer toutes ces aptitudes. Elles comprennent des aptitudes télépathiques (le pouvoir de communiquer avec et de contrôler d'autres esprits directement comme [conscience mentale](#conscience-mentale), [paroles mentales](#paroles-mentales) et [contrôle mental](#controle-mental)), des pouvoirs de psychokinétiques (le pouvoir de l'esprit sur la matière et l'énergie, comme [mains mentales](#mains-mentales) et [feu mental](#feu-mental)), et l'aptitude de voir dans d'autres lieux et temps que les sens normaux ne peuvent pas atteindre ([temps mental](#temps-mental), [perception mentale](#perception-mentale)).
+
+Chaque aptitude de psionique possède deux éléments : la force et l'art. La force de l'aptitude représente le pouvoir brut que le psionique possède. Elle détermine la distance à laquelle le psionique peut atteindre les autres avec ses aptitudes, la quantité de dommages qu'il peut infliger, la durée des effets qu'il crée. L'art représente le degré de maîtrise que le psionique possède dans l'utilisation de ses aptitudes.
 
 <Sources>
   <Source livre="WC1" page="167" />
   <Source livre="WC2" page="225" />
+  <Source livre="A1" page="137" />
   <Source livre="A2" page="225" />
 </Sources>
 
 ### <span className="font-clairvoyance">Les effets de la force</span>
 
+Tous les pouvoirs de psioniques ont une table qui montre les limites de l'aptitude à chacun des niveaux de force. Plus le niveau de force du pouvoir est élevé, plus il porte loin et ses aptitudes sont impressionnantes. Chaque niveau de force coûte 3 points de personnage jusqu'au niveau 5 et 6 points par la suite. Après la création de personnage, le coût augmente à 6 et 10 respectivement.
+
 <table>
   <thead>
     <tr>
@@ -52,11 +69,14 @@ import Source from '@site/src/components/Source';
 <Sources>
   <Source livre="WC1" page="167" />
   <Source livre="WC2" page="225" />
+  <Source livre="A1" page="137" />
   <Source livre="A2" page="225" />
 </Sources>
 
 ### <span className="font-clairvoyance">Les effets de l'art</span>
 
+L'art d'un pouvoir détermine à quel point le psionique est habile à le manier. La plupart des épreuves vont utiliser le niveau d'art du pouvoir ajouté à l'attribut approprié (généralement un attribut mental). Chaque art est appris comme une compétence spéciale coûtant 2 points  par niveau jusqu'au cinquième, et 5 points par niveau supplémentaire. Le coût est de 5 et 8 respectivement après la création du personnage.
+
 <table>
   <thead>
     <tr>
@@ -67,11 +87,11 @@ import Source from '@site/src/components/Source';
   <tbody>
     <tr>
       <td>1-5</td>
-      <td className="points-metaphysique">3 points / niveau</td>
+      <td className="points-metaphysique">2 points / niveau</td>
     </tr>
     <tr>
       <td>6+</td>
-      <td className="points-metaphysique">6 points / niveau</td>
+      <td className="points-metaphysique">5 points / niveau</td>
     </tr>
   </tbody>
 </table>
@@ -79,36 +99,58 @@ import Source from '@site/src/components/Source';
 <Sources>
   <Source livre="WC1" page="167" />
   <Source livre="WC2" page="225" />
+  <Source livre="A1" page="137" />
   <Source livre="A2" page="225" />
 </Sources>
 
 ### <span className="font-clairvoyance">Défense contre les pouvoirs psioniques</span>
 
+Les profanes peuvent résister à certains pouvoirs de psionique comme [contrôle mental](#controle-mental) en utilisant leur volonté. On peut se rendre compte des effets d'autres pouvoirs, comme [conscience mentale](#conscience-mentale) et [paroles mentales](#paroles-mentales) avec un <Roll difficulty="difficile">test difficile de Perception</Roll> (et au moins 3 niveaux de réussite), mais les humains normaux ne peuvent pas résister à de tels pouvoirs.
+
+Les élus peuvent utiliser leurs pouvoirs magiques ou psioniques pour résister à une intrusion. Les mages et canalisateurs d'essence peuvent projeter de l'essence pour interférer avec les attaques psychiques (voir [utiliser l'essence défensivement](/Essence#utiliser-essence-defensivement)). Un bouclier magique contre aussi l'utilisation de pouvoirs de psionique. La plupart des pouvoirs peuvent aussi être utilisés en défense contre des tentatives d'intrusion mentale ou contrôle d'esprit. Chaque entrée contient une description sur la façon d'utiliser ce pouvoir défensif. Les inspirés peuvent résister à n'importe quel pouvoir de psionique à l'aide d'un <Roll difficulty="simple">test simple de Volonté</Roll>.
+
 <Sources>
   <Source livre="WC1" page="167" />
   <Source livre="WC2" page="225" />
+  <Source livre="A1" page="137" />
   <Source livre="A2" page="225" />
 </Sources>
 
 ### <span className="font-clairvoyance">L'effet Gestalt</span>
 
+Un gestalt est un groupe de psioniques utilisant leurs pouvoirs ensemble pour augmenter leur force globale. Si les psioniques impliqués connaissent le pouvoir utilisé, le groupe additionne leurs forces combinées ensemble. Les psioniques qui n'ont pas le pouvoir utilisé ajoutent la moitié de la force de leur pouvoir le plus faible (arrondie au supérieur) au total. Le psionique qui a le niveau le plus élevé en art dans le pouvoir utilisé devient le "meneur" du gestalt, et toutes les épreuves se font avec l'art et l'attribut appropriés du meneur.
+
+*Par exemple, Julienne, Doug, Mark et Perin sont enfermés dans une cave car ils doivent être les prochaines victimes sacrificielles d'un culte satanique. Avant d'essayer de s'échapper, le groupe tente de contacter un cercle de sorcières qui vit dans la ville. Les quatre personnages ont tous des aptitudes de psionique. Julienne, Doug et Perin ont tous le pouvoir paroles mentales à des forces de 4, 3, et 6 respectivement. Mark n'a pas ce pouvoir mais c'est un puissant psionique avec conscience mentale à 8 et mains mentales à 4. Perin a l'art le plus élevé en paroles mentales, donc elle est le "meneur" du gestalt. Les forces additionnées totalisent 13 pour ceux qui ont ce pouvoir, plus les 2 niveaux de Mark (qui n'ajoute que la moitié de son niveau de pouvoir le plus faible), soit un total de 15. La portée de paroles mentales au niveau 15 est de 30 km par niveau de force du groupe plus la volonté du meneur (4). Tant que le groupe reste "connecté", il peut communiquer avec le cercle, s'il est dans un rayon de 600 km de leur localisation.*
+
 <Sources>
   <Source livre="WC1" page="168" />
   <Source livre="WC2" page="226" />
+  <Source livre="A1" page="138" />
   <Source livre="A2" page="225" />
 </Sources>
 
 ### <span className="font-clairvoyance">Essence et psioniques</span>
 
+La plupart des psioniques n'utilisent pas l'essence directement, mais leurs pouvoirs ont comme effets secondaires de renforcer leur énergie spirituelle. La réserve d'essence d'un psionique gagne <span className="points-essence">1 point supplémentaire par niveau de force et d'art dans chacun des pouvoirs qu'il possède</span>. *Par exemple, un psionique avec conscience mentale de force de 4 et d'art 3, et contrôle mental de force 3 et d'art 6, ajouterait 16 points d'essence à sa réserve.* Cependant, la plupart du temps, l'essence accrue d'un psionique est plus une malédiction qu'une bénédiction car cela le rend plus facilement détectable par d'autres élus et en fait une proie plus désirable pour les prédateurs surnaturels.
+
+Certains psioniques apprennent aussi l'art de la magie, et sont particulièrement craints en raison de la combinaison de ces pouvoirs. D'autres ont l'aptitude de canaliser l'essence, ce qui leur donne un avantage énorme puisqu'ils peuvent augmenter leurs pouvoirs naturels ainsi. Les personnages qui ont la [canalisation d'essence](./QualiteDefaut#canalisation-essence) peuvent augmenter temporairement la force de n'importe lequel de leurs pouvoirs de psionique en dépensant des points d'essence. Chaque groupe de 2 points d'essence dépensés augmente la force d'un pouvoir de 1 au cours de sa prochaine utilisation. Seule la quantité d'essence que le personnage peut canaliser en un tour peut servir pour augmenter un pouvoir de psionique. Contrairement aux invocations, un personnage ne peut pas prendre plusieurs tours pour accumuler l'essence afin d'augmenter un pouvoir de psionique.
+
 <Sources>
   <Source livre="WC1" page="168" />
   <Source livre="WC2" page="226" />
+  <Source livre="A1" page="138" />
   <Source livre="A2" page="225" />
 </Sources>
 
 ---
 
+
+
+
+
 ## <span className="font-clairvoyance">Liste des pouvoirs des psioniques</span>
+
+La liste suivante contient les pouvoirs de psioniques les plus courants, leurs avantages et limitations, et certains des détails sur ce qu'un utilisateur habile peut faire avec eux. La plupart des pouvoirs ont une table de force (et certains ont une table d'art) pour déterminer les résultats des épreuves réussies. Un psionique avec une force ou un art d'un certain niveau peut choisir les effets d'un niveau inférieur.
 
 ### <span className="font-clairvoyance">Tableau récapitulatif des pouvoirs psioniques</span>  {/* #tableau-pouvoir */}
 
@@ -127,15 +169,17 @@ import Source from '@site/src/components/Source';
       <td>
         <a href="./Glossaire#wc1">WC1 p168</a><br />
         <a href="./Glossaire#wc2">WC2 p232</a><br />
+        <a href="./Glossaire#a1">A1 p138</a><br />
         <a href="./Glossaire#a2">A2 p231</a>
       </td>
     </tr>
     <tr>
-      <td>[Contrôle mentale](#controle-mental)</td>
+      <td>[Contrôle mental](#controle-mental)</td>
       <td>Mindrule</td>
       <td>
         <a href="./Glossaire#wc1">WC1 p169</a><br />
         <a href="./Glossaire#wc2">WC2 p231</a><br />
+        <a href="./Glossaire#a1">A1 p140</a><br />
         <a href="./Glossaire#a2">A2 p230</a>
       </td>
     </tr>
@@ -145,6 +189,7 @@ import Source from '@site/src/components/Source';
       <td>
         <a href="./Glossaire#wc1">WC1 p172</a><br />
         <a href="./Glossaire#wc2">WC2 p227</a><br />
+        <a href="./Glossaire#a1">A1 p143</a><br />
         <a href="./Glossaire#a2">A2 p226</a>
       </td>
     </tr>
@@ -154,6 +199,7 @@ import Source from '@site/src/components/Source';
       <td>
         <a href="./Glossaire#wc1">WC1 p171</a><br />
         <a href="./Glossaire#wc2">WC2 p229</a><br />
+        <a href="./Glossaire#a1">A1 p141</a><br />
         <a href="./Glossaire#a2">A2 p229</a>
       </td>
     </tr>
@@ -163,6 +209,7 @@ import Source from '@site/src/components/Source';
       <td>
         <a href="./Glossaire#wc1">WC1 p170</a><br />
         <a href="./Glossaire#wc2">WC2 p228</a><br />
+        <a href="./Glossaire#a1">A1 p140</a><br />
         <a href="./Glossaire#a2">A2 p227</a>
       </td>
     </tr>
@@ -172,6 +219,7 @@ import Source from '@site/src/components/Source';
       <td>
         <a href="./Glossaire#wc1">WC1 p173</a><br />
         <a href="./Glossaire#wc2">WC2 p230</a><br />
+        <a href="./Glossaire#a1">A1 p144</a><br />
         <a href="./Glossaire#a2">A2 p230</a>
       </td>
     </tr>
@@ -181,6 +229,7 @@ import Source from '@site/src/components/Source';
       <td>
         <a href="./Glossaire#wc1">WC1 p169</a><br />
         <a href="./Glossaire#wc2">WC2 p233</a><br />
+        <a href="./Glossaire#a1">A1 p139</a><br />
         <a href="./Glossaire#a2">A2 p232</a>
       </td>
     </tr>
@@ -190,6 +239,7 @@ import Source from '@site/src/components/Source';
       <td>
         <a href="./Glossaire#wc1">WC1 p174</a><br />
         <a href="./Glossaire#wc2">WC2 p235</a><br />
+        <a href="./Glossaire#a1">A1 p145</a><br />
         <a href="./Glossaire#a2">A2 p234</a>
       </td>
     </tr>
@@ -199,6 +249,7 @@ import Source from '@site/src/components/Source';
       <td>
         <a href="./Glossaire#wc1">WC1 p172</a><br />
         <a href="./Glossaire#wc2">WC2 p234</a><br />
+        <a href="./Glossaire#a1">A1 p143</a><br />
         <a href="./Glossaire#a2">A2 p233</a>
       </td>
     </tr>
@@ -211,9 +262,19 @@ import Source from '@site/src/components/Source';
 
 ###	<span className="font-clairvoyance">Conscience mentale</span>  {/* #conscience-mentale */}
 
+La pensée est une expression de l'essence. A la base, les "ondes de pensées" sont sur la même longueur d'onde que le flux de l'essence. Cela signifie que tout pouvoir de psionique qui fonctionne sur l'esprit d'autrui a des effets similaires sur les créatures et constructions mentales d'essence, ce qui inclut les effets magiques. Les personnages qui ont l'aptitude de voir les pensées des autres, peuvent aussi voir les flux d'essence et êtres spirituels habituellement invisibles. Même un niveau de force de 1 suffit à voir une entité spirituelle qui entre dans un rayon de 10 mètres autour du personnage, à moins que l'entité n'essaye de rester cachée (une épreuve résistée utilisant <Roll>Perception + Art de Conscience Mentale</Roll> du psionique contre un <Roll difficulty="simple">test simple de Volonté</Roll> de l'esprit est nécessaire dans ce cas).
+
 #### <span className="font-clairvoyance">Utiliser conscience mentale</span>
 
+L'utilisation la plus courante de conscience mentale est de lire les esprits des autres. La cible du sondage mental doit être à portée (qui est déterminée par le niveau de force de conscience mentale du psionique) et dans la ligne de vue du psionique, à moins d'avoir été contacté précédemment. Cette épreuve utilise <Roll>Perception + Art de Conscience mentale</Roll>. Les niveaux de succès de l'épreuve déterminent à quelle profondeur le psionique voit dans l'esprit de la cible.
+
+Les profanes qui réussissent un <Roll difficulty="difficile">test difficile de Perception</Roll> peuvent sentir quelque chose d'étrange, avoir le sentiment d'être observé ou une perturbation à l'arrière de leur esprit, mais à moins d'avoir de l'expérience et des connaissances dans le domaine des phénomènes psychiques, ils ne sauront pas exactement ce qui se passe. Les élus peuvent résister à l'intrusion de plusieurs façons. De tels cas sont traités comme des épreuves résistées, les élus utilisant leur clairvoyance, magie ou autres aptitudes pour combattre le sondage mental.
+
+La plupart du temps, conscience mentale produit des flashs d'informations de courte durée. Une tentative réussie révèle des images et des mots provenant de l'esprit du sujet. Un contact prolongé peut être tenté mais fatiguant et difficile. Pour maintenir un contact d'esprit à esprit, le psionique doit réussir une nouvelle épreuve de <Roll>Volonté + Art de Conscience mentale</Roll>. Chaque niveau de réussite permet une minute d'observation constante. Chaque minute de contact draine D4 (2) points d'endurance, et nécessite une grande concentration. Si le psionique est attaqué ou distrait, le contact est automatiquement perdu. Pendant ce temps, le psionique peut lire dans les pensées et mémoires de la cible à volonté.
+
 #### <span className="font-clairvoyance">Utiliser conscience mentale défensivement</span>
+
+Un personnage ayant conscience mentale peut essayer de résister aux attaques mentales. On peut résister à toute magie, pouvoir de psionique ou toutes les aptitudes qui contrôlent, sondent ou influencent l'esprit en utilisant <Roll>Volonté + Force de Conscience mentale</Roll>. Ceci est traité comme une épreuve résistée.
 
 #### <span className="font-clairvoyance">Table de force de conscience mentale</span>
 
@@ -231,27 +292,27 @@ import Source from '@site/src/components/Source';
     </tr>
     <tr>
       <td>2</td>
-      <td>Peut atteindre l'esprit des autres dans un rayon d'1 mètres pas niveau de (Volonté + Force de Conscience mentale).</td>
+      <td>Peut atteindre l'esprit des autres dans un rayon d'1 mètre par niveau de (Volonté + Force de conscience mentale).</td>
     </tr>
     <tr>
       <td>3</td>
-      <td>La portée augmente à 5 mètres par niveau de (Volonté + Force de Conscience mentale).</td>
+      <td>La portée augmente à 5 mètres par niveau de (Volonté + Force de conscience mentale).</td>
     </tr>
     <tr>
       <td>5</td>
-      <td>La portée augmente à 50 mètres par niveau de (Volonté + Force de Conscience mentale). La ligne de vue n'est plus nécessaire. Le psionique peut scruter une zone à la recherche d'un esprit particulier, du moment qu'il a contacté télépathiquement cet esprit par le passé.</td>
+      <td>La portée augmente à 50 mètres par niveau de (Volonté + Force de conscience mentale). La ligne de vue n'est plus nécessaire. Le psionique peut scruter une zone à la recherche d'un esprit particulier, du moment qu'il a contacté télépathiquement cet esprit par le passé.</td>
     </tr>
     <tr>
       <td>6</td>
-      <td>La portée augmente à 100 mètres par niveau de (Volonté + Force de Conscience mentale).</td>
+      <td>La portée augmente à 100 mètres par niveau de (Volonté + Force de conscience mentale).</td>
     </tr>
     <tr>
       <td>10</td>
-      <td>La portée augmente à 1.5 km par niveau de (Volonté + Force de Conscience mentale).</td>
+      <td>La portée augmente à 1.5 km par niveau de (Volonté + Force de conscience mentale).</td>
     </tr>
     <tr>
       <td>15+</td>
-      <td>La portée augmente à 30 km par niveau de (Volonté + Force de Conscience mentale).</td>
+      <td>La portée augmente à 30 km par niveau de (Volonté + Force de conscience mentale).</td>
     </tr>
   </tbody>
 </table>
@@ -288,6 +349,7 @@ import Source from '@site/src/components/Source';
 <Sources>
   <Source livre="WC1" page="168" />
   <Source livre="WC2" page="232" />
+  <Source livre="A1" page="138" />
   <Source livre="A2" page="231" />
 </Sources>
 
@@ -299,9 +361,19 @@ import Source from '@site/src/components/Source';
 
 ###	<span className="font-clairvoyance">Contrôle mental</span>  {/* #controle-mental */}
 
+Ce pouvoir permet au psionique de contrôler les esprits des autres. Ils peuvent demander à la cible d'exécuter leurs ordres, et même de forcer les gens à faire des choses qu'elles ne feraient jamais normalement. Obliger les gens à faire quelque chose qui va à l'encontre de leur personnalité (pousser quelqu'un à assassiner un être cher, par exemple) est bien plus difficile à accomplir que de pousser la personne à faire quelque chose qu'elle envisageait de faire (comme convaincre un assaillant déjà effrayé de s'enfuir). Aux niveaux de force les plus élevés, contrôle mental permet au psionique de prendre le contrôle complet de la cible, devenant le maître de cette marionnette.
+
 #### <span className="font-clairvoyance">Utiliser contrôle mental</span>
 
+Les psioniques qui utilisent contrôle mental doivent avoir la cible dans leur ligne de vue. La victime doit être en mesure de regarder le psionique dans les yeux ou d'entendre sa voix. Si un contact oculaire est utilisé, le psionique doit utiliser paroles mentales pour communiquer télépathiquement ses ordres, autrement, les suggestions devront être énoncées à haute voix.
+
+Contrôle mental est une épreuve résistée utilisant <Roll>Volonté + Art du pouvoir</Roll> contre un <Roll difficulty="difficile">test difficile de Volonté</Roll> de la part de la victime. Les élus peuvent être capables de remplacer ce test par une défense psychique, d'essence ou magique. Si les ordres sont totalement contraires à ce que la victime ferait en temps normal, la cible obtient un bonus de +3 à +7 à son test de volonté. Ceci est laissé à l'appréciation du MJ. Gardez à l'esprit qu'il est plus facile de suggérer "Ce ne sont pas des androïdes que vous recherchez" que d'ordonner "utiliser ton arme à feu contre ton partenaire puis suicide-toi".
+
+La force du pouvoir détermine la puissance des ordres et l'envergure du contrôle exercé.
+
 #### <span className="font-clairvoyance">Utiliser contrôle mental défensivement</span>
+
+Le même pouvoir qui permet au psionique de contrôler les autres lui permet aussi de rester maître de lui-même. S'il est attaqué par une forme de contrôle de l'esprit (incluant une tentative ennemie d'utiliser Contrôle mental), le psionique résiste avec <Roll>Volonté + Force de Contrôle mental</Roll>.
 
 #### <span className="font-clairvoyance">Table de force de contrôle mental</span>
 
@@ -315,7 +387,7 @@ import Source from '@site/src/components/Source';
   <tbody>
     <tr>
       <td>1</td>
-      <td>Peut faire hésiter une personne avant qu'elle n'agisse, ou la faire suivre une suggestion raisonnable</td>
+      <td>Peut faire hésiter une personne pendant quelques secondes avant qu'elle n'agisse, ou la faire suivre une suggestion raisonnable</td>
     </tr>
     <tr>
       <td>3</td>
@@ -339,6 +411,7 @@ import Source from '@site/src/components/Source';
 <Sources>
   <Source livre="WC1" page="169" />
   <Source livre="WC2" page="231" />
+  <Source livre="A1" page="140" />
   <Source livre="A2" page="230" />
 </Sources>
 
@@ -350,9 +423,17 @@ import Source from '@site/src/components/Source';
 
 ###	<span className="font-clairvoyance">Feu mental</span>  {/* #feu-mental */}
 
+Ce pouvoir, aussi appelé pyrokinésie, transforme la force interne du sujet en pure énergie. Le feu est la manifestation la plus courante de ce pouvoir. Des cas de combustions spontanées ont été le résultat de l'utilisation par des psioniques malfaisants de ce pouvoir sur des ennemis, ou de psioniques qui ont mal jugé leurs aptitudes et se sont mis feu accidentellement. Feu mental est un dangereux pouvoir car toute l'essence qui est transformée en feu acquiert un caractère malicieux et destructeur. Le psionique doit apprendre à contrôler ce pouvoir ou bien il se retournera contre des innocents ou contre lui-même.
+
 #### <span className="font-clairvoyance">Utiliser feu mental</span>
 
+Les épreuves de feu mental utilisent <Roll>Volonté + Art de Feu mental</Roll>. Si l'épreuve est réussie, des flammes apparaissent quelque part dans la ligne de vue du psionique. Si le psionique utilise ce pouvoir intensivement pendant une courte période (pendant une minute par exemple), il doit réussir un <Roll difficulty="simple">test simple de Volonté</Roll> pour être sûr que le feu n'échappera pas à son contrôle. Ajoutez les niveaux de réussite de la dernière épreuve de feu mental à ce test. En cas d'échec, un effet de flammes aléatoire se produit, avec un niveau de force de 1 à 4 (choisis par un D4 ou à la discrétion du MJ). Si l'échec arrive en résultat d'un jet de 1, l'effet aléatoire affecte directement le psionique !
+
+Le psionique peut faire apparaître le feu directement sur la victime, aucune esquive n'est alors possible, mais la cible d'une telle attaque peut faire un <Roll difficulty="difficile">test difficile de Volonté</Roll> pour résister à ces effets. Si la victime remporte l'épreuve résistée, le pouvoir de feu mental échoue, repoussé par les pouvoirs psychiques latents qui existent en tout être humain. Enflammer quelque chose près de quelqu'un ne peut pas être résisté, mais la victime peut tenter alors une esquive. Les esquives sont aussi possibles contre les jets et les boules de flammes.
+
 #### <span className="font-clairvoyance">Utiliser feu mental défensivement</span>
+
+Le personnage peut s'entourer d'une aura d'air incroyablement chaud qui fait fondre les balles, brûle toute personne essayant de le toucher, et détourne les attaques énergétiques ou de flammes. Tant que cette aptitude est active, aucune autre utilisation de feu mental n'est possible. Ce "bouclier" de feu réduit le multiplicateur de dommages de toute attaque énergétique ou de flamme de 1 par niveau de force de feu mental (s'il est réduit à 0 ou moins, aucun dommage n'est infligé). Il a aussi une valeur d'armure de 2 fois le niveau de force de feu mental (ainsi, un personnage ayant feu mental à 3 soustrait 6 points aux dégâts qui lui sont infligés). Enfin, quelqu'un qui s'approcherait à moins d'un mètre du personnage subirait D6 (3) fois le niveau de force de feu mental du psionique en dommage. Feu mental ne protège pas des attaques basées sur l'essence comme l'invocation feu de l'âme.
 
 #### <span className="font-clairvoyance">Table de force de feu mental</span>
 
@@ -370,7 +451,7 @@ import Source from '@site/src/components/Source';
     </tr>
     <tr>
       <td>2</td>
-      <td>Une flamme de la taille d'une torche, infligeant D4 (2) points de dommages, est créée. Elle peut embraser des substances inflammables (chiffons huileux, feuilles séchées, …)</td>
+      <td>Une flamme de la taille d'une torche, infligeant D4 (2) points de dégâts par niveau de force de feu mental, est créée. Elle peut embraser des substances inflammables (chiffons huileux, feuilles séchées, …)</td>
     </tr>
     <tr>
       <td>3</td>
@@ -378,11 +459,11 @@ import Source from '@site/src/components/Source';
     </tr>
     <tr>
       <td>4</td>
-      <td>Un jet de flamme causant D6 (3) points de dommages par groupe de 2 niveaux de force de feu mental est crée. La portée est égale à le volonté plus le niveau de force en mètres</td>
+      <td>Un jet de flamme causant D6 (3) points de dégâts par niveau de force de feu mental est créé. La portée est égale à la volonté plus le niveau de force en mètres</td>
     </tr>
     <tr>
       <td>5</td>
-      <td>Une boule de feu causant D4 (2) points de dommages par groupe de 2 niveaux de force en feu mental peut être lancée. La portée est égale à (volonté + Force de feu mental) x 10 mètres. Les modificateurs de portée sont les mêmes que pour les armes à feu</td>
+      <td>Une boule de feu causant D4 (2) points de dommages par niveau de force en feu mental peut être lancée. La portée est égale à (volonté + Force de feu mental) x 10 mètres. Les modificateurs de portée sont les mêmes que pour les armes de poing.</td>
     </tr>
     <tr>
       <td>6</td>
@@ -390,14 +471,14 @@ import Source from '@site/src/components/Source';
     </tr>
     <tr>
       <td>7</td>
-      <td>Peut engloutir une personne dans les flammes, causant D6 (3) x volonté points de dommages</td>
+      <td>Peut engloutir une personne dans les flammes, causant D8 (4) par niveau de force de feu mental points de dommages</td>
     </tr>
     <tr>
       <td>9</td>
-      <td>Tout ce qui est même vaguement inflammables (bois humide, tissu ignifugé) peut être enflammé et le métal peut être fondu</td>
+      <td>Tout ce qui est même vaguement inflammable (bois humide, tissu ignifugé) peut être enflammé et le métal peut être fondu</td>
     </tr>
     <tr>
-      <td>10</td>
+      <td>10+</td>
       <td>Peut allumer des feux dans une zone de 1 mètre de rayon par niveau de volonté. Toute personne se trouvant dans la zone est engloutie par les flammes et prend les dommages indiqués précédemment</td>
     </tr>
   </tbody>
@@ -406,8 +487,15 @@ import Source from '@site/src/components/Source';
 <Sources>
   <Source livre="WC1" page="172" />
   <Source livre="WC2" page="227" />
+  <Source livre="A1" page="143" />
   <Source livre="A2" page="226" />
 </Sources>
+
+:::tip
+
+Dans le livre de base Armageddon, le septième niveau de force cause D6 (3) points de dégâts au lieu de D8 (4). J'ai conservé cette dernière valeur qui me semble mieux correspondre à la puissance de ce pouvoir.
+
+:::
 
 [Retour au tableau récapitulatif des pouvoirs psioniques](#tableau-pouvoir)
 
@@ -417,9 +505,21 @@ import Source from '@site/src/components/Source';
 
 ###	<span className="font-clairvoyance">Guérison mentale</span>  {/* #guerison-mentale */}
 
+Les guérisseurs capables de soigner les blessures, reconstituer un corps mutilé, et de guérir les horribles maladies ont été le centre d'innombrables légendes parmi les peuples de toutes les cultures. Certains de ces guérisseurs utilisent la magie, alors que d'autres utilisent leur foi. Certains ont l'aptitude innée de prendre la souffrance et la douleur des autres et de les absorber en eux-mêmes. Guérison mentale est très puissante, et aux niveaux les plus hauts, peut rendre le psionique presque immortel. Guérir les blessés est toujours un processus très épuisant, même se guérir soi-même est fatiguant, à la fois physiquement et émotionnellement.
+
 #### <span className="font-clairvoyance">Utiliser guérison mentale</span>
 
+Quand il soigne une blessure ou une maladie, le psionique doit être en contact physique avec le patient. Guérir quelqu'un est une épreuve de <Roll>Volonté + Art de Guérison mentale</Roll>. Le degré de guérison possible est déterminé par la force du pouvoir.
+
+Le processus de guérison est extrêmement douloureux cependant, parce que le guérisseur doit ressentir les affres et souffrances de la victime. Même si le patient est sous sédatif, le guérisseur ressentira complètement les tourments que les anesthésiques ont masqués. Bien que les psioniques apprennent tôt à se détacher de la douleur, le faire est une expérience exténuante. Après que la guérison mentale soit achevée, le personnage doit réussir un <Roll difficulty="difficile">test difficile de Volonté</Roll> ou perdre 1 point d'essence et 1 point d'endurance par groupe de 2 points soignés (arrondis à l'inférieur). Chaque tentative de guérison supplémentaire sur la même personne dans la même période de 24 heures ajoute une pénalité cumulative de -1 au test de volonté.
+
+Soigner une maladie risque aussi de drainer le guérisseur si le test de volonté échoue. Des maladies bénignes (rhume, grippe…) drainent 2 points d'essence et d'endurance. Des maladies moyennes (variole, pneumonie…) drainent 5 points d'essence et d'endurance. Des maladies graves (tuberculose, malaria) drainent 10 points d'essence et d'endurance et des maladies mortelles (cancer, SIDA) drainent 20 points d'essence et d'endurance. Ces pertes sont récupérées normalement.
+
+Se guérir soi-même  est également possible, mais le test de volonté pour résister au drainage subit une pénalité de -2. Un personnage qui a guérison mentale et d'autres compétences médicales peut utiliser ses pouvoirs plus subtilement. Une épreuve de <Roll>Perception + Art de Guérison mentale</Roll> ajoute +1 à toutes les épreuves de compétence médicale par niveau de réussite atteint. Ceci est fait en utilisant le pouvoir comme un outil de diagnostic.
+
 #### <span className="font-clairvoyance">Utiliser guérison mentale défensivement</span>
+
+Ce pouvoir peut contrer tout pouvoir, ou attaque surnaturelle qui attaque directement le corps du psionique et sa santé. Les malédictions qui affectent le corps, le pouvoir de [Meurtre mental](#meurtre-mental), et certains pouvoirs nécromantiques qui causent des dommages peuvent tous être résistés par <Roll>Volonté + Force de Guérison mentale</Roll>. En combat, un psionique peut essayer de régénérer des dommages au fur et à mesure qu'ils sont infligés. Ceci compte comme une action, et est habituellement la seule action possible, à moins que le personnage ne souhaite diviser sa concentration (voir [règles - actions multiples](./RegleCombat#actions-multiples)).
 
 #### <span className="font-clairvoyance">Table de force de guérison mentale</span>
 
@@ -437,11 +537,11 @@ import Source from '@site/src/components/Source';
     </tr>
     <tr>
       <td>4</td>
-      <td>Les blessures sont guéries au rythme de D4 (2) points de vie ou d'endurance par niveau de force de guérison mentale. Les maladies moyennes peuvent être traitées et soignées.</td>
+      <td>Les blessures sont guéries au rythme de D6 (3) points de vie ou d'endurance par niveau de force de guérison mentale. Les maladies moyennes peuvent être traitées et soignées. Les membres mutilés ou gravement blessés (résultat d'une blessure récente) peuvent être soignés.</td>
     </tr>
     <tr>
       <td>6</td>
-      <td>Les blessures sont soignées au rythme de D6 (3) points de vie ou d'endurance par niveau de force de guérison mentale. Les maladies graves peuvent être traitées et soignées. Les membres mutilés ou gravement blessés (résultat d'une blessure récente) peuvent être soignés.</td>
+      <td>Les maladies graves peuvent être traitées et soignées.</td>
     </tr>
     <tr>
       <td>8</td>
@@ -449,14 +549,17 @@ import Source from '@site/src/components/Source';
     </tr>
     <tr>
       <td>10+</td>
-      <td>Une reconstitution complète cellulaire est possible. Les membres mutilés (quelque soit le moment où ils l'ont été) peuvent être totalement soignés, bien qu'un membre manquant ne puisse être régénéré. Une personne qui viens de décéder peut être ressuscité (voir [Règles - Réanimation](./RegleBlessure#reanimation))</td>
+      <td>Une reconstitution complète cellulaire est possible. Les membres mutilés (quel que soit le moment où ils l'ont été) peuvent être totalement soignés, bien qu'un membre manquant ne puisse être régénéré. Les maladies graves peuvent être guéries, ou une personne qui vient de décéder peut être ressuscité (voir [Règles - Réanimation](./RegleBlessure#reanimation))</td>
     </tr>
   </tbody>
 </table>
 
+Passé le dixième niveau, le personnage peut arrêter le processus de vieillissement, se rendant effectivement immortel. Le personnage ne fait que cesser de vieillir à ce niveau, il ne peut pas inverser son âge chronologique actuel et il peut encore être tué, par accident ou intentionnellement. En termes de jeu, il n'y a pas d'effets visibles quand ce personnage atteint ce niveau, à moins que la campagne ne couvre plusieurs décennies. Le personnage sera simplement "figé" à son âge actuel. Des personnages débutants ayant ce niveau de guérison mentale (en supposant que le MJ le permette) peuvent se procurer la qualité [âge](./QualiteDefaut#age).
+
 <Sources>
   <Source livre="WC1" page="171" />
   <Source livre="WC2" page="229" />
+  <Source livre="A1" page="141" />
   <Source livre="A2" page="229" />
 </Sources>
 
@@ -468,9 +571,29 @@ import Source from '@site/src/components/Source';
 
 ###	<span className="font-clairvoyance">Mains mentales</span>  {/* #mains-mentales */}
 
+C'est le pouvoir de déplacer des objets avec son seul esprit, souvent appelé télékinésie ou psychokinésie par les parapsychologues. Un personnage qui a mains mentales peut déplacer des objets, les lancer et même les manipuler. Un psionique compétent peut jouer du piano à distance, ou utiliser une machine à écrire sans avoir à la toucher physiquement. Les psioniques les plus puissants peuvent aisément balancer des voitures, écraser des objets et des gens avec des "mains invisibles" et même démolir des maisons. Heureusement, de telles phénomènes sont rares, du moins, pour l'instant.
+
 #### <span className="font-clairvoyance">Utiliser mains mentales</span>
 
+Déplacer des objets en ligne droite utilise <Roll>Intelligence + Art de Mains mentales</Roll>. Tout objet dans la ligne de vue du psionique peut être saisi par ce pouvoir. Le poids maximum qui peut être soulevé et déplacé (lentement) est déterminé par la force du pouvoir. Dans ce cas, la force du pouvoir fonctionne exactement comme l'attribut force (la même table est applicable, voir [attribut - force](./Attributs#force) ou ci-dessous).
+
+Pour déterminer la vitesse de déplacement de l'objet, soustrayez le niveau de force nécessaire pour le soulever du total de la force de Mains mentales. Prenez la différence (arrondis au supérieur) et multipliez la par 15, le résultat est la vitesse de déplacement de l'objet en km/h. *Par exemple, un personnage avec une force de Mains mentales de 5 peut soulever jusqu'à 125 kg. Un objet de 5 kg nécessite une force inférieure à 1, donc le psionique utilise sa force entière de 5, multipliée par 10, il peut donc déplacer l'objet jusqu'à 75 km/h. En utilisant la même méthode, le psionique peut léviter. Si le personnage pèse 100 kg (ce qui nécessite une force de 4), il peut voler (ou plutôt flotter) à une vitesse de 15 km/h.*
+
+Projeter des objets utilise <Roll>Dextérité + Art de Mains mentales</Roll>. Les objets lancés peuvent être esquivés normalement. La plupart des petits objets (de la taille d'une main ou plus petit) infligent D4 (2) x force de mains mentales points de dommages. Lancer à une grande distance est sujet à des pénalités de portée (utilisez la portée des armes de poing, voir [règles - portée](./RegleCombat#table-modificateurs-distance)).
+
+Les objets massifs (qui nécessitent un niveau de force de mains mentales élevé pour être lancés) font D6 (3) à D12 (6) points de dommages multipliés par le niveau de force de mains mentales moins le niveau de force nécessaire pour soulever l'objet. Ceci est dû au fait que les objets très lourds, qui requièrent une grande puissance rien que pour les soulever, ne volent pas aussi vite, infligeant moins de dommages. Voir la [table de dommages des objets lancés par mains mentales](#table-objet-lance) pour les dommages d'objets et le minimum de force de mains mentales nécessaire pour les soulever. Si la force de mains mentales du personnage est inférieure à ce nombre, il peut être capable de soulever et de déplacer l'objet très lentement, mais l'objet n'inflige pas ou très peu de dommages.
+ 
+*Par exemple, Scannin' Joe a un niveau de force de mains mentales de 9. Il peut lancer un petit objet (une pierre de 3.5 kg par exemple) à de très grande vitesses, infligeant D4 x 9 (18) points de dommages. Il pourrait soulever un sac de 100 kg de graviers et le lancer plus lentement, infligeant D8 x 5 (20) points de dommages. Le multiplicateur (5) est le résultat de la soustraction de 4 (la force nécessaire pour soulever ce poids) à sa force de mains mentales de 9. Et il peut projeter une moto de 500 kg, mais à une vitesse à peine suffisante pour infliger D10 (5) de dommages (sans multiplicateur).*
+
+Le psionique peut aussi donner des "coups de poing" invisibles en projetant des jets solides d'énergie télékinétique. Ces coups utilisent l'<Roll>Art de Mains mentales + Bagarre</Roll> pour toucher la cible. Les profanes ne peuvent pas voir venir les coups et ne peuvent pas se défendre contre eux, excepté en sautant partout et en espérant faire rater le psionique (leur seule défense devient alors un <Roll difficulty="difficile">test difficile de Dextérité</Roll>, et seulement s'ils réalisent ce qui se passe). Les élus peuvent voir l'essence de ces attaques et peuvent esquiver ou se défendre normalement. Les coups de poing télékinétiques infligent 1 point de dégâts par niveau de force de mains mentales.
+
+Il est possible d'utiliser mains mentales pour manipuler des armes et des machines à distance, mais cela nécessite un degré élevé de concentration et d'être très compétent. Le MJ détermine quelle compétence est nécessaire. Cela fonctionne comme une épreuve, mais au lieu d'un attribut et d'une compétence, le personnage utilise l'art de mains mentales (en remplacement de l'attribut) et une compétence. De telles utilisations ont une pénalité de -1 à -6, selon la complexité de l'épreuve. Par exemple, utiliser une arme nécessiterait <Roll>Art de Mains mentales + compétence d'arme appropriée</Roll> avec une pénalité d'au moins -2 (pour une arme blanche comme une épée) à -4 (pour un pistolet ou une arme à feu semblable). Crochetage peut avoir des pénalités de -4 à -5 s'il est accompli à distance.
+
+Alternativement, le psionique peut vouloir utiliser mains mentales pour augmenter ses propres aptitudes physiques. Ainsi, un personnage qui essaie de soulever quelque chose avec ses mains peut ajouter la force de mains mentales à sa force physique.
+
 #### <span className="font-clairvoyance">Utiliser mains mentales défensivement</span>
+
+Mains mentales peut être utilisé pour détourner des attaques physiques. Une "parade" télékinétique utilise <Roll>Dextérité + Art de Mains mentales</Roll>, et peut détourner toute attaque que le psionique peut voir (les flèches peuvent être vues, mais les balles sont trop rapides pour être parées). Alternativement, le psionique peut se concentrer sur la projection de son pouvoir télékinétique autour de lui-même, comme une "bulle" qui agit comme une armure invisible. Ceci est une épreuve impliquant <Roll>Intelligence + Art de Mains mentales</Roll>, chaque niveau de réussite augmente la durée du champ de protection d'une minute. La bulle d'énergie a une valeur d'armure de D4 (2) x (force de mains mentales / 2 (arrondis au supérieur)). Elle va ralentir et interférer avec toute attaque physique.
 
 #### <span className="font-clairvoyance">Table de force de mains mentales</span>
 
@@ -509,7 +632,7 @@ import Source from '@site/src/components/Source';
   </tbody>
 </table>
 
-#### <span className="font-clairvoyance">Table de dommages des objets lancés par mains mentales</span>
+#### <span className="font-clairvoyance">Table de dommages des objets lancés par mains mentales</span> {/* #table-objet-lance */}
 
 <table>
   <thead>
@@ -558,9 +681,12 @@ import Source from '@site/src/components/Source';
   </tbody>
 </table>
 
+Pour les objets plus lourds, déterminez le niveau de pouvoir nécessaire pour les soulever et sous-le du multiplicateur en ce qui concerne les dommages
+
 <Sources>
   <Source livre="WC1" page="170" />
   <Source livre="WC2" page="228" />
+  <Source livre="A1" page="140" />
   <Source livre="A2" page="227" />
 </Sources>
 
@@ -572,9 +698,19 @@ import Source from '@site/src/components/Source';
 
 ###	<span className="font-clairvoyance">Meurtre mental</span>  {/* #meurtre-mental */}
 
+Ce pouvoir mortel est le contraire de [guérison mentale](#guerison-mentale). Il peut briser le corps de la victime, provoquant des effets mortels allant de l'attaque cardiaque à l'explosion de la tête! Ce pouvoir peut aussi être utilisé contre des créatures surnaturelles en ciblant directement leur essence ou en brisant leur corps matériel. Le principal défaut de cette puissance est qu'elle demande une intense concentration, comme [guérison mentale](#guerison-mentale). Elle draine le psionique physiquement et émotionnellement. Bien que la connexion entre le psionique et sa cible ne soit pas aussi intense avec meurtre mental qu'avec guérison mentale, une portion suffisante de souffrance que le psionique inflige lui est renvoyée pour lui faire payer un lourd tribut.
+
+Les tueurs mentaux sont craints même par les autres élus qui se méfient d'eux. La Cabale de la psyché décourage l'entraînement et la pratique de ce pouvoir, considérant qu'il n'a aucune qualité rédemptrice.
+
 #### <span className="font-clairvoyance">Utiliser meurtre mental</span>
 
+La cible doit être dans la ligne de vue du psionique. Une attaque de Meurtre mental est résolue comme une épreuve résistée, utilisant <Roll>Volonté + Art de Meurtre mental</Roll> contre <Roll>Volonté + Constitution</Roll> de la victime. Meurtre mental peut aussi être résisté par tout autre pouvoir ou invocation qui guérit les dommages, qui bloque les sondages mentaux ou qui restreint le flot d'essence. Le psionique peut choisir d'infliger des dommages de point de vie, d'endurance ou d'essence. Le degré de dommage est déterminé par le niveau de force de meurtre mental.
+
+Le psionique ne sort pas indemne après avoir blessé sa cible. Il ressent une partie de la douleur que la victime endure, et peut, en conséquence, perdre de l'endurance ou de l'essence. Le psionique doit réussir un <Roll difficulty="difficile">test difficile de Volonté</Roll> ou perdre 1 point d'essence et 1 point d'endurance par groupe de 2 points de dommages qu'il a infligés (arrondis à l'inférieur). Il n'y a pas de pénalités cumulatives pour des attaques multiples, mais si la victime est tuée par une attaque de meurtre mental, le test de volonté a une pénalité de -3.
+
 #### <span className="font-clairvoyance">Utiliser meurtre mental défensivement</span>
+
+Meurtre mental est principalement un pouvoir agressif. Il peut aider à résister à une attaque de Meurtre mental ennemie (utilisant <Roll>Volonté + Force de Meurtre mental</Roll>), mais autrement il est inutile en tant que défense.
 
 #### <span className="font-clairvoyance">Table de force de meurtre mental</span>
 
@@ -588,7 +724,7 @@ import Source from '@site/src/components/Source';
   <tbody>
     <tr>
       <td>1</td>
-      <td>1 point de vie, d'endurance ou d'essence de dégâts par niveau de force de meurtre mental peut être infligé (répartis comme le personnage le décide).</td>
+      <td>1 point de vie, d'endurance ou d'essence de dégâts par niveau de force de meurtre mental peut être infligé (réparti comme le personnage le décide).</td>
     </tr>
     <tr>
       <td>3</td>
@@ -604,7 +740,7 @@ import Source from '@site/src/components/Source';
     </tr>
     <tr>
       <td>10+</td>
-      <td>Les dégâts en points de vie (D4 (2) x force de meurtre mental) se manifesteront en faisant exploser les vaisseaux sanguins, la chair et même les têtes, s'ils sont suffisants pour tuer la victime !</td>
+      <td>Les dégâts en points de vie (D4 (2) x force de meurtre mental) se manifesteront en faisant éclater les vaisseaux sanguins, déchirant la chair et parfois faisant exploser les têtes, s'ils sont suffisants pour tuer la victime !</td>
     </tr>
   </tbody>
 </table>
@@ -612,6 +748,7 @@ import Source from '@site/src/components/Source';
 <Sources>
   <Source livre="WC1" page="173" />
   <Source livre="WC2" page="230" />
+  <Source livre="A1" page="144" />
   <Source livre="A2" page="230" />
 </Sources>
 
@@ -623,13 +760,68 @@ import Source from '@site/src/components/Source';
 
 ###	<span className="font-clairvoyance">Paroles mentales</span>  {/* #paroles-mentales */}
 
+Les psioniques qui ont ce pouvoir peuvent projeter leurs pensées dans l'esprit d'un autre, qui les "entendent" comme des mots à l'intérieur de leur tête. Une fois le contact établi, le psionique peut aussi entendre les réponses mentales de sa cible (seules les pensées envoyées délibérément vers le psionique peuvent être perçues, et creuser dans l'esprit d'une autre personne requiert conscience mentale et un groupe différent d'épreuves).
+
 #### <span className="font-clairvoyance">Utiliser paroles mentales</span>
 
+Envoyer un message mental utilise <Roll>Intelligence + Art de Paroles mentales</Roll>. Le psionique peut converser mentalement avec la cible une minute par niveau de réussite. La portée de ce pouvoir est déterminée par le niveau de force du lanceur. Paroles mentales utilise la même table de force/portée que [conscience mentale](#conscience-mentale).
+
+Paroles mentales peut être utilisée pour autre chose qu'une simple conversation. En faisant "résonner" sa "voix mentale" de façon étrange ou inhumaine, le psionique peut effrayer les profanes qui ne connaissent pas les aptitudes psychiques. Des psioniques malfaisants ont également manipulé des humains perturbés et à faible volonté en leur disant de façon répétée de commettre des crimes, jusqu'à ce que la victime décide finalement de faire ce que les "voix" lui dictaient.
+
+A une force de 4 ou plus, le psionique peut utiliser paroles mentales pour envoyer un "cri" assourdissant qui inflige des dommages et surcharge l'esprit de la victime. Les "cris" télépathiques sont traités comme des épreuves résistées, utilisant <Roll>Volonté + Art de Paroles mentales</Roll> contre un <Roll difficulty="simple">test simple de Volonté</Roll> des profanes. Les élus peuvent résister à ce pouvoir de différentes façons, comme une dépense d'essence défensive ou l'invocation [protection](./Magie#protection). Au pire, ils utilisent un <Roll difficulty="difficile">test difficile de Volonté</Roll> avec un bonus de +2.
+
+Ce "cri" draine le psionique d'1 point d'essence chaque fois qu'il est utilisé. Une attaque réussie inflige D4 (2) points de dommages par groupe de 4 niveaux de force de paroles mentales (arrondis à l'inférieur). De plus, la victime perd toutes ses actions pour un tour et aura une pénalité de -4 à tous ses tests et épreuves pour un tour supplémentaire par niveau de réussite de l'attaque. La portée du cri est limitée à 2 mètres par niveau de force.
+
 #### <span className="font-clairvoyance">Utiliser paroles mentales défensivement</span>
+
+Paroles mentales peut être utilisée pour bloquer les tentatives de communications ou de sondage de l'esprit du psionique. Le personnage projette un mur de "bruit" autour de lui, interrompant les communications mentales. Quand il utilise paroles mentales de cette façon, le psionique résiste à des pouvoirs tels que [conscience mentale](#conscience-mentale) et [contrôle mental](#controle-mental), aussi bien que des invocations comme [affecter la psyché](./Magie#affect). Le psionique utilise <Roll>Volonté + Force de Paroles mentales</Roll> dans ces épreuves résistées. Pendant que ce pouvoir est utilisé de cette manière, tout autre usage de paroles mentales est impossible.
+
+#### <span className="font-clairvoyance">Table de force de paroles mentales</span>
+
+<table>
+  <thead>
+    <tr>
+      <th>Force</th>
+      <th>Aptitudes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Doit toucher une personne pour utiliser son pouvoir.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Peut atteindre l'esprit des autres dans un rayon d'1 mètre par niveau de (Volonté + Force de paroles mentales).</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>La portée augmente à 5 mètres par niveau de (Volonté + Force de paroles mentale).</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>La portée augmente à 50 mètres par niveau de (Volonté + Force de paroles mentale). La ligne de vue n'est plus nécessaire.</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>La portée augmente à 100 mètres par niveau de (Volonté + Force de paroles mentale).</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>La portée augmente à 1.5 km par niveau de (Volonté + Force de paroles mentale).</td>
+    </tr>
+    <tr>
+      <td>15+</td>
+      <td>La portée augmente à 30 km par niveau de (Volonté + Force de paroles mentale).</td>
+    </tr>
+  </tbody>
+</table>
+
 
 <Sources>
   <Source livre="WC1" page="169" />
   <Source livre="WC2" page="233" />
+  <Source livre="A1" page="139" />
   <Source livre="A2" page="232" />
 </Sources>
 
@@ -639,9 +831,21 @@ import Source from '@site/src/components/Source';
 
 ###	<span className="font-clairvoyance">Perception mentale</span>  {/* #perception-mentale */}
 
+Ce pouvoir permet au personnage de transcender les limites de ses sens. Les personnages qui ont perception mentale peuvent "voir" des choses sans être gênés par la distance ou par les obstacles. Habituellement, ces visions sont déclenchées par des émotions intenses ou la libération d'essence. Le psionique est souvent témoin de crimes en train d'être commis, des êtres surnaturels en train de s'attaquer à des humains sans défense, et d'autres événements et incidents perturbants. Généralement, ces visions ont aussi un but ; très souvent le psionique est en mesure de faire quelque chose par rapport à la situation qu'il a vue. Les élus ayant une inclination religieuse voient en perception mentale des messages des dieux ou des ordres du Destin. Les plus cyniques considèrent ceci comme une malédiction où la victime a deux choix : s'impliquer dans des situations horribles et dangereuses, ou vivre avec les terribles images des choses qu'elle a laissé se produire.
+
+Perception mentale peut aussi être utilisée activement par le personnage. Ces effets clairvoyants permettent au psionique de voir à travers les murs et les contenants. Cette aptitude est donc très utile pour les espions et les investigateurs, du moment qu'ils acceptent le prix terrible de ces pouvoirs.
+
 #### <span className="font-clairvoyance">Utiliser perception mentale</span>
 
+Tous les personnages qui ont ce pouvoir sont sujets à des visions aléatoires de danger et d'horreur. Ce pouvoir fonctionne avec de nombreux aspects comme [temps mental](#temps-mental) et le MJ devrait l'utiliser de cette façon. Perception mentale est un outil puissant pour que le MJ guide ses personnages. Des visions peuvent prévenir les personnages joueurs de menaces et d'ennemis potentiels, et interprétées correctement, peuvent fournir des indices et informations précieux. Les flashs aléatoires de perception mentale sont aussi un fardeau, comme le personnage est souvent hanté de visions de crime vicieux et de désastres, et parfois il ne sera pas capable de les empêcher.
+
+Les épreuves de perception mentale utilisent <Roll>Perception + Art de Perception mentale</Roll>. Il y a deux types d'activités possibles. La première, les visions sont des flashs de connaissances intuitives sur des événements contrôlés par le MJ et se déroulant actuellement. Souvent, le personnage voit à travers les yeux d'une victime ou du meurtrier, ou par les yeux d'un ver ou d'un oiseau. Chaque vision fonctionne différemment, mais le point de vue est souvent déroutant, la plupart des visions sont courtes. Généralement, le personnage aura plusieurs visions apparentées, chacune ajoutant un peu plus d'informations au puzzle. La portée des visions est une donnée non pertinente, si le MJ pense que le personnage est en mesure d'être impliqué dans les événements mentionnés, la vision peut être celle d'événements se passant à l'autre bout du monde.
+
+Les observations sont des tentatives de voir à travers les obstacles et au-delà de la portée du sens normal de la vue, regarder à l'intérieur d'un coffre ou un lieu que le personnage n'a jamais vu mais dont il connaît l'existence. La portée des observations est basée sur la force du pouvoir.
+
 #### <span className="font-clairvoyance">Utiliser perception mentale défensivement</span>
+
+Les personnages ayant ce pouvoir ont souvent des flashs de dangers ou de menaces proches : un tireur d'élite sur un toit, un groupe d'assassins attendant que le personnage sorte d'un immeuble, une voiture roulant à grande vitesse qui vient de tourner au coin de la rue. Le MJ peut prévenir le psionique d'un tel danger en requérant une épreuve de <Roll>Perception + Art de Perception mentale</Roll>. Même si l'épreuve échoue, le psionique devrait avoir l'impression que quelque chose est en train de se passer (exactement comme son joueur en aura l'impression, venant juste d'être sollicité pour accomplir une épreuve).
 
 #### <span className="font-clairvoyance">Table de force de perception mentale</span>
 
@@ -708,6 +912,7 @@ import Source from '@site/src/components/Source';
 <Sources>
   <Source livre="WC1" page="174" />
   <Source livre="WC2" page="235" />
+  <Source livre="A1" page="145" />
   <Source livre="A2" page="234" />
 </Sources>
 
@@ -717,9 +922,19 @@ import Source from '@site/src/components/Source';
 
 ###	<span className="font-clairvoyance">Temps mental</span>  {/* #temps-mental */}
 
+Les psioniques étaient particulièrement appréciés dans le passé pour leurs aptitudes à voir dans le passé et le futur. Le temps mental laisse le psionique voir au-delà des voiles du temps. Les personnages ayant cette aptitude sont sujets à des flashs de connaissances intuitives et des visions de malheurs. L'expérience a également montré que le futur n'est pas immuable. Les flashs de précognition ne montrent que les futurs les plus probables (qui sont aussi les plus difficiles à changer), et une détermination active est souvent suffisante pour altérer le cours des événements à venir. En général, les événements qui affectent les profanes sont plus durs à changer que ceux impliquant les élus. Les profanes ont tendance à être plus liés aux décrets du destin, alors que les élus, bien que souvent ballottés par les caprices du destin, ont plus de possibilités de déterminer leur destinée finale.
+
 #### <span className="font-clairvoyance">Utiliser temps mental</span>
 
+De nombreuses utilisations de temps mental sont spontanées et non sous le contrôle du psionique. Il est conseillé au MJ de faire une note spéciale sur les personnages ayant cette aptitude car les flashs et prémonitions ont un rôle important à jouer dans la plupart des campagnes de Sorcellerie. En général, le MJ demande au joueur d'utiliser <Roll>Perception + Art de Temps mental</Roll> du personnage dans une épreuve. Le niveau de réussite et la force du pouvoir déterminent la quantité de détails disponible pour le joueur. Si l'épreuve échoue, le MJ annonce simplement que le personnage ressent un vague malaise, comme s'il avait quelque chose sur le bout de la langue mais qu'il n'arrivait pas à se rappeler.
+
+Parfois, le personnage va tenter une utilisation active du pouvoir, essayant de forcer une vision concernant le passé ou le futur. Ces tentatives utilisent les mêmes règles que ci-dessus avec la force du pouvoir et les niveaux de réussite de l'épreuve.
+
+Regarder dans le passé est plus facile que dans le futur. Le MJ peut imposer des pénalités sur les tentatives de voir dans le futur, selon le degré d'inéluctabilité. Si l'issue n'est pas encore déterminée, la vision du futur peut ne révéler que des incertitudes.
+
 #### <span className="font-clairvoyance">Utiliser temps mental défensivement</span>
+
+Les personnages ayant un niveau d'art de temps mental élevé peuvent tenter d'utiliser leur pouvoir en combat. En connaissant ce que leurs adversaires vont faire à l'avance, les psioniques peuvent éviter l'attaque. Traitez ceci comme un <Roll difficulty="difficile">test difficile d'attribut, utilisant art de temps mental comme un attribut</Roll>. S'il est réussi, chaque niveau de succès du test ajoute un bonus de +2 aux jets d'attaques et de défenses des deux prochains tours, représentant ainsi la capacité de réagir aux attaques avant qu'elles ne commencent! Si la tentative échoue, le personnage est submergé de possibilités passant comme des éclairs à travers son esprit, et a une pénalité de -4 à toutes les tentatives d'épreuve pendant les deux tours suivants.
 
 #### <span className="font-clairvoyance">Table de force de temps mental</span>
 
@@ -733,7 +948,7 @@ import Source from '@site/src/components/Source';
   <tbody>
     <tr>
       <td>1</td>
-      <td>De vagues prémonitions concernant des événements importants ou de vagues sensations sont ressentis en touchant des objets ou sur des lieux.</td>
+      <td>De vagues prémonitions concernant des événements importants ou de vagues sensations à propos d'objets ou de lieux où des événements mémorables ont eu lieu.</td>
     </tr>
     <tr>
       <td>3</td>
@@ -761,5 +976,6 @@ import Source from '@site/src/components/Source';
 <Sources>
   <Source livre="WC1" page="172" />
   <Source livre="WC2" page="234" />
+  <Source livre="A1" page="143" />
   <Source livre="A2" page="233" />
 </Sources>

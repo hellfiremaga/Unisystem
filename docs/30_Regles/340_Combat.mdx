@@ -10,6 +10,7 @@ sidebar_position: 40
 import Sources from '@site/src/components/Sources';
 import Source from '@site/src/components/Source';
 import Link from '@docusaurus/Link';
+import Roll from '@site/src/components/Roll';
 
 # Combat
 
@@ -127,7 +128,7 @@ L'étape de performance regroupe tous les tests et épreuves qui sont demandés 
   <Source livre="WC2" page="133" />
 </Sources>
 
-### Actions multiples
+### Actions multiples {/* #actions-multiples */}
 
 En général, chaque personne peut entreprendre une action sans pénalité en un tour. Toutefois, plus d'une action peut être tentée. La limitation majeure est la compétence : diviser sa concentration est difficile. Chaque action supplémentaire faite durant le tour a une pénalité cumulative de -2. En d'autres termes, faire une action supplémentaire aura une pénalité de -2, une troisième action sera à -4, et ainsi de suite.
 
@@ -159,7 +160,7 @@ Même avec la pénalité cumulative, les actions multiples restent très puissan
 
 Le combat rapproché, c'est tout combat se produisant à portée de bras par des gens utilisant poings, pieds ou armes blanches (comme des couteaux, des épées ou des bâtons). En combat rapproché, le personnage ayant l'initiative a la chance de frapper le premier. La cible peut tenter une manœuvre défensive, comme bloquer l'attaque avec une arme à lui, esquiver, ou se mettre hors de portée.
 
-Frapper un ennemi est une épreuve : il faut utiliser dextérité + la compétence du personnage approprié (bagarre, arts martiaux, arme blanche). Si l'ennemi a une arme blanche, il peut parer l'attaque, en utilisant dextérité + ses propres compétences. Les personnages qui ont arts martiaux peuvent parer les attaques d'armes blanches à mains nues. Ceux qui ont bagarre ou aucune compétence en combat rapproché ne peuvent pas le faire. Au lieu de parer, le défenseur peut esquiver et se mettre à l'abri. Ce qui demande dextérité + esquive (si le personnage l'a), ou alors un test difficile de dextérité s'il n'a pas cette compétence. Donc, même une personne sans arme, ni compétence spéciale peut tenter de se mettre hors de portée d'une attaque en faisant un test difficile de dextérité.
+Frapper un ennemi est une épreuve : il faut utiliser <Roll>Dextérité + la compétence du personnage appropriée</Roll> (bagarre, arts martiaux, arme blanche). Si l'ennemi a une arme blanche, il peut parer l'attaque, en utilisant <Roll>Dextérité + ses propres compétences</Roll>. Les personnages qui ont arts martiaux peuvent parer les attaques d'armes blanches à mains nues. Ceux qui ont bagarre ou aucune compétence en combat rapproché ne peuvent pas le faire. Au lieu de parer, le défenseur peut esquiver et se mettre à l'abri. Ce qui demande <Roll>Dextérité + Esquive</Roll> (si le personnage l'a), ou alors un <Roll difficulty="difficile">test difficile de Dextérité</Roll> s'il n'a pas cette compétence. Donc, même une personne sans arme, ni compétence spéciale peut tenter de se mettre hors de portée d'une attaque en faisant un <Roll difficulty="difficile">test difficile de Dextérité</Roll>.
 
 Une attaque plus une défense se résolvent avec une épreuve en résistance. Si l'attaquant obtient un résultat supérieur à celui du défenseur, le coup passe et fait des dommages. Si le défenseur égalise ou obtient un résultat supérieur, il réussit à éviter ou dévier l'attaque. Quelques modificateurs peuvent être appliqués (voir [table de modificateurs de combat](#table-modificateurs-distance)) comme la luminosité ou autres aléas, à la discrétion du MJ.
 
@@ -172,11 +173,11 @@ Une attaque plus une défense se résolvent avec une épreuve en résistance. Si
 
 Certains joueurs peuvent demander plus de détails concernant leurs combats, autre chose que des enchaînements de lancer de dés. Ces règles optionnelles sont faites pour gérer cela. Les MJ doivent récompenser les joueurs qui font de bonnes descriptions de leurs actions à venir en ajoutant quelques bonus aux jets des épreuves concernés. Voici quelques manœuvres et complications possibles.
 
-**Attitude défensive :** Le personnage reste sur la défensive, abandonnant toute possibilité d'attaquer pour se protéger. Un personnage utilisant cette tactique reçoit un bonus de +3 sur tous ses tests ou épreuves défensifs qu'il accomplit durant ce tour. C'est une bonne tactique pour essayer d'occuper un ennemi plus fort en attendant l'arrivée des renforts, ou pour jauger les compétences d'un adversaire avant d'agir (jauger les compétences d'un adversaire peut nécessiter une épreuve de perception + la compétence appropriée, mais si l'attaquant réussit à vous toucher malgré l'attitude défensive, aucun jet n'est exigé).
+**Attitude défensive :** Le personnage reste sur la défensive, abandonnant toute possibilité d'attaquer pour se protéger. Un personnage utilisant cette tactique reçoit un bonus de +3 sur tous ses tests ou épreuves défensifs qu'il accomplit durant ce tour. C'est une bonne tactique pour essayer d'occuper un ennemi plus fort en attendant l'arrivée des renforts, ou pour jauger les compétences d'un adversaire avant d'agir (jauger les compétences d'un adversaire peut nécessiter une épreuve de <Roll>Perception + la compétence appropriée</Roll>, mais si l'attaquant réussit à vous toucher malgré l'attitude défensive, aucun jet n'est exigé).
 
 **Attitude agressive :** Le personnage se donne tout entier à l'attaque, délaissant toute défense pour frapper l'ennemi. Un bonus de +2 est appliqué à toutes les épreuves d'attaque effectuées ce tour, mais aucune défense ne peut être mise en place. C'est une tactique qui convient si l'ennemi est désarmé ou si le personnage pense qu'il peut encaisser les dégâts infligés par son adversaire bien que la plupart du temps, ce soit trop risqué.
 
-**Feinte :** Une feinte est une fausse attaque destinée à distraire l'ennemi et affaiblir ses défenses, pour placer un vrai coup. La feinte se résout comme une épreuve en résistance, intelligence + compétence de combat de l'attaquant contre perception + compétence de combat de l'adversaire. Les compétences de l'attaquant et du défenseur n'ont pas besoin d'être les mêmes. Par exemple, l'attaquant peut tenter une feinte en utilisant bagarre pendant que le défenseur essaye de comprendre la feinte en utilisant arts martiaux. Si l'attaquant gagne l'affrontement, il gagne un bonus de +1 à sa prochaine épreuve d'attaque par niveau de succès dans l'épreuve de feinte.
+**Feinte :** Une feinte est une fausse attaque destinée à distraire l'ennemi et affaiblir ses défenses, pour placer un vrai coup. La feinte se résout comme une épreuve en résistance, <Roll>Intelligence + compétence de combat</Roll> de l'attaquant contre <Roll>Perception + compétence de combat</Roll> de l'adversaire. Les compétences de l'attaquant et du défenseur n'ont pas besoin d'être les mêmes. Par exemple, l'attaquant peut tenter une feinte en utilisant bagarre pendant que le défenseur essaye de comprendre la feinte en utilisant arts martiaux. Si l'attaquant gagne l'affrontement, il gagne un bonus de +1 à sa prochaine épreuve d'attaque par niveau de succès dans l'épreuve de feinte.
 
 :::
 
@@ -189,7 +190,7 @@ Certains joueurs peuvent demander plus de détails concernant leurs combats, aut
 
 Parfois, on n'a pas une arme sous la main quand la situation devient dangereuse, et il faut alors improviser. Outils, des meubles brisés et ustensiles de table peuvent être mortels lorsqu'on les utilise "correctement". Ils seront toutefois moins efficaces qu'une véritable arme équilibrée.
 
-Lorsque l'on utilise une arme improvisée (un tesson de bouteille, un pied de table, une chaise, etc...), le personnage utilise la compétence qui s'en rapproche le plus. Tout ce qui a un rapport avec des objets pointus (bouteille cassée, fourchette, pic à glace, etc...) utilise arme blanche (couteau ou épée, mais à -2 de pénalité à cause de la portée). Un objet plus long, que l'on manie en balayant peut être rapproché de la compétence arme blanche (bâton ou épée ou arme similaire). Si le personnage n'a pas de compétences arme blanche, utilisez le test difficile de dextérité pour frapper ou parer. Utilisée pour se défendre, une chaise ou tout grand objet similaire fonctionne en fait comme un bouclier, donnant au personnage un bonus de +1 ou +2 à son jet pour parer. Le MJ doit attribuer des pénalités pour les objets assez grands, lourds et difficiles à manier comme arme improvisée (-1 à -3).
+Lorsque l'on utilise une arme improvisée (un tesson de bouteille, un pied de table, une chaise, etc...), le personnage utilise la compétence qui s'en rapproche le plus. Tout ce qui a un rapport avec des objets pointus (bouteille cassée, fourchette, pic à glace, etc...) utilise arme blanche (couteau ou épée, mais à -2 de pénalité à cause de la portée). Un objet plus long, que l'on manie en balayant peut être rapproché de la compétence arme blanche (bâton ou épée ou arme similaire). Si le personnage n'a pas de compétences arme blanche, utilisez le <Roll difficulty="difficile">test difficile de Dextérité</Roll> pour frapper ou parer. Utilisée pour se défendre, une chaise ou tout grand objet similaire fonctionne en fait comme un bouclier, donnant au personnage un bonus de +1 ou +2 à son jet pour parer. Le MJ doit attribuer des pénalités pour les objets assez grands, lourds et difficiles à manier comme arme improvisée (-1 à -3).
 
 <Sources>
   <Source livre="WC2" page="135" />
@@ -197,11 +198,11 @@ Lorsque l'on utilise une arme improvisée (un tesson de bouteille, un pied de ta
 
 ### Combat à distance
 
-Les combats à distance impliquent des armes à distance, depuis la pierre lancée à la mitrailleuse. L'attaquant avec l'initiative doit faire feu vers la cible. Cette épreuve implique dextérité + compétence de combat à distance. La portée, la lumière et autres modificateurs affectent l'épreuve.
+Les combats à distance impliquent des armes à distance, depuis la pierre lancée à la mitrailleuse. L'attaquant avec l'initiative doit faire feu vers la cible. Cette épreuve implique <Roll>Dextérité + compétence de combat à distance</Roll>. La portée, la lumière et autres modificateurs affectent l'épreuve.
 
-En combat à distance, la cible a peu de choix. Elle peut rester sur place et riposter, espérant que l'attaquant la rate, ou elle peut plonger à couvert. Plonger à couvert utilise dextérité + esquive. Si le résultat est égal ou supérieur à l'épreuve de l'attaquant, la cible a réussi à se jeter au sol, ou plonger à couvert à temps pour éviter le coup. Le seul problème est que cette tactique est la seule que l'on puisse faire ce tour-ci. C'est pourquoi la plupart des combats avec des armes à feu sont dominés par ceux qui tirent les premiers. Les cibles sont clouées sur place et ne peuvent pas répliquer.
+En combat à distance, la cible a peu de choix. Elle peut rester sur place et riposter, espérant que l'attaquant la rate, ou elle peut plonger à couvert. Plonger à couvert utilise <Roll>Dextérité + Esquive</Roll>. Si le résultat est égal ou supérieur à l'épreuve de l'attaquant, la cible a réussi à se jeter au sol, ou plonger à couvert à temps pour éviter le coup. Le seul problème est que cette tactique est la seule que l'on puisse faire ce tour-ci. C'est pourquoi la plupart des combats avec des armes à feu sont dominés par ceux qui tirent les premiers. Les cibles sont clouées sur place et ne peuvent pas répliquer.
 
-Un personnage qui désire tirer peut aussi prendre du temps pour viser. Cela retarde son attaque jusqu'à la fin du tour (donnant à sa cible la possibilité de tirer en premier, se déplacer à couvert, ou faire d'autre action), mais cela augmente les chances de toucher. Viser est une épreuve qui implique perception + la compétence adaptée. Chaque niveau de succès ajoute un bonus de +1 à sa tentative pour toucher durant ce tour.
+Un personnage qui désire tirer peut aussi prendre du temps pour viser. Cela retarde son attaque jusqu'à la fin du tour (donnant à sa cible la possibilité de tirer en premier, se déplacer à couvert, ou faire d'autre action), mais cela augmente les chances de toucher. Viser est une épreuve qui implique <Roll>Perception + la compétence adaptée</Roll>. Chaque niveau de succès ajoute un bonus de +1 à sa tentative pour toucher durant ce tour.
 
 Les modificateurs à une attaque à distance sont listés sur une [table ci-dessous](#table-modificateurs-distance). Remarquez que la portée affecte l'épreuve. La portée de différentes armes sont listés dans la [table des armes à distance](./RegleArmeArmure#table-armes-distance). Si jeter un coup d'œil aux modificateurs est trop long, le MJ doit se sentir libre de s'en dispenser, ou de les déterminer au fur et à mesure.
 
@@ -241,7 +242,7 @@ Pour la plupart, les fusils utilisent deux sortes de munitions : plombs (petits 
 
 Un facteur rarement pris en compte dans la plupart des jeux est la capacité (ou le manque de capacité) des gens à se contrôler et rester calme sous les coups de feu. La plupart des gens sur qui on tire ont tendance à se figer ou à paniquer. Seuls les plus courageux, les plus stupides et les vétérans de guerre sont en mesure de garder leur calme et de faire ce qu'il convient de faire lorsque l'instinct les pousse à courir TOUT DE SUITE ! Les MJ souhaitant mener des parties héroïques sont libres de se dispenser de ce facteur, bien que son usage puisse décourager les têtes brûlées de jeter leurs personnages sous les coups de feu à tout instant.
 
-Lorsqu'il est sous les coups de feu, le personnage doit subir un test simple de volonté pour persister dans ses intentions premières. Un échec signifie que le personnage se fige ou hésite et perd toute chance d'agir ce tour-là. Cette règle s'applique aussi aux PNJ, donc, c'est parfois une bonne idée de tirer aveuglément dans la direction d'ennemis, même si c'est juste pour les forcer à garder la tête baissée.
+Lorsqu'il est sous les coups de feu, le personnage doit subir un <Roll difficulty="simple">test simple de Volonté</Roll> pour persister dans ses intentions premières. Un échec signifie que le personnage se fige ou hésite et perd toute chance d'agir ce tour-là. Cette règle s'applique aussi aux PNJ, donc, c'est parfois une bonne idée de tirer aveuglément dans la direction d'ennemis, même si c'est juste pour les forcer à garder la tête baissée.
 
 <Sources>
   <Source livre="WC1" page="116" />
@@ -314,7 +315,7 @@ Ces modificateurs s'appliquent au combat rapproché comme au combat à distance.
     </tr>
     <tr>
       <td>Noir total</td>
-      <td>Utilisez un D10 sans modificateurs, seul un 9 ou 10 naturel pourra atteindre sa cible. Si le personnage réussit un test difficile de perception, il pourra ajouter chaque niveau de succès au prochain jet, tenant compte de l'usage des autres sens pour détecter la cible.</td>
+      <td>Utilisez un D10 sans modificateurs, seul un 9 ou 10 naturel pourra atteindre sa cible. Si le personnage réussit un <Roll difficulty="difficile">test difficile de Perception</Roll>, il pourra ajouter chaque niveau de succès au prochain jet, tenant compte de l'usage des autres sens pour détecter la cible.</td>
     </tr>
   </tbody>
 </table>

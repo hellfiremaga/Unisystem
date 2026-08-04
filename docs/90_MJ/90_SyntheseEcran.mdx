@@ -10,6 +10,7 @@ sidebar_position: 90
 import Sources from '@site/src/components/Sources';
 import Source from '@site/src/components/Source';
 import Link from '@docusaurus/Link';
+import Roll from '@site/src/components/Roll';
 
 ## Table des résultats
 
@@ -88,7 +89,7 @@ Le niveau de succès des épreuves artistiques ne peuvent dépasser le niveau de
 
 ## Test de survie
 
-constitution + volonté
+<Roll>Constitution + Volonté</Roll> (+ résistance(douleur))
 
 Si PV < 5 => pénalité -1 à -5
 Si PV < 0 => Test de conscience (-1 / PV sous 0)
@@ -153,7 +154,7 @@ Si PEss < -30 => Test de survie (-1 / 10 PEss sous -30)
       <td>17-20</td>
       <td>5</td>
       <td>Évanouissement</td>
-      <td>Le choc et la peur ont été si forts que le personnage s'évanouit. Un test difficile de constitution est demandé pour reprendre conscience. Il peut être tenté toutes les minutes ou chaque fois que quelqu'un essaie de réveiller le personnage</td>
+      <td>Le choc et la peur ont été si forts que le personnage s'évanouit. Un <Roll difficulty="difficile">test difficile de Constitution</Roll> est demandé pour reprendre conscience. Il peut être tenté toutes les minutes ou chaque fois que quelqu'un essaie de réveiller le personnage</td>
       <td>D10 x 4 (20) points d'endurance<br/>D8 (4) points d'essence</td>
     </tr>
     <tr>
@@ -193,9 +194,9 @@ Si PEss < -30 => Test de survie (-1 / 10 PEss sous -30)
       <td>1 (9-10)</td>
       <td>1 point</td>
       <td>Posture agressive et provocations, +2 aux jets d'attaque mais ne peut plus se défendre pendant 2 tours »</td>
-      <td>Recul instinctif, test simple de volonté pour résister, -2 à toutes actions pendant 2 tours si raté</td>
+      <td>Recul instinctif, <Roll difficulty="simple">test simple de Volonté</Roll> pour résister, -2 à toutes actions pendant 2 tours si raté</td>
       <td>Tremblements incontrôlables, -2 aux jets pendant 2 tours</td>
-      <td>Obéit à la première injonction de la menace, test simple de volonté -2 pour y résister</td>
+      <td>Obéit à la première injonction de la menace, <Roll difficulty="simple">test simple de Volonté</Roll> -2 pour y résister</td>
     </tr>
     <tr>
       <td>2 (11-12)</td>
@@ -1164,7 +1165,7 @@ T : Armes tranchantes
     </tr>
     <tr>
       <td>Noir total</td>
-      <td>Utilisez un D10 sans modificateurs, seul un 9 ou 10 naturel pourra atteindre sa cible. Si le personnage réussit un test difficile de perception, il pourra ajouter chaque niveau de succès au prochain jet, tenant compte de l'usage des autres sens pour détecter la cible.</td>
+      <td>Utilisez un D10 sans modificateurs, seul un 9 ou 10 naturel pourra atteindre sa cible. Si le personnage réussit un <Roll difficulty="difficile">test difficile de Perception</Roll>, il pourra ajouter chaque niveau de succès au prochain jet, tenant compte de l'usage des autres sens pour détecter la cible.</td>
     </tr>
   </tbody>
 </table>
