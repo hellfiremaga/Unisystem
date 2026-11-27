@@ -1,0 +1,141 @@
+/* src/components/Timeline/styles.module.css */
+.timelineWrapper {
+  margin: 2rem 0 1rem;
+  padding-top: 2rem; /* était 1.2rem */
+}
+
+.label {
+  font-weight: 600;
+  margin-bottom: 2rem; /* était 0.4rem — laisse la place aux labels de ticks qui remontent au-dessus de la track */
+}
+
+.track {
+  position: relative;
+  height: 8px;
+  background: var(--ifm-color-emphasis-200);
+  border-radius: 4px;
+  overflow: visible;
+}
+
+.progress {
+  position: absolute;
+  height: 100%;
+  background: var(--ifm-color-primary);
+  border-radius: 4px;
+  z-index: 1;
+}
+
+.period {
+  position: absolute;
+  height: 100%;
+  background: var(--ifm-color-primary-darker); /* couleur par défaut si pas de `color` fourni */
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.periodMuted {
+  position: absolute;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--ifm-color-emphasis-400),
+    var(--ifm-color-emphasis-400) 4px,
+    var(--ifm-color-emphasis-300) 4px,
+    var(--ifm-color-emphasis-300) 8px
+  );
+  opacity: 0.7;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: var(--ifm-color-emphasis-400);
+  transform: translateX(-0.5px);
+  z-index: 3;
+}
+
+.tickLabel {
+  position: absolute;
+  top: -1.6rem; /* était -1.1rem */
+  left: 0;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  color: var(--ifm-color-emphasis-600);
+  white-space: nowrap;
+}
+
+.customTick {
+  position: absolute;
+  top: 0;
+  z-index: 4;
+}
+
+.customTickMarker {
+  position: absolute;
+  top: -6px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  background: var(--ifm-color-warning);
+  transform: rotate(45deg);
+}
+
+.customTickLabel {
+  position: absolute;
+  top: -2.3rem; /* était -1.8rem */
+  left: 0;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ifm-color-warning-darkest);
+  white-space: nowrap;
+}
+
+.today {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 16px;
+  background: var(--ifm-color-danger);
+  transform: translateX(-1px);
+  z-index: 5;
+}
+
+.todayLabel {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ifm-color-danger);
+  white-space: nowrap;
+}
+
+.dates {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-600);
+  margin-top: 0.3rem;
+}
+
+/* src/components/Timeline/styles.module.css — ajouter ces règles */
+
+.periodLabels {
+  position: relative;
+  height: 1.1rem;
+  margin-top: 0.3rem;
+}
+
+.periodLabel {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}

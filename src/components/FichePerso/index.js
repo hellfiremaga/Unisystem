@@ -139,6 +139,7 @@ const ATTRIBUTS_SECONDAIRES = [
   { label: 'Points de vie', prop: 'pointsDeVie' },
   { label: "Points d'endurance", prop: 'pointsEndurance' },
   { label: "Réserve d'essence", prop: 'reserveEssence' },
+  { label: "Réserve de corruption", prop: 'reserveCorruption' },
   { label: 'Vitesse', prop: 'vitesse' },
 ];
 
@@ -167,6 +168,7 @@ export default function FichePerso({
   pointsEndurance = '',
   vitesse = '',
   reserveEssence = '',
+  reserveCorruption = '',
   children,
 }) {
   const valeursAttributs = {
@@ -180,7 +182,15 @@ export default function FichePerso({
     pointsEndurance,
     vitesse,
     reserveEssence,
+    reserveCorruption,
   };
+  const attributsSecondairesVisibles = ATTRIBUTS_SECONDAIRES.filter(
+    (a) =>
+      !['reserveEssence', 'reserveCorruption'].includes(a.prop) ||
+      (valeursAttributs[a.prop] !== '' &&
+        valeursAttributs[a.prop] !== null &&
+        valeursAttributs[a.prop] !== undefined)
+  );
 
   const qualites = [];
   const defauts = [];
@@ -204,6 +214,10 @@ export default function FichePerso({
 
   // Le mot affiché verticalement à droite de la fiche (ex. "Gifted").
   const lettres = type.split('');
+
+  const afficherPoints = [pointsTotal, pointsDepenses, pointsRestants].some(
+    (v) => v !== '' && v !== null && v !== undefined
+  );
 
   return (
     <div className={styles.fiche}>
@@ -234,14 +248,16 @@ export default function FichePerso({
         </div>
       </div>
 
-      <CadreOrne className={styles.pointsBox}>
-        <span className={styles.pointsLabel}>Points de personnage</span>
-        <span className={styles.pointsChamp}>{pointsTotal}</span>
-        <span className={styles.pointsLabel}>Dépensé</span>
-        <span className={styles.pointsChamp}>{pointsDepenses}</span>
-        <span className={styles.pointsLabel}>Restant</span>
-        <span className={styles.pointsChamp}>{pointsRestants}</span>
-      </CadreOrne>
+      {afficherPoints && (
+        <CadreOrne className={styles.pointsBox}>
+          <span className={styles.pointsLabel}>Points de personnage</span>
+          <span className={styles.pointsChamp}>{pointsTotal}</span>
+          <span className={styles.pointsLabel}>Dépensé</span>
+          <span className={styles.pointsChamp}>{pointsDepenses}</span>
+          <span className={styles.pointsLabel}>Restant</span>
+          <span className={styles.pointsChamp}>{pointsRestants}</span>
+        </CadreOrne>
+      )}
 
       <div className={styles.ligneAttributs}>
         <CadreOrne className={styles.attributsBox}>
@@ -260,7 +276,7 @@ export default function FichePerso({
         <CadreOrne className={styles.attributsBox}>
           <h4 className={styles.titreSection}>Attributs secondaires</h4>
           <div className={`${styles.grilleAttributs} ${styles.grilleAttributsSecondaire}`}>
-            {ATTRIBUTS_SECONDAIRES.map((a) => (
+            {attributsSecondairesVisibles.map((a) => (
               <AttributItem
                 key={a.prop}
                 nom={a.label}
