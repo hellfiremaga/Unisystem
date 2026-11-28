@@ -152,6 +152,7 @@ export default function FichePerso({
   association = '',
   concept = '',
   type = '',
+  esprit = false,
   niveauCanalisation = '',
   pointsTotal = '',
   pointsDepenses = '',
@@ -171,26 +172,45 @@ export default function FichePerso({
   reserveCorruption = '',
   children,
 }) {
-  const valeursAttributs = {
-    force,
-    dexterite,
-    constitution,
-    intelligence,
-    perception,
-    volonte,
-    pointsDeVie,
-    pointsEndurance,
-    vitesse,
-    reserveEssence,
-    reserveCorruption,
-  };
-  const attributsSecondairesVisibles = ATTRIBUTS_SECONDAIRES.filter(
+const valeursAttributs = {
+  force,
+  dexterite,
+  constitution,
+  intelligence,
+  perception,
+  volonte,
+  pointsDeVie,
+  pointsEndurance,
+  vitesse,
+  reserveEssence,
+  reserveCorruption,
+};
+const attributsSecondairesVisibles = ATTRIBUTS_SECONDAIRES
+  .filter(
     (a) =>
-      !['reserveEssence', 'reserveCorruption'].includes(a.prop) ||
-      (valeursAttributs[a.prop] !== '' &&
-        valeursAttributs[a.prop] !== null &&
-        valeursAttributs[a.prop] !== undefined)
-  );
+      (!esprit || a.prop !== 'pointsEndurance') &&
+      (
+        !['reserveEssence', 'reserveCorruption'].includes(a.prop) ||
+        (
+          valeursAttributs[a.prop] !== '' &&
+          valeursAttributs[a.prop] !== null &&
+          valeursAttributs[a.prop] !== undefined
+        )
+      )
+  )
+  .map((a) => {
+    if (esprit) {
+      if (a.prop === 'pointsDeVie') {
+        return { ...a, label: 'Essence vitale' };
+      }
+
+      if (a.prop === 'reserveEssence') {
+        return { ...a, label: 'Essence énergétique' };
+      }
+    }
+
+    return a;
+  });
 
   const qualites = [];
   const defauts = [];

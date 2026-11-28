@@ -28,6 +28,7 @@ export const categories = [
   { id: "buffy", label: "Buffy contre les vampires" },
   { id: "dr-house", label: "Dr House" },
   { id: "lost", label: "Lost : les disparus" },
+  { id: "bast", label: "Liste de noms de chat cool"}
 ];
 
 export const firstNames = {
@@ -43,10 +44,15 @@ export const firstNames = {
     M: ["Jack", "John", "James", "Benjamin", "Richard", "Charles", "Daniel", "Desmond", "Miles", "Frank", "Ethan", "Boone", "Sayid", "Hugo", "Aaron", "Michael", "Walt", "Charlie", "Matthew", "Julian", "Martin", "Kelvin", "Roger", "Tom", "Mikhail", "Jacob", "Christian", "Pierre", "George", "Anthony", "Elliot", "Nathan", "Caleb", "Victor", "Samuel", "Adam", "Henry", "Marcus", "Noah"],
     F: ["Kate", "Claire", "Juliet", "Sun", "Shannon", "Rose", "Ana", "Libby", "Danielle", "Charlotte", "Naomi", "Penny", "Eloise", "Ilana", "Alex", "Sarah", "Rachel", "Nora", "Emily", "Caroline", "Martha", "Laura", "Rebecca", "Diana", "Helen", "Megan", "Natalie", "Alice", "Julia"]
   },
+  "bast": {
+    M: ["Cookie", "Domino", "Felix", "Flocon", "Grisou", "Milo", "Minou", "Minuit", "Mistigri", "Nyx", "Pantoufle", "Patapouf", "Ponpon", "Salem", "Tigrou", "Volt", "Willow"],
+    F: ["Ardoise", "Baghera", "Bella", "Brindille", "Câline", "Chausette", "Cléo", "Éclipse", "Ficelle", "Fripouille", "Fumée", "Grisette", "Luna", "Neko", "Plume", "Vanille"],
+  },
 };
 
 export const surnames = {
   "buffy": ["Summers", "Giles", "Rosenberg", "Harris", "Chase", "Lehane", "Maclay", "Jenkins", "Osbourne", "Kendall", "Wyndam-Pryce", "Burkle", "Lockley", "Wood", "Mears", "Travers", "Calderash", "Masters", "Devereaux", "Morgan", "McDonald", "Pryce", "Holtz", "Harvelle", "Mills", "Lorne", "Smythe", "Foster", "Carter", "Parker", "Hawthorne", "Whitmore", "Ashford", "Blackwell", "Grayson", "Mercer"],
   "dr-house": ["House", "Wilson", "Cuddy", "Foreman", "Chase", "Cameron", "Hadley", "Taub", "Kutner", "Adams", "Park", "Nolan", "Volakis", "Masters", "Thorne", "Sacks", "Brennan", "Markovic", "Cole", "Barton", "Whitner", "Warner", "Greene", "Miller", "Harris", "Parker", "Morgan", "Reed", "Carter", "Bennett", "Foster", "Hayes", "Murphy", "Collins", "Dawson"],
   "lost": ["Alpert", "Linus", "Locke", "Shephard", "Ford", "Hume", "Kwon", "Burke", "Sawyer", "Reyes", "Jarrah", "Pace", "Austen", "Littleton", "Widmore", "Hawking", "Faraday", "Straume", "Lapidus", "Friendly", "Bakunin", "Keamy", "Inman", "Goodwin", "Goodspeed", "Chang", "Fayette", "Lewis", "Dorrit", "Paik", "Brennan", "Rousseau", "Bernard", "Stanton", "Burton", "Martin", "Henderson", "Cooper", "Tanner", "Crawford", "Reynolds", "Miller", "Morgan", "Hayes", "Cole", "Walker", "Dawson", "Carson"],
+  "bast": [],
 };

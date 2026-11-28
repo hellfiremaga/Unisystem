@@ -12,8 +12,59 @@ import Source from '@site/src/components/Source';
 import Link from '@docusaurus/Link';
 import FichePerso, { Qualite, Defaut, Competence, Pouvoir } from '@site/src/components/FichePerso';
 
+### Esprit de la nature {/* #espritDeLaNature */}
 
-### Luce "Red" Quisling {/* LuceQuisling */}
+<img
+  src="/Unisystem/img/Witchcraft/240.jpg"
+  alt="Esprit de la nature"
+  className="img-full"
+  style={{ '--img-width': '40%' }}
+/>
+
+Il existe d'importantes variations dans les niveaux de puissance des esprits de la nature. Voici quelques généralités.
+
+<FichePerso
+  nom="Esprit de la nature"
+  association=""
+  concept=""
+  type="Esprit"
+  esprit={true}
+  niveauCanalisation=""
+  pointsTotal=""
+  pointsDepenses=""
+  pointsRestants=""
+  force="1-10+"
+  dexterite="2-7"
+  constitution="1-10+"
+  intelligence="1-6+"
+  perception="2-11"
+  volonte="3-10+"
+  pointsDeVie="10-100+"
+  pointsEndurance=""
+  reserveEssence="10-100+"
+  vitesse=""
+>
+
+  {/* Qualités */}
+
+  {/* Défauts */}
+
+  {/* Compétences */}
+  <Competence nom="Spiritus" niveau="3-10+" />
+
+  {/* Pouvoirs */}
+  <Pouvoir nom="Animation : les esprits de la nature peuvent animer des formes matérielles. Lorsqu'il utilise ce pouvoir sur une chose normalement immobile (comme un arbre ou une pierre), l'esprit lui permet de se déplacer et d'effectuer des actions. Lorsqu'il est utilisé sur un animal, ce pouvoir augmente considérablement la force et la résistance de celui-ci (ajoutez la force et les autres attributs physiques de l'esprit à ceux de l'animal). Ces manifestations coûtent de 10 à 20 points d'essence vitale ; la plupart des esprits n'y ont recours que dans des circonstances extrêmes." />
+  <Pouvoir nom="Manifestation physique : les esprits peuvent également se manifester physiquement. Cela coûte à l'esprit un point d'essence pour chaque point de sa réserve d'essence vitale et nécessite une épreuve de volonté et de Spiritus (le MJ peut également décider que la tentative réussit automatiquement). Cette essence doit provenir de sources extérieures ; l'esprit ne peut utiliser ni sa propre essence vitale ni son essence énergétique à cette fin." />
+</FichePerso>
+
+<Sources>
+  <Source livre="WC" page="188" />
+  <Source livre="WC2" page="261" />
+</Sources>
+
+---
+
+### Luce "Red" Quisling {/* #LuceQuisling */}
 
 Voici la traduction du texte :
 
@@ -26,6 +77,7 @@ Luce (ou « Red », comme il préfère qu'on l'appelle) est un marchand d'armes 
   association=""
   concept=""
   type=""
+  esprit={false}
   niveauCanalisation={0}
   pointsTotal=""
   pointsDepenses=""
@@ -68,6 +120,7 @@ Alors, que se serait-il passé si les élus de [l'histoire d'ouverture](./Histoi
   association=""
   concept=""
   type=""
+  esprit={false}
   niveauCanalisation={0}
   pointsTotal=""
   pointsDepenses=""
@@ -117,6 +170,7 @@ C'est la créature hideuse qui a attaqué les personnages dans [l'histoire d'ouv
   association=""
   concept=""
   type=""
+  esprit={false}
   niveauCanalisation={0}
   pointsTotal=""
   pointsDepenses=""
@@ -162,6 +216,7 @@ Les assassins et les agents d'intervention du Cartel sont recrutés au sein des 
   association=""
   concept=""
   type=""
+  esprit={false}
   niveauCanalisation={0}
   pointsTotal=""
   pointsDepenses=""
