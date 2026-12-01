@@ -10,6 +10,7 @@ sidebar_position: 20
 import Sources from '@site/src/components/Sources';
 import Source from '@site/src/components/Source';
 import Link from '@docusaurus/Link';
+import FichePerso, { Qualite, Defaut, Competence, Pouvoir } from '@site/src/components/FichePerso';
 
 Le monde regorge de forces invisibles qui affectent pourtant ceux qui les entourent. Les courants magnétiques, les rayons ultraviolets, la gravité : leurs effets sont perceptibles, mais ces forces restent invisibles et peut-être impossibles à appréhender. Certaines de ces forces sont vivantes et conscientes de leur propre existence. Certaines habitent les autres mondes, mais beaucoup résident sur Terre, poursuivant leurs desseins ancestraux à l'insu de l'humanité. Ce sont les esprits, les animae, les kami et les manitous des légendes.
 
@@ -63,6 +64,8 @@ Lorsqu'elle se manifeste, la créature dispose de l'équivalent d'un point de vi
 
 
 
+---
+
 ## Les esprits de la nature
 
 Dans le monde de Sorcellerie, où chaque aspect de la réalité est constitué d'essence, il n'existe rien qui soit véritablement « inanimé ». L'essence de chaque roche et de chaque pierre, de l'eau qui s'écoule ou de n'importe quel arbre est vivante et peut, dans certaines circonstances, prendre une forme consciente de sa propre existence. Les esprits de la nature sont des manifestations vivantes de cette essence.
@@ -93,3 +96,235 @@ Les esprits de la nature concluent rarement des pactes avec les sorciers. Ils pr
 
 
 
+### Esprit de la nature {/* #espritDeLaNature */}
+
+<img
+  src="/Unisystem/img/Witchcraft/240.jpg"
+  alt="Esprit de la nature"
+  className="img-full"
+  style={{ '--img-width': '40%' }}
+/>
+
+Il existe d'importantes variations dans les niveaux de puissance des esprits de la nature. Voici quelques généralités.
+
+<FichePerso
+  nom="Esprit de la nature"
+  association=""
+  concept=""
+  type="Esprit"
+  esprit={true}
+  niveauCanalisation=""
+  pointsTotal=""
+  pointsDepenses=""
+  pointsRestants=""
+  force="1-10+"
+  dexterite="2-7"
+  constitution="1-10+"
+  intelligence="1-6+"
+  perception="2-11"
+  volonte="3-10+"
+  pointsDeVie="10-100+"
+  pointsEndurance=""
+  reserveEssence="10-100+"
+  vitesse=""
+>
+
+  {/* Qualités */}
+
+  {/* Défauts */}
+
+  {/* Compétences */}
+  <Competence nom="Spiritus" niveau="3-10+" />
+
+  {/* Pouvoirs */}
+  <Pouvoir nom="Animation : les esprits de la nature peuvent animer des formes matérielles. Lorsqu'il utilise ce pouvoir sur une chose normalement immobile (comme un arbre ou une pierre), l'esprit lui permet de se déplacer et d'effectuer des actions. Lorsqu'il est utilisé sur un animal, ce pouvoir augmente considérablement la force et la résistance de celui-ci (ajoutez la force et les autres attributs physiques de l'esprit à ceux de l'animal). Ces manifestations coûtent de 10 à 20 points d'essence vitale ; la plupart des esprits n'y ont recours que dans des circonstances extrêmes." />
+  <Pouvoir nom="Manifestation physique : les esprits peuvent également se manifester physiquement. Cela coûte à l'esprit un point d'essence pour chaque point de sa réserve d'essence vitale et nécessite une épreuve de volonté et de Spiritus (le MJ peut également décider que la tentative réussit automatiquement). Cette essence doit provenir de sources extérieures ; l'esprit ne peut utiliser ni sa propre essence vitale ni son essence énergétique à cette fin." />
+</FichePerso>
+
+<Sources>
+  <Source livre="WC" page="188" />
+  <Source livre="WC2" page="261" />
+</Sources>
+
+
+
+
+
+---
+
+## Les élémentaires
+
+Ces esprits sont des manifestations des quatre éléments classiques : l'air, la terre, le feu et l'eau. Certaines alliances ont également découvert des élémentaires plus exotiques, représentant notamment la lumière, les ténèbres, le métal et l'électricité. Ils pourraient être une forme particulière d'esprits de la nature, bien que la plupart d'entre eux ne vivent pas dans le monde physique, mais dans d'étranges dimensions situées dans certains des autres mondes, des plans d'existence entièrement constitués d'un seul élément. Certains occultistes pensent qu'ils sont des manifestations de concepts intellectuels propres à l'humanité (ce qui pourrait expliquer pourquoi les élémentaires d'électricité ne sont apparus qu'au cours des deux derniers siècles environ). D'autres théoriciens pensent que les élémentaires sont les descendants des Sephyr, les manifestations vivantes des éléments de la réalité utilisés par le Créateur pour donner forme à l'univers.
+
+Les élémentaires sont couramment invoqués par les rosicruciens et les autres mages pratiquant la magie cérémonielle. Ils constituent de puissants serviteurs et alliés. Quelques-uns des sorciers les plus puissants gardent un ou deux de ces êtres comme « familiers », toujours prêts à se manifester pour défendre leurs maîtres. Les élémentaires qui se manifestent physiquement sur Terre disposent de pouvoirs similaires aux invocations élémentaires utilisées par les sorciers humains, ainsi que de tous les avantages que leur confèrent leurs formes étranges.
+
+Il existe de nombreux rangs et variétés d'élémentaires. La plupart des esprits invoqués sur Terre par les sorciers sont relativement petits et faibles. On raconte que les royaumes qu'occupent ces êtres dans les autres mondes sont gouvernés par des élémentaires supérieurs, des êtres gigantesques dotés d'une puissance considérable, de la taille d'immeubles de bureaux et possédant davantage d'essence qu'une douzaine de sorciers réunis.
+
+<Sources>
+  <Source livre="WC1" page="189" />
+  <Source livre="WC2" page="262" />
+</Sources>
+
+
+
+#### Traiter avec les élémentaires
+
+Ces esprits ont tendance à agir comme des reflets déformés de la personnalité de ceux qui les invoquent, filtrés par leurs propres inclinations naturelles. Les élémentaires adoptent généralement la manière de parler, les habitudes et le comportement du mage qui les a invoqués. Les élémentaires de feu adoptent généralement le comportement de l'invocateur lorsqu'il est en colère ou furieux, tandis que les élémentaires d'air se concentrent sur ses aspects impulsifs et lubriques. Les élémentaires de terre privilégient son sang-froid et sa rationalité, tandis que les élémentaires d'eau adoptent les aspects contemplatifs, sentimentaux ou mélancoliques de sa personnalité. Cela peut parfois rendre les relations avec ces créatures très difficiles, et de nombreux mages préfèrent limiter leurs interactions avec elles à de simples ordres ne nécessitant aucun dialogue.
+
+Les élémentaires ne rendent jamais service à qui que ce soit : il faut soit conclure un pacte avec eux, soit les lier par la force. Les pactes conclus avec les élémentaires consistent souvent à « nourrir » ces créatures avec de grandes quantités d'essence ou à leur permettre de parcourir le monde physique pendant de courtes périodes (certains élémentaires trouvent la Terre délicieusement étrange). Les élémentaires liés accomplissent généralement leurs tâches sans se plaindre, mais saisissent souvent la moindre occasion de se venger de leur période de servitude.
+
+<Sources>
+  <Source livre="WC1" page="189" />
+  <Source livre="WC2" page="262" />
+</Sources>
+
+
+
+### Élémentaire de feu {/* #elementaireDeFeu */}
+
+<img
+  src="/Unisystem/img/Witchcraft/241.png"
+  alt="Élémentaire de feu"
+  className="img-full"
+  style={{ '--img-width': '40%' }}
+/>
+
+Voici une brève description d'un élémentaire de feu typique. Les autres élémentaires disposent de plages d'attributs et de pouvoirs similaires, déterminés par leur nature respective. Davantage d'informations sur les créatures élémentaires seront disponibles dans de futurs suppléments de Sorcellerie.
+
+<FichePerso
+  nom="Élémentaire de feu"
+  association=""
+  concept=""
+  type="Esprit"
+  esprit={true}
+  niveauCanalisation="Vol + Int"
+  pointsTotal=""
+  pointsDepenses=""
+  pointsRestants=""
+  force="1-7+"
+  dexterite="2-6+"
+  constitution="2-10+"
+  intelligence="2-5+"
+  perception="2-5+"
+  volonte="3-6+"
+  pointsDeVie="15-50+"
+  pointsEndurance=""
+  reserveEssence="10-100+"
+  vitesse=""
+>
+
+  {/* Qualités */}
+
+  {/* Défauts */}
+
+  {/* Compétences */}
+  <Competence nom="Spiritus" niveau="3-6+" />
+  <Competence nom="Bagarre" niveau="Dextérité" />
+  <Competence nom="Connaissance de l'occulte" niveau="1-5" />
+
+  {/* Pouvoirs */}
+  <Pouvoir nom="Canalisation d'essence : les élémentaires peuvent canaliser 1 point d'essence par tour pour chaque niveau de volonté et d'intelligence." />
+
+  <Pouvoir nom="Feu élémentaire : les élémentaires de feu peuvent utiliser tous les effets de l'invocation Feu élémentaire pour leur coût normal en essence, avec un niveau d'invocation égal à leur Spiritus." />
+
+  <Pouvoir nom="Manifestation physique : les élémentaires de feu peuvent également manifester un corps constitué de flammes. Sous cette forme, la créature inflige 1 point de dégâts de feu par niveau de force à tout ce qu'elle touche (même 1 ou 2 points de dégâts suffisent à enflammer des objets inflammables ; il est donc déconseillé de garder la créature à proximité de grandes quantités de papier ou d'essence)." />
+
+  <Pouvoir nom="Résistance aux dégâts : l'élémentaire de feu ne subit que les dégâts minimaux des attaques physiques (par exemple, une arme à feu infligeant D6 x 3 points de dégâts n'infligera que 3 points de dégâts par tir). Les dégâts des attaques de feu et d'énergie sont réduits de moitié." />
+
+  <Pouvoir nom="Vulnérabilité à l'eau : un seau d'eau inflige D4 x 4 (8) points de dégâts ; une lance à incendie inflige D10 x 5 (25) points de dégâts." />
+
+</FichePerso>
+
+<Sources>
+  <Source livre="WC" page="189" />
+  <Source livre="WC2" page="263" />
+</Sources>
+
+
+
+
+
+---
+
+## Les sauvageons
+
+Ces esprits malveillants seraient des esprits de la nature corrompus et dénaturés. Selon certains occultistes, ils apparaissent lorsqu'un animal est horriblement maltraité ou torturé à mort par un humain. La souffrance infligée altère d'une manière ou d'une autre la matrice d'essence de l'esprit de la nature originel, le transformant en un être sadique qui se délecte de la souffrance et de la peur des humains. Ces esprits se matérialisent en prenant possession de petits animaux et de nuisibles, qu'ils transforment par magie, généralement des chiens, des chats, des rats et d'autres créatures domestiquées ou dépendantes de l'homme. Il en résulte une hideuse parodie de la vie : un petit monstre présentant parfois des traits vaguement humains, ou des griffes et des crocs disproportionnés pour un animal de sa taille. Le corps d'accueil le plus courant est celui d'un animal récemment tué. Certains des plus jeunes élus désignent avec mépris les sauvageons comme des « cadavres d'animaux écrasés réanimés ». Leur objectif semble être de faire du mal aux humains, en particulier aux plus faibles et aux plus démunis : les enfants sont les proies favorites des sauvageons.
+
+Les sauvageons se rencontrent fréquemment à proximité des villes et des villages, bien qu'il arrive d'en trouver rôdant dans les terres agricoles. Ils étaient peu nombreux par le passé, et leur existence était généralement expliquée par des cas de rage ou d'autres maladies, ou encore par des malformations animales. Cependant, les sauvageons deviennent de plus en plus nombreux et, au cours des dernières années, ils ont été responsables de plus d'une douzaine de morts et de près d'une centaine d'étranges « attaques animales » par an. La situation ne fera qu'empirer avec le temps.
+
+Heureusement, la plupart des sauvageons sont des chasseurs solitaires, à moins que ces créatures n'aient tout simplement jamais été assez nombreuses pour se rassembler. Certains élus ont entendu des histoires de sauvageons chassant en meute. Jusqu'à présent, aucune preuve crédible n'est venue étayer ces affirmations, bien que la disparition de quelques campeurs dans des parcs nationaux du Midwest américain puisse être liée à de tels événements.
+
+<Sources>
+  <Source livre="WC1" page="190" />
+  <Source livre="WC2" page="264" />
+</Sources>
+
+
+
+### Traiter avec les sauvageons
+
+La plupart des alliances n'ont aucun rapport avec les sauvageons, si ce n'est de les détruire à vue. Ces petites bêtes, qu'elles soient sous forme spirituelle ou physique, sont au mieux des serviteurs maussades et perfides, et la plupart préféreront mourir plutôt que d'être liées et réduites en servitude. Les seules exceptions à cette règle sont les adeptes de la magie noire, dont la soif de souffrance humaine égale ou dépasse souvent celle des sauvageons. Certains de ces mages maléfiques possèdent une ou deux de ces créatures en guise de gardiens, d'animaux de compagnie ou de familiers.
+
+<Sources>
+  <Source livre="WC1" page="190" />
+  <Source livre="WC2" page="264" />
+</Sources>
+
+
+
+### Sauvageon {/* #sauvageon */}
+
+<img
+  src="/Unisystem/img/Witchcraft/247.png"
+  alt="Sauvageon"
+  className="img-float right"
+  style={{ '--img-width': '25%' }}
+/>
+
+Voici un exemple de sauvageon, sous sa forme spirituelle et, dans ce cas précis, sous la forme du cadavre réanimé d'un raton laveur. La créature possède d'énormes canines et de longues griffes, et combine la dextérité manuelle du raton laveur avec la férocité d'un glouton. D'autres sauvageons peuvent être un peu plus forts ou plus faibles.
+
+<FichePerso
+  nom="Sauvageon"
+  association=""
+  concept=""
+  type="Esprit"
+  esprit={true}
+  niveauCanalisation="Vol + Int"
+  pointsTotal=""
+  pointsDepenses=""
+  pointsRestants=""
+  force="2"
+  dexterite="4"
+  constitution="3"
+  intelligence="3"
+  perception="5"
+  volonte="4"
+  pointsDeVie="19"
+  pointsEndurance=""
+  reserveEssence="8"
+  vitesse=""
+>
+
+  {/* Qualités */}
+
+  {/* Défauts */}
+
+  {/* Compétences */}
+  <Competence nom="Bagarre" niveau={4} />
+  <Competence nom="Esquive" niveau={3} />
+  <Competence nom="Furtivité" niveau={4} />
+  <Competence nom="Spiritus" niveau={3} />
+
+  {/* Pouvoirs */}
+  <Pouvoir nom="Manifestation physique : le sauvageon a besoin de 5 points d'essence et du cadavre d'un petit animal (pas plus gros qu'un chien) pour se manifester physiquement pendant 4 heures. Chaque nuit, à minuit, cette créature reprend possession du corps en décomposition du raton laveur (l'esprit continuera à utiliser ce corps jusqu'à ce qu'il tombe complètement en morceaux sous l'effet de la décomposition) et rôde jusqu'à environ quatre heures du matin, à la recherche de victimes. Lors de la pleine lune, la créature peut agir pendant la majeure partie de la nuit (voir les moments de pouvoir). En attendant ces moments, la créature reste généralement sous sa forme spirituelle à proximité du cadavre." />
+
+  <Pouvoir nom="Sous sa forme physique de raton laveur, le sauvageon possède 27 points de vie." />
+
+  <Pouvoir nom="Griffes : lorsqu'il se manifeste, ce sauvageon possède des griffes qui infligent D6 x 2 (6) points de dégâts tranchants. Sous sa forme spirituelle, ses griffes lacèrent l'essence vitale des entités spirituelles." />
+
+</FichePerso>
+
+<Sources>
+  <Source livre="WC" page="190" />
+  <Source livre="WC2" page="265" />
+</Sources>

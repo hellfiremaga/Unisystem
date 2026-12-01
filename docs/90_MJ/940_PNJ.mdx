@@ -62,7 +62,252 @@ Il existe d'importantes variations dans les niveaux de puissance des esprits de 
   <Source livre="WC2" page="261" />
 </Sources>
 
+
+
 ---
+
+
+
+### Élémentaire de feu {/* #elementaireDeFeu */}
+
+<img
+  src="/Unisystem/img/Witchcraft/241.png"
+  alt="Élémentaire de feu"
+  className="img-full"
+  style={{ '--img-width': '40%' }}
+/>
+
+Voici une brève description d'un élémentaire de feu typique. Les autres élémentaires disposent de plages d'attributs et de pouvoirs similaires, déterminés par leur nature respective. Davantage d'informations sur les créatures élémentaires seront disponibles dans de futurs suppléments de Sorcellerie.
+
+<FichePerso
+  nom="Élémentaire de feu"
+  association=""
+  concept=""
+  type="Esprit"
+  esprit={true}
+  niveauCanalisation="Vol + Int"
+  pointsTotal=""
+  pointsDepenses=""
+  pointsRestants=""
+  force="1-7+"
+  dexterite="2-6+"
+  constitution="2-10+"
+  intelligence="2-5+"
+  perception="2-5+"
+  volonte="3-6+"
+  pointsDeVie="15-50+"
+  pointsEndurance=""
+  reserveEssence="10-100+"
+  vitesse=""
+>
+
+  {/* Qualités */}
+
+  {/* Défauts */}
+
+  {/* Compétences */}
+  <Competence nom="Spiritus" niveau="3-6+" />
+  <Competence nom="Bagarre" niveau="Dextérité" />
+  <Competence nom="Connaissance de l'occulte" niveau="1-5" />
+
+  {/* Pouvoirs */}
+  <Pouvoir nom="Canalisation d'essence : les élémentaires peuvent canaliser 1 point d'essence par tour pour chaque niveau de volonté et d'intelligence." />
+
+  <Pouvoir nom="Feu élémentaire : les élémentaires de feu peuvent utiliser tous les effets de l'invocation Feu élémentaire pour leur coût normal en essence, avec un niveau d'invocation égal à leur Spiritus." />
+
+  <Pouvoir nom="Manifestation physique : les élémentaires de feu peuvent également manifester un corps constitué de flammes. Sous cette forme, la créature inflige 1 point de dégâts de feu par niveau de force à tout ce qu'elle touche (même 1 ou 2 points de dégâts suffisent à enflammer des objets inflammables ; il est donc déconseillé de garder la créature à proximité de grandes quantités de papier ou d'essence)." />
+
+  <Pouvoir nom="Résistance aux dégâts : l'élémentaire de feu ne subit que les dégâts minimaux des attaques physiques (par exemple, une arme à feu infligeant D6 x 3 points de dégâts n'infligera que 3 points de dégâts par tir). Les dégâts des attaques de feu et d'énergie sont réduits de moitié." />
+
+  <Pouvoir nom="Vulnérabilité à l'eau : un seau d'eau inflige D4 x 4 (8) points de dégâts ; une lance à incendie inflige D10 x 5 (25) points de dégâts." />
+
+</FichePerso>
+
+<Sources>
+  <Source livre="WC" page="189" />
+  <Source livre="WC2" page="263" />
+</Sources>
+
+---
+
+
+
+### Sauvageon {/* #sauvageon */}
+
+<img
+  src="/Unisystem/img/Witchcraft/247.png"
+  alt="Sauvageon"
+  className="img-float right"
+  style={{ '--img-width': '25%' }}
+/>
+
+Voici un exemple de sauvageon, sous sa forme spirituelle et, dans ce cas précis, sous la forme du cadavre réanimé d'un raton laveur. La créature possède d'énormes canines et de longues griffes, et combine la dextérité manuelle du raton laveur avec la férocité d'un glouton. D'autres sauvageons peuvent être un peu plus forts ou plus faibles.
+
+<FichePerso
+  nom="Sauvageon"
+  association=""
+  concept=""
+  type="Esprit"
+  esprit={true}
+  niveauCanalisation="Vol + Int"
+  pointsTotal=""
+  pointsDepenses=""
+  pointsRestants=""
+  force="2"
+  dexterite="4"
+  constitution="3"
+  intelligence="3"
+  perception="5"
+  volonte="4"
+  pointsDeVie="19"
+  pointsEndurance=""
+  reserveEssence="8"
+  vitesse=""
+>
+
+  {/* Qualités */}
+
+  {/* Défauts */}
+
+  {/* Compétences */}
+  <Competence nom="Bagarre" niveau={4} />
+  <Competence nom="Esquive" niveau={3} />
+  <Competence nom="Furtivité" niveau={4} />
+  <Competence nom="Spiritus" niveau={3} />
+
+  {/* Pouvoirs */}
+  <Pouvoir nom="Manifestation physique : le sauvageon a besoin de 5 points d'essence et du cadavre d'un petit animal (pas plus gros qu'un chien) pour se manifester physiquement pendant 4 heures. Chaque nuit, à minuit, cette créature reprend possession du corps en décomposition du raton laveur (l'esprit continuera à utiliser ce corps jusqu'à ce qu'il tombe complètement en morceaux sous l'effet de la décomposition) et rôde jusqu'à environ quatre heures du matin, à la recherche de victimes. Lors de la pleine lune, la créature peut agir pendant la majeure partie de la nuit (voir les moments de pouvoir). En attendant ces moments, la créature reste généralement sous sa forme spirituelle à proximité du cadavre." />
+
+  <Pouvoir nom="Sous sa forme physique de raton laveur, le sauvageon possède 27 points de vie." />
+
+  <Pouvoir nom="Griffes : lorsqu'il se manifeste, ce sauvageon possède des griffes qui infligent D6 x 2 (6) points de dégâts tranchants. Sous sa forme spirituelle, ses griffes lacèrent l'essence vitale des entités spirituelles." />
+
+</FichePerso>
+
+<Sources>
+  <Source livre="WC" page="190" />
+  <Source livre="WC2" page="265" />
+</Sources>
+
+---
+
+
+
+### Fantôme typique {/* #fantomeTypique */}
+
+<img
+  src="/Unisystem/img/Witchcraft/250.png"
+  alt="Fantôme"
+  className="img-full"
+  style={{ '--img-width': '40%' }}
+/>
+
+Il s'agit d'un fantôme relativement « jeune », possédant peu de pouvoirs ou de capacités. Cet esprit était autrefois un jeune homme éperdument amoureux, mort en tentant de protéger la femme qu'il aimait. Il est déterminé à la protéger par tous les moyens possibles. Il lui arrive parfois de faire rebondir son vieux ballon de basket dans le garage familial, ce qui a considérablement perturbé sa famille.
+
+<FichePerso
+  nom="Fantôme typique"
+  association=""
+  concept=""
+  type="Esprit"
+  esprit={true}
+  niveauCanalisation=""
+  pointsTotal=""
+  pointsDepenses=""
+  pointsRestants=""
+  force="2"
+  dexterite="1"
+  constitution="2"
+  intelligence="3"
+  perception="2"
+  volonte="4"
+  pointsDeVie="28"
+  pointsEndurance=""
+  reserveEssence="14"
+  vitesse=""
+>
+
+  {/* Qualités */}
+
+  {/* Défauts */}
+
+  {/* Compétences */}
+  <Competence nom="Bagarre" niveau={2} />
+  <Competence nom="Conduite" niveau={2} />
+  <Competence nom="Sport (basket-ball)" niveau={2} />
+  <Competence nom="Spiritus" niveau={2} />
+
+  {/* Pouvoirs */}
+  <Pouvoir nom="Animation" />
+  <Pouvoir nom="Objectif : protéger sa petite amie. Ce pouvoir lui confère 10 points d'essence supplémentaires par jour lorsqu'il s'emploie activement à l'aider ou à la protéger." />
+
+</FichePerso>
+
+<Sources>
+  <Source livre="WC" page="192" />
+  <Source livre="WC2" page="268" />
+</Sources>
+
+---
+
+
+
+### Razorhand {/* #razorhand */}
+
+<img
+  src="/Unisystem/img/Witchcraft/251.png"
+  alt="Razorhand"
+  className="img-float right"
+  style={{ '--img-width': '25%' }}
+/>
+
+L'histoire de Razorhand est racontée autour de nombreux feux de camp, tard dans la nuit. Il fut élevé par un dément dans une contrée sauvage oubliée de Dieu, constamment battu et maltraité. Lorsqu'il avait cinq ans, sa mère fut assassinée sous ses yeux par son père, et l'enfant fut contraint de l'aider à enterrer son corps dans les bois. Ses frères aînés furent tués les uns après les autres par le patriarche dément, et le jeune enfant fut forcé de l'aider à se débarrasser de leurs corps. À l'âge de seize ans, sa main gauche fut tranchée pour avoir commis un vol. Selon l'histoire, le patriarche, ricanant, cautérisa la plaie à l'aide d'une flamme, et le jeune homme mourut sous l'effet du choc, de la douleur et de l'horreur. Puis il revint, remplaçant sa main par un couperet qu'il utilisa d'abord contre son père, puis contre les voisins qui avaient laissé ces crimes se produire, et enfin contre quiconque croisait son chemin.
+
+<FichePerso
+  nom="Razorhand"
+  association=""
+  concept=""
+  type="Implacable"
+  niveauCanalisation=""
+  pointsTotal=""
+  pointsDepenses=""
+  pointsRestants=""
+  force="7"
+  dexterite="3"
+  constitution="8"
+  intelligence="2"
+  perception="2"
+  volonte="7"
+  pointsDeVie="94"
+  pointsEndurance=""
+  reserveEssence="53"
+  vitesse=""
+>
+
+  {/* Qualités */}
+  <Qualite nom="Colère noire" point={6} />
+
+  {/* Défauts */}
+
+  {/* Compétences */}
+  <Competence nom="Bagarre" niveau={4} />
+  <Competence nom="Arme blanche (hache, pour sa main tranchante)" niveau={4} />
+  <Competence nom="Furtivité" niveau={3} />
+
+  {/* Pouvoirs */}
+  <Pouvoir nom="Tous les pouvoirs des implacables." />
+  <Pouvoir nom="Régénération : 5 points de vie par tour." />
+  <Pouvoir nom="Attaque spéciale : sa main tranchante inflige D6 x 7 (21) points de dégâts tranchants." />
+
+</FichePerso>
+
+<Sources>
+  <Source livre="WC" page="194" />
+  <Source livre="WC2" page="271" />
+</Sources>
+
+---
+
+
 
 ### Luce "Red" Quisling {/* #LuceQuisling */}
 
