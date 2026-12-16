@@ -1,5 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join, relative, sep, extname } from 'node:path';
+import { ficheHandler } from '../src/campaign/fiche.mjs';
 const images = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp' };
 
 // Use the Markdown parser already installed by the locked Docusaurus 3.10 toolchain.
@@ -8,6 +9,17 @@ export async function bundle(dir) {
   const [{ unified }, { default: remarkParse }, { default: remarkGfm }, { default: remarkRehype }] =
     await Promise.all([import('unified'), import('remark-parse'), import('remark-gfm'), import('remark-rehype')]);
   const processor = unified().use(remarkParse).use(remarkGfm).use(remarkRehype);
+  const { default: remarkMdx } = await import('remark-mdx');
+  const rejectExpression = () => { throw new Error('Expression MDX non prise en charge dans un coffre.'); };
+  const ficheProcessor = unified().use(remarkParse).use(remarkGfm).use(remarkMdx).use(remarkRehype, {
+    handlers: {
+      mdxJsxFlowElement: ficheHandler,
+      mdxJsxTextElement: ficheHandler,
+      mdxjsEsm: () => undefined,
+      mdxFlowExpression: rejectExpression,
+      mdxTextExpression: rejectExpression,
+    },
+  });
   const documents = [], assets = {};
   let total = 0;
   async function walk(folder) {
@@ -32,7 +44,8 @@ export async function bundle(dir) {
       const header = match?.index === 0 ? match : null;
       const markdown = header ? source.slice(header[0].length) : source;
       const metadataTitle = header?.[1].match(/^title:[ \t]*(.+)$/m)?.[1]?.trim().replace(/^(['"])(.*)\1$/, '$2');
-      const tree = await processor.run(processor.parse(markdown));
+      const selected = /<FichePerso(?:\s|\/?>)/.test(markdown) ? ficheProcessor : processor;
+      const tree = await selected.run(selected.parse(markdown));
       const title = markdown.match(/^#\s+(.+)$/m)?.[1]?.trim() || metadataTitle || path.split('/').pop().replace(/\.mdx?$/i, '');
       documents.push({ path, title, tree });
     }

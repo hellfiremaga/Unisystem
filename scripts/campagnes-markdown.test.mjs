@@ -36,3 +36,22 @@ test('MDX as Markdown, frontmatter and category metadata', async () => {
     assert.doesNotMatch(JSON.stringify(data.documents[0].tree), /title: Maximus/);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
+
+test('FichePerso is declarative and never executes imported code or expressions', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'unisystem-fiche-'));
+  try {
+    const file = join(dir, 'Maximus.mdx');
+    await writeFile(file, 'import FichePerso, { Qualite, Defaut, Competence, Pouvoir } from "@site/src/components/FichePerso";\n\n# Maximus\n\n<FichePerso nom="Maximus" force={3} esprit={false}>\n  <Qualite nom="Don" point={5} />\n  <Defaut nom="Ennemi" point={-2} />\n  <Competence nom="Bagarre" niveau={3} />\n  <Pouvoir />\n</FichePerso>\n\nNotes.');
+    const data = await bundle(dir);
+    const tree = data.documents[0].tree;
+    const fiche = tree.children.find(n => n.type === 'campaignFiche');
+    assert.equal(fiche.props.nom, 'Maximus');
+    assert.equal(fiche.props.force, 3);
+    assert.equal(fiche.props.esprit, false);
+    assert.equal(fiche.rows[1].props.point, -2);
+    assert.equal(fiche.rows.length, 4);
+    assert.doesNotMatch(JSON.stringify(tree), /@site/);
+    await writeFile(file, '<FichePerso force={process.exit()} />');
+    await assert.rejects(bundle(dir), /valeurs littérales/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});

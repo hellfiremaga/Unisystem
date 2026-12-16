@@ -19,7 +19,7 @@ Cette commande crée un dossier local ignoré par Git :
 
 Rédige les fichiers Markdown (.md ou .mdx sans composants React) dans ces dossiers. Les tables, listes, titres, citations, blocs de code et cases à cocher sont compatibles. Tu peux inclure des images PNG, JPG, GIF ou WebP stockées à l'intérieur du même coffre, avec des liens relatifs normaux, par exemple ![Portrait](../images/portrait.png). Les images sont aussi chiffrées. Les liens relatifs vers d'autres Markdown du même coffre et les liens vers /docs/ sont pris en charge.
 
-Les composants React des MDX, le HTML brut, les PDF et autres formats ne sont pas pris en charge. Les fichiers _category_ sont ignorés. La limite est de 20 Mo de sources par coffre.
+Le composant FichePerso et ses enfants Qualite, Defaut, Competence et Pouvoir sont pris en charge avec des valeurs littérales (texte, nombres, booléens). Les imports ne sont pas exécutés. Les autres composants React, expressions dynamiques, HTML brut et PDF ne sont pas pris en charge. Les fichiers _category_ sont ignorés. La limite est de 20 Mo de sources par coffre.
 
 ## Chiffrer et publier
 
@@ -76,7 +76,7 @@ Les mots de passe restent soumis à 8 caractères minimum et 3 catégories sur 4
 
 ## Technique
 
-AES-256-GCM (IV aléatoire de 96 bits et tag de 128 bits), PBKDF2-HMAC-SHA-256 (600000 itérations, sel aléatoire de 128 bits). Web Crypto pour le chiffrement local et le déchiffrement dans le navigateur. Les Markdown sont analysés localement avec les dépendances Markdown présentes dans le package-lock.json Docusaurus. Aucun code MDX ou HTML brut n'est exécuté ; les images externes ne sont pas chargées.
+AES-256-GCM (IV aléatoire de 96 bits et tag de 128 bits), PBKDF2-HMAC-SHA-256 (600000 itérations, sel aléatoire de 128 bits). Web Crypto pour le chiffrement local et le déchiffrement dans le navigateur. Les Markdown sont analysés localement avec les dépendances Markdown présentes dans le package-lock.json Docusaurus. Aucun code MDX ou HTML brut n'est exécuté ; FichePerso est reconstruit à partir de données déclaratives ; les images externes ne sont pas chargées.
 
 Tests :
 

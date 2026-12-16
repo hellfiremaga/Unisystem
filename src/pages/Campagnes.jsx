@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import Layout from '@theme/Layout';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { decryptVault, validVaultId } from '../campaign/crypto.mjs';
+import FichePerso, { Qualite, Defaut, Competence, Pouvoir } from '../components/FichePerso';
+import { ficheProps, rowProps, safeProps as safeFicheProps } from '../campaign/fiche.mjs';
 import styles from './Campagnes.module.css';
 
 const allowedTags = new Set([
@@ -21,6 +23,16 @@ function privatePath(current, href) {
 
 function MarkdownNode({ node, vault, doc, onSelect, baseUrl }) {
   if (!node || typeof node !== 'object') return null;
+  if (node.type === 'campaignFiche') {
+    const components = { Qualite, Defaut, Competence, Pouvoir };
+    return <FichePerso {...safeFicheProps(node.props, ficheProps)}>
+      {(Array.isArray(node.rows) ? node.rows : []).map((row, i) => {
+        if (!row || !Object.hasOwn(components, row.name)) return null;
+        const Component = components[row.name];
+        return <Component key={i} {...safeFicheProps(row.props, rowProps[row.name])} />;
+      })}
+    </FichePerso>;
+  }
   if (node.type === 'text') return node.value;
   const children = Array.isArray(node.children) ? node.children.map((child, i) =>
     <MarkdownNode key={i} node={child} vault={vault} doc={doc} onSelect={onSelect} baseUrl={baseUrl} />) : null;
