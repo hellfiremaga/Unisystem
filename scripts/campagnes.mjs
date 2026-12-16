@@ -71,7 +71,8 @@ async function publish(id, rotate) {
     await decryptVault(id, existing, old, webcrypto);
   }
   const password = await passwordPrompt(rotate ? 'Nouveau mot de passe : ' : 'Mot de passe du coffre : ');
-  if ([...password].length < 16) throw new Error('Utilise une phrase secrète longue (16 caractères minimum, idéalement 5 à 6 mots aléatoires).');
+  const criteria = [/\p{Lu}/u, /\p{Ll}/u, /\p{Nd}/u, /[^\p{L}\p{N}\s]/u].filter(rule => rule.test(password)).length;
+  if ([...password].length < 8 || criteria < 3) throw new Error('Mot de passe : 8 caractères minimum et 3 critères sur 4 (majuscule, minuscule, chiffre, caractère spécial).');
   if (password !== await passwordPrompt('Confirme le mot de passe : ')) throw new Error('Les mots de passe ne correspondent pas.');
   if (existing && !rotate) {
     try { await decryptVault(id, existing, password, webcrypto); }
