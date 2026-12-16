@@ -17,9 +17,9 @@ Cette commande crée un dossier local ignoré par Git :
         scenarios/
         notes/
 
-Rédige les fichiers Markdown (.md) dans ces dossiers. Les tables, listes, titres, citations, blocs de code et cases à cocher sont compatibles. Tu peux inclure des images PNG, JPG, GIF ou WebP stockées à l'intérieur du même coffre, avec des liens relatifs normaux, par exemple ![Portrait](../images/portrait.png). Les images sont aussi chiffrées. Les liens relatifs vers d'autres Markdown du même coffre et les liens vers /docs/ sont pris en charge.
+Rédige les fichiers Markdown (.md ou .mdx sans composants React) dans ces dossiers. Les tables, listes, titres, citations, blocs de code et cases à cocher sont compatibles. Tu peux inclure des images PNG, JPG, GIF ou WebP stockées à l'intérieur du même coffre, avec des liens relatifs normaux, par exemple ![Portrait](../images/portrait.png). Les images sont aussi chiffrées. Les liens relatifs vers d'autres Markdown du même coffre et les liens vers /docs/ sont pris en charge.
 
-Les fichiers MDX avec composants React, HTML brut, PDF et autres formats ne sont pas pris en charge. Crée des .md classiques. La limite est de 20 Mo de sources par coffre.
+Les composants React des MDX, le HTML brut, les PDF et autres formats ne sont pas pris en charge. Les fichiers _category_ sont ignorés. La limite est de 20 Mo de sources par coffre.
 
 ## Chiffrer et publier
 
@@ -54,6 +54,25 @@ Ne place pas une fiche privée dans le coffre commun. Pour mettre à jour un cof
     npm run campagne:chiffrer -- mj --rotate
 
 Attention : les anciennes versions chiffrées restent disponibles dans l'historique Git. Un ancien mot de passe peut toujours déverrouiller ces versions. Ne publie jamais de fichier en clair, même temporairement, et ne force pas l'ajout du dossier privé. Garde une sauvegarde privée de tes sources (elles ne sont pas sauvegardées par GitHub). Le chiffrement ne protège pas contre un appareil compromis, un code du site modifié par un tiers, ni un lecteur autorisé qui copie le contenu.
+
+## Documents partagés
+
+Crée les coffres destinataires avec campagne:init, puis crée le fichier local campagnes-privees/partages.yml :
+
+```yaml
+partages:
+  - fichier: mj/personnages/Maximus.mdx
+    coffres:
+      - maximus
+```
+
+Le document reste dans son coffre source et apparaît dans partages/mj/personnages/ du coffre destinataire. Seuls les documents explicitement listés sont copiés : les images et autres documents liés ne sont pas transférés automatiquement. Aucun partage transitif. Les liens relatifs vers les autres documents du coffre source ne fonctionnent pas automatiquement.
+
+    npm run campagne:chiffrer -- all
+
+Tous les coffres locaux sont reconstruits ; leurs mots de passe sont demandés séparément avant l'écriture des archives. La commande de chiffrement d'un seul coffre tient également compte des partages entrants, mais ne reconstruit pas les autres coffres. Pour synchroniser tous les destinataires, utilise all.
+
+Les mots de passe restent soumis à 8 caractères minimum et 3 catégories sur 4. Retirer un partage puis reconstruire le coffre retire le document de la version actuelle, pas de l'historique Git ni des copies déjà obtenues.
 
 ## Technique
 

@@ -5,6 +5,7 @@ import { createInterface } from 'node:readline';
 import { Writable } from 'node:stream';
 import { webcrypto, randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { readShares, vaultIds, mergeShares } from './campagnes-partages.mjs';
 import { bundle } from './campagnes-markdown.mjs';
 import { encryptVault, decryptVault, validVaultId } from '../src/campaign/crypto.mjs';
 
@@ -55,11 +56,10 @@ async function atomicJson(path, data) {
   await rename(tmp, path);
 }
 
-async function publish(id, rotate) {
+async function prepare(id, rotate, data) {
   const dir = join(privateRoot, id);
   const info = await lstat(dir);
   if (!info.isDirectory() || info.isSymbolicLink()) throw new Error('Dossier de coffre invalide.');
-  const data = await bundle(dir);
   await mkdir(publicRoot, { recursive: true });
   const output = join(publicRoot, id + '.json');
   let existing = null;
@@ -67,10 +67,10 @@ async function publish(id, rotate) {
   catch (e) { if (e.code !== 'ENOENT') throw e; }
   if (rotate && !existing) throw new Error('Aucun coffre existant à renouveler.');
   if (rotate) {
-    const old = await passwordPrompt('Ancien mot de passe : ');
+    const old = await passwordPrompt('Ancien mot de passe (' + id + ') : ');
     await decryptVault(id, existing, old, webcrypto);
   }
-  const password = await passwordPrompt(rotate ? 'Nouveau mot de passe : ' : 'Mot de passe du coffre : ');
+  const password = await passwordPrompt((rotate ? 'Nouveau mot de passe' : 'Mot de passe') + ' (' + id + ') : ');
   const criteria = [/\p{Lu}/u, /\p{Ll}/u, /\p{Nd}/u, /[^\p{L}\p{N}\s]/u].filter(rule => rule.test(password)).length;
   if ([...password].length < 8 || criteria < 3) throw new Error('Mot de passe : 8 caractères minimum et 3 critères sur 4 (majuscule, minuscule, chiffre, caractère spécial).');
   if (password !== await passwordPrompt('Confirme le mot de passe : ')) throw new Error('Les mots de passe ne correspondent pas.');
@@ -79,23 +79,44 @@ async function publish(id, rotate) {
     catch { throw new Error("Ce mot de passe ne correspond pas au coffre existant. Utilise --rotate pour le changer."); }
   }
   const encrypted = await encryptVault(id, data, password, webcrypto);
-  // Only encrypted data is ever written under static/.
-  await atomicJson(output, encrypted);
+  return { id, output, encrypted, count: data.documents.length };
+}
+
+async function publish(prepared) {
+  for (const item of prepared) {
+    await atomicJson(item.output, item.encrypted);
+    console.log(item.id + ' : ' + item.count + ' document(s) chiffré(s).');
+  }
   const vaults = (await readdir(publicRoot)).filter(n => n.endsWith('.json') && n !== 'index.json')
     .map(n => n.slice(0, -5)).filter(validVaultId).sort();
   await atomicJson(join(publicRoot, 'index.json'), { version: 1, vaults });
-  console.log(data.documents.length + ' document(s) chiffré(s). Publie uniquement static/campagne-data/.');
+  console.log('Publie uniquement static/campagne-data/.');
 }
 
 async function main() {
   const [action, id, flag, ...rest] = process.argv.slice(2);
-  if (!['init', 'encrypt'].includes(action) || !validVaultId(id) || rest.length ||
+  if (!['init', 'encrypt'].includes(action) || !validVaultId(id) || (id === 'all' && (action !== 'encrypt' || flag)) || rest.length ||
       (flag && (action !== 'encrypt' || flag !== '--rotate'))) {
     throw new Error('Usage : npm run campagne:init -- mj | npm run campagne:chiffrer -- mj [--rotate]');
   }
   await ensurePrivate();
   if (action === 'init') await init(id);
-  else await publish(id, flag === '--rotate');
+  else {
+    const shares = await readShares(privateRoot);
+    const ids = id === 'all' ? await vaultIds(privateRoot) : [id];
+    if (!ids.length) throw new Error('Aucun coffre local.');
+    const sources = new Map();
+    const required = new Set([...ids, ...shares.filter(s => ids.includes(s.target)).map(s => s.source)]);
+    for (const name of required) {
+      const dir = join(privateRoot, name);
+      const info = await lstat(dir);
+      if (!info.isDirectory() || info.isSymbolicLink()) throw new Error('Dossier de coffre invalide.');
+      sources.set(name, await bundle(dir));
+    }
+    const prepared = [];
+    for (const name of ids) prepared.push(await prepare(name, flag === '--rotate', mergeShares(sources.get(name), name, shares, sources)));
+    await publish(prepared);
+  }
 }
 
 main().catch(e => { console.error('Erreur : ' + e.message); process.exitCode = 1; });

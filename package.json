@@ -14,7 +14,7 @@
     "write-heading-ids": "docusaurus write-heading-ids",
     "campagne:init": "node scripts/campagnes.mjs init",
     "campagne:chiffrer": "node scripts/campagnes.mjs encrypt",
-    "campagne:test": "node --test src/campaign/crypto.test.mjs scripts/campagnes-markdown.test.mjs",
+    "campagne:test": "node --test src/campaign/crypto.test.mjs scripts/campagnes-markdown.test.mjs scripts/campagnes-partages.test.mjs",
     "prebuild": "npm run campagne:test"
   },
   "dependencies": {
