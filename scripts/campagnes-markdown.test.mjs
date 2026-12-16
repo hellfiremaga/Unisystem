@@ -19,7 +19,20 @@ test('folder and Markdown tables/images are packed, raw HTML is not executed', a
     assert.match(tree, /"tagName":"img"/);
     assert.doesNotMatch(tree, /"tagName":"script"/);
     assert.equal(data.assets['portrait.png'].base64, 'AQID');
-    await writeFile(join(dir, 'unsafe.mdx'), 'not supported');
+    await writeFile(join(dir, 'unsafe.pdf'), 'not supported');
     await assert.rejects(bundle(dir), /Format non pris en charge/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('MDX as Markdown, frontmatter and category metadata', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'unisystem-test-'));
+  try {
+    await writeFile(join(dir, 'Maximus.mdx'), '---\ntitle: Maximus\n---\n\n# Maximus\n\nForce : 3');
+    await writeFile(join(dir, '_category_.yml'), 'label: Personnages');
+    await writeFile(join(dir, '_category_.json'), '{"label":"Personnages"}');
+    const data = await bundle(dir);
+    assert.equal(data.documents.length, 1);
+    assert.equal(data.documents[0].title, 'Maximus');
+    assert.doesNotMatch(JSON.stringify(data.documents[0].tree), /title: Maximus/);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
