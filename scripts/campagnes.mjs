@@ -99,9 +99,11 @@ async function main() {
       (flag && (action !== 'encrypt' || flag !== '--rotate'))) {
     throw new Error('Usage : npm run campagne:init -- mj | npm run campagne:chiffrer -- mj [--rotate]');
   }
+  console.log('Vérification du dossier privé...');
   await ensurePrivate();
   if (action === 'init') await init(id);
   else {
+    console.log('Lecture des partages...');
     const shares = await readShares(privateRoot);
     const ids = id === 'all' ? await vaultIds(privateRoot) : [id];
     if (!ids.length) throw new Error('Aucun coffre local.');
@@ -111,10 +113,15 @@ async function main() {
       const dir = join(privateRoot, name);
       const info = await lstat(dir);
       if (!info.isDirectory() || info.isSymbolicLink()) throw new Error('Dossier de coffre invalide.');
-      sources.set(name, await bundle(dir));
+      console.log('Analyse du coffre : ' + name);
+      sources.set(name, await bundle(dir, path => console.log('  Lecture : ' + path)));
+      console.log('  Analyse terminée.');
     }
     const prepared = [];
-    for (const name of ids) prepared.push(await prepare(name, flag === '--rotate', mergeShares(sources.get(name), name, shares, sources)));
+    for (const name of ids) {
+      console.log('Préparation du coffre : ' + name);
+      prepared.push(await prepare(name, flag === '--rotate', mergeShares(sources.get(name), name, shares, sources)));
+    }
     await publish(prepared);
   }
 }

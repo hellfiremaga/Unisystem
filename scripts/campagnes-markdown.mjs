@@ -5,7 +5,7 @@ const images = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg
 
 // Use the Markdown parser already installed by the locked Docusaurus 3.10 toolchain.
 // No MDX code, imports, raw HTML or scripts are compiled or executed.
-export async function bundle(dir) {
+export async function bundle(dir, onFile = () => {}) {
   const [{ unified }, { default: remarkParse }, { default: remarkGfm }, { default: remarkRehype }] =
     await Promise.all([import('unified'), import('remark-parse'), import('remark-gfm'), import('remark-rehype')]);
   const processor = unified().use(remarkParse).use(remarkGfm).use(remarkRehype);
@@ -35,6 +35,7 @@ export async function bundle(dir) {
       if (ext !== '.md' && ext !== '.mdx' && !images[ext]) {
         throw new Error('Format non pris en charge : ' + path + ' (Markdown .md/.mdx ou image PNG/JPG/GIF/WebP).');
       }
+      onFile(path);
       const bytes = await readFile(full);
       total += bytes.length;
       if (total > 20 * 1024 * 1024) throw new Error('Coffre trop volumineux (limite : 20 Mo de sources).');
@@ -45,7 +46,9 @@ export async function bundle(dir) {
       const markdown = header ? source.slice(header[0].length) : source;
       const metadataTitle = header?.[1].match(/^title:[ \t]*(.+)$/m)?.[1]?.trim().replace(/^(['"])(.*)\1$/, '$2');
       const selected = /<FichePerso(?:\s|\/?>)/.test(markdown) ? ficheProcessor : processor;
-      const tree = await selected.run(selected.parse(markdown));
+      let tree;
+      try { tree = await selected.run(selected.parse(markdown)); }
+      catch (e) { throw new Error(path + ' : ' + e.message); }
       const title = markdown.match(/^#\s+(.+)$/m)?.[1]?.trim() || metadataTitle || path.split('/').pop().replace(/\.mdx?$/i, '');
       documents.push({ path, title, tree });
     }
