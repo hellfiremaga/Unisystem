@@ -1,0 +1,52 @@
+.lockPage {
+  min-height: 65vh;
+  display: grid;
+  place-items: center;
+  padding: 3rem 1rem;
+}
+.lockCard {
+  width: min(100%, 460px);
+  padding: 2rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+  background: var(--ifm-background-surface-color);
+  box-shadow: var(--ifm-global-shadow-lw);
+}
+.lockCard h1 { margin-bottom: .6rem; }
+.lockIcon { font-size: 1.8rem; margin-bottom: .8rem; }
+.form { display: grid; gap: .6rem; }
+.form label { font-weight: 600; }
+.form input, .form select {
+  font: inherit;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-color);
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 6px;
+  padding: .6rem .8rem;
+  width: 100%;
+}
+.form button { margin-top: .6rem; }
+.caption { color: var(--ifm-color-emphasis-700); font-size: .85rem; margin: 1.3rem 0 0; }
+.empty { padding: .8rem; background: var(--ifm-color-emphasis-100); border-radius: 6px; }
+.error { color: var(--ifm-color-danger); margin: 0; }
+.workspace { display: grid; grid-template-columns: minmax(210px, 270px) minmax(0, 1fr); min-height: 65vh; }
+.navigation { padding: 1.4rem; border-right: 1px solid var(--ifm-color-emphasis-300); overflow-wrap: anywhere; }
+.sidebarHeading { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; margin-bottom: 1.5rem; }
+.sidebarHeading h2 { margin: 0; font-size: 1.3rem; }
+.navigation section { margin-bottom: 1rem; }
+.navigation h3 { font-size: .85rem; text-transform: capitalize; color: var(--ifm-color-emphasis-700); margin: 0 0 .4rem; }
+.docButton {
+  display: block; width: 100%; text-align: left; font: inherit;
+  color: var(--ifm-font-color-base); background: transparent;
+  border: 0; border-radius: 5px; padding: .45rem .6rem; cursor: pointer;
+}
+.docButton:hover, .docButton[aria-current='page'] { background: var(--ifm-color-emphasis-200); }
+.docButton[aria-current='page'] { color: var(--ifm-color-primary); font-weight: 600; }
+.document { padding: 2rem clamp(1rem, 4vw, 4rem); max-width: 1150px; min-width: 0; overflow-wrap: break-word; }
+.document table { display: block; overflow-x: auto; }
+.document img { max-width: 100%; height: auto; }
+@media (max-width: 760px) {
+  .workspace { grid-template-columns: 1fr; }
+  .navigation { border-right: 0; border-bottom: 1px solid var(--ifm-color-emphasis-300); }
+  .document { padding: 1.4rem 1rem; }
+}

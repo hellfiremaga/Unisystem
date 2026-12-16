@@ -21,5 +21,6 @@ yarn-error.log*
 
 /.VSCodeCounter
 
-# Campagne
-/docs/999_Campagne
+# Sources de campagne : ne jamais publier en clair
+/campagnes-privees/
+/static/campagne-data/.*.tmp
