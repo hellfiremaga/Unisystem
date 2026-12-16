@@ -18,22 +18,27 @@ export async function bundle(dir) {
       if (entry.isDirectory()) { await walk(full); continue; }
       if (!entry.isFile()) continue;
       const path = relative(dir, full).split(sep).join('/');
+      if (/^_category_\.(?:ya?ml|json)$/i.test(entry.name)) continue;
       const ext = extname(path).toLowerCase();
-      if (ext !== '.md' && !images[ext]) {
-        throw new Error('Format non pris en charge : ' + path + ' (Markdown .md ou image PNG/JPG/GIF/WebP).');
+      if (ext !== '.md' && ext !== '.mdx' && !images[ext]) {
+        throw new Error('Format non pris en charge : ' + path + ' (Markdown .md/.mdx ou image PNG/JPG/GIF/WebP).');
       }
       const bytes = await readFile(full);
       total += bytes.length;
       if (total > 20 * 1024 * 1024) throw new Error('Coffre trop volumineux (limite : 20 Mo de sources).');
       if (images[ext]) { assets[path] = { mime: images[ext], base64: bytes.toString('base64') }; continue; }
-      const markdown = bytes.toString('utf8');
+      const source = bytes.toString('utf8').replace(/^\uFEFF/, '');
+      const match = source.match(/^---[ \t]*\r?\n([\s\S]*?)^---[ \t]*(?:\r?\n|$)/m);
+      const header = match?.index === 0 ? match : null;
+      const markdown = header ? source.slice(header[0].length) : source;
+      const metadataTitle = header?.[1].match(/^title:[ \t]*(.+)$/m)?.[1]?.trim().replace(/^(['"])(.*)\1$/, '$2');
       const tree = await processor.run(processor.parse(markdown));
-      const title = markdown.match(/^#\s+(.+)$/m)?.[1]?.trim() || path.split('/').pop().replace(/\.md$/i, '');
+      const title = markdown.match(/^#\s+(.+)$/m)?.[1]?.trim() || metadataTitle || path.split('/').pop().replace(/\.mdx?$/i, '');
       documents.push({ path, title, tree });
     }
   }
   await walk(dir);
-  if (!documents.length) throw new Error('Ajoute au moins un fichier .md au coffre.');
+  if (!documents.length) throw new Error('Ajoute au moins un fichier .md ou .mdx au coffre.');
   return { version: 1, documents, assets };
 }
 
