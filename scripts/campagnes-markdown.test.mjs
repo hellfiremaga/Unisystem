@@ -55,3 +55,18 @@ test('FichePerso is declarative and never executes imported code or expressions'
     await assert.rejects(bundle(dir), /valeurs littérales/);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
+
+test('MDX formatting preserves CSS classes without executing attributes', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'unisystem-format-'));
+  try {
+    const file = join(dir, 'Maximus.mdx');
+    await writeFile(file, '# Maximus\n\n<span className="points-attribut">3</span>\n\n<FichePerso nom="Maximus" force={3} />');
+    const data = await bundle(dir);
+    const tree = JSON.stringify(data.documents[0].tree);
+    assert.match(tree, /"tagName":"span"/);
+    assert.match(tree, /"className":\["points-attribut"\]/);
+    assert.match(tree, /"type":"campaignFiche"/);
+    await writeFile(file, '<span onClick={alert(1)}>3</span>');
+    await assert.rejects(bundle(dir), /Attribut HTML non pris en charge/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});

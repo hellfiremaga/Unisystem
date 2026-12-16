@@ -3,7 +3,7 @@ import Layout from '@theme/Layout';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { decryptVault, validVaultId } from '../campaign/crypto.mjs';
 import FichePerso, { Qualite, Defaut, Competence, Pouvoir } from '../components/FichePerso';
-import { ficheProps, rowProps, safeProps as safeFicheProps } from '../campaign/fiche.mjs';
+import { ficheProps, rowProps, safeProps as safeFicheProps, formattingTags, safeClassName } from '../campaign/fiche.mjs';
 import styles from './Campagnes.module.css';
 
 const allowedTags = new Set([
@@ -60,8 +60,12 @@ function MarkdownNode({ node, vault, doc, onSelect, baseUrl }) {
   if (tag === 'input' && props.type === 'checkbox') {
     return <input type="checkbox" checked={Boolean(props.checked)} disabled readOnly />;
   }
-  if (!allowedTags.has(tag)) return null;
+  if (!allowedTags.has(tag) && !formattingTags.has(tag)) return null;
   const safeProps = {};
+  const className = safeClassName(props.className);
+  if (className) safeProps.className = className;
+  if (typeof props.title === 'string') safeProps.title = props.title;
+  if (typeof props.id === 'string') safeProps.id = props.id;
   if (tag === 'ol' && Number.isInteger(props.start)) safeProps.start = props.start;
   if (['th','td'].includes(tag) && ['left','right','center'].includes(props.align)) safeProps.style = { textAlign: props.align };
   if (tag === 'br' || tag === 'hr') return React.createElement(tag, safeProps);

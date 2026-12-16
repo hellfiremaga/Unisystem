@@ -56,3 +56,29 @@ export function ficheHandler(_state, node) {
   }
   return { type: 'campaignFiche', props: attributes(node, ficheProps), rows };
 }
+
+export const formattingTags = new Set(['span','div','p','strong','em','b','i','u','s','del','small','mark','sup','sub','br','hr','blockquote','ul','ol','li','table','thead','tbody','tr','th','td','h1','h2','h3','h4','h5','h6','pre','code']);
+export function safeClassName(value) {
+  const tokens = Array.isArray(value) ? value : typeof value === 'string' ? value.split(/\s+/) : [];
+  return tokens.filter(t => typeof t === 'string' && /^[a-zA-Z0-9_-]+$/.test(t)).join(' ');
+}
+export function mdxHandler(state, node) {
+  if (node.name === 'FichePerso') return ficheHandler(state, node);
+  if (!formattingTags.has(node.name)) throw new Error('Composant MDX non pris en charge : ' + node.name);
+  const properties = {};
+  for (const attr of node.attributes || []) {
+    if (attr.type !== 'mdxJsxAttribute') throw new Error('Attribut dynamique non autorisé : ' + node.name);
+    if (attr.name === 'className' || attr.name === 'class') {
+      const value = literal(attr);
+      if (typeof value !== 'string') throw new Error('Classe CSS invalide.');
+      properties.className = safeClassName(value).split(' ').filter(Boolean);
+    } else if (['title','id'].includes(attr.name)) {
+      const value = literal(attr);
+      if (typeof value !== 'string') throw new Error('Attribut texte invalide.');
+      properties[attr.name] = value;
+    } else {
+      throw new Error('Attribut HTML non pris en charge : ' + attr.name);
+    }
+  }
+  return { type: 'element', tagName: node.name, properties, children: state.all(node) };
+}

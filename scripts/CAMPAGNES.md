@@ -19,7 +19,7 @@ Cette commande crée un dossier local ignoré par Git :
 
 Rédige les fichiers Markdown (.md ou .mdx sans composants React) dans ces dossiers. Les tables, listes, titres, citations, blocs de code et cases à cocher sont compatibles. Tu peux inclure des images PNG, JPG, GIF ou WebP stockées à l'intérieur du même coffre, avec des liens relatifs normaux, par exemple ![Portrait](../images/portrait.png). Les images sont aussi chiffrées. Les liens relatifs vers d'autres Markdown du même coffre et les liens vers /docs/ sont pris en charge.
 
-Le composant FichePerso et ses enfants Qualite, Defaut, Competence et Pouvoir sont pris en charge avec des valeurs littérales (texte, nombres, booléens). Les imports ne sont pas exécutés. Les autres composants React, expressions dynamiques, HTML brut et PDF ne sont pas pris en charge. Les fichiers _category_ sont ignorés. La limite est de 20 Mo de sources par coffre.
+Le composant FichePerso et ses enfants Qualite, Defaut, Competence et Pouvoir sont pris en charge avec des valeurs littérales (texte, nombres, booléens). Les imports ne sont pas exécutés. Les balises MDX de mise en forme courantes (span, div, br, etc.) acceptent les classes CSS littérales et les attributs texte title/id. Les autres composants React, expressions dynamiques, HTML brut et PDF ne sont pas pris en charge. Les fichiers _category_ sont ignorés. La limite est de 20 Mo de sources par coffre.
 
 ## Chiffrer et publier
 
