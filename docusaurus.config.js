@@ -130,7 +130,12 @@ const config = {
             sidebarId: 'sidebarMJ',
             position: 'right',
             label: 'MJ',
-          }
+          },
+          {
+            to: '/Campagnes',
+            position: 'right',
+            label: 'Campagnes',
+          },
           /*{
             href: 'https://github.com/facebook/docusaurus',
             label: 'GitHub',
