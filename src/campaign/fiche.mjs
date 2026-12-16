@@ -43,17 +43,28 @@ function attributes(node, allowed) {
 export function ficheHandler(_state, node) {
   if (node.name !== 'FichePerso') throw new Error('Composant MDX non pris en charge : ' + node.name);
   const rows = [];
-  for (const child of node.children || []) {
-    if (child.type === 'text' && !child.value.trim()) continue;
-    if (child.type === 'paragraph' && child.children.every(c => c.type === 'text' && !c.value.trim())) continue;
-    const children = child.type === 'paragraph' ? child.children : [child];
-    for (const row of children) {
-      if (row.type === 'text' && !row.value.trim()) continue;
-      if (!['mdxJsxFlowElement','mdxJsxTextElement'].includes(row.type) || !Object.hasOwn(rowProps, row.name) || row.children?.length)
-        throw new Error('FichePerso : enfant non autorisé.');
-      rows.push({ name: row.name, props: attributes(row, rowProps[row.name]) });
-    }
+  function ignorable(child) {
+    return (child.type === 'text' && !child.value.trim()) ||
+      (['mdxFlowExpression','mdxTextExpression'].includes(child.type) &&
+       /^\s*(?:\/\*[\s\S]*?\*\/\s*)+$/.test(child.value || '') &&
+       child.data?.estree?.body?.length === 0);
   }
+  function visit(row) {
+    if (ignorable(row)) return;
+    if (row.type === 'paragraph') {
+      for (const child of row.children || []) visit(child);
+      return;
+    }
+    if (!['mdxJsxFlowElement','mdxJsxTextElement'].includes(row.type) ||
+        !Object.hasOwn(rowProps, row.name) ||
+        (row.children || []).some(child => !ignorable(child))) {
+      const location = row.position?.start;
+      throw new Error('FichePerso : enfant non autorisé (' + (row.name || row.type) + ')' +
+        (location ? ', ligne ' + location.line + ', colonne ' + location.column : '') + '.');
+    }
+    rows.push({ name: row.name, props: attributes(row, rowProps[row.name]) });
+  }
+  for (const child of node.children || []) visit(child);
   return { type: 'campaignFiche', props: attributes(node, ficheProps), rows };
 }
 

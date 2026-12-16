@@ -70,3 +70,17 @@ test('MDX formatting preserves CSS classes without executing attributes', async 
     await assert.rejects(bundle(dir), /Attribut HTML non pris en charge/);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
+
+test('FichePerso accepts MDX comments between rows and reports unexpected children', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'unisystem-fiche-comments-'));
+  try {
+    const file = join(dir, 'Maximus.mdx');
+    await writeFile(file, '<FichePerso nom="Maximus">\n  {/* Qualites */}\n  <Qualite nom="Don" point={5} />\n  {/* Defauts */}\n  <Defaut nom="Ennemi" point={-2} />\n</FichePerso>');
+    const data = await bundle(dir);
+    assert.equal(data.documents[0].tree.children.find(n => n.type === 'campaignFiche').rows.length, 2);
+    await writeFile(file, '<FichePerso>\n  <Inconnu />\n</FichePerso>');
+    await assert.rejects(bundle(dir), /enfant non autorisé \(Inconnu\), ligne 2/);
+    await writeFile(file, '<FichePerso>\n  {process.exit()}\n</FichePerso>');
+    await assert.rejects(bundle(dir), /enfant non autorisé/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
