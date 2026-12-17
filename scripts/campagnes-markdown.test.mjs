@@ -84,3 +84,25 @@ test('FichePerso accepts MDX comments between rows and reports unexpected childr
     await assert.rejects(bundle(dir), /enfant non autorisé/);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
+
+test('Docusaurus admonitions preserve labels and Markdown in MD and MDX', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'unisystem-admonition-'));
+  try {
+    const source = ':::info[TL;DR]\n- **Maximus**\n- Une deuxième ligne\n:::\n\n:::tip\nUn conseil.\n:::\n\n::::warning[Attention]\n:::note\nUn encadré imbriqué.\n:::\n::::\n\nTexte :foo [ok].\n\n```md\n:::danger\n:::\n```';
+    for (const ext of ['md', 'mdx']) await writeFile(join(dir, 'exemple.' + ext), source);
+    const data = await bundle(dir);
+    for (const doc of data.documents) {
+      const blocks = doc.tree.children.filter(n => n.type === 'campaignAdmonition');
+      assert.deepEqual(blocks.map(n => n.kind), ['info', 'tip', 'warning']);
+      assert.equal(blocks[0].title[0].value, 'TL;DR');
+      assert.match(JSON.stringify(blocks[0].children), /"tagName":"ul"/);
+      assert.match(JSON.stringify(blocks[0].children), /"tagName":"strong"/);
+      assert.deepEqual(blocks[1].title, []);
+      assert.match(JSON.stringify(blocks[2].children), /"kind":"note"/);
+      assert.match(JSON.stringify(doc.tree), /:foo/);
+      assert.match(JSON.stringify(doc.tree), /:::danger/);
+    }
+    await writeFile(join(dir, 'unsafe.mdx'), ':::info\n<span onClick={alert(1)}>x</span>\n:::');
+    await assert.rejects(bundle(dir), /Attribut HTML non pris en charge/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});

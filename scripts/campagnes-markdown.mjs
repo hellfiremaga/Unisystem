@@ -1,21 +1,60 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join, relative, sep, extname } from 'node:path';
 import { mdxHandler } from '../src/campaign/fiche.mjs';
+const admonitionTypes = new Map([
+  ['note', 'note'], ['tip', 'tip'], ['info', 'info'],
+  ['warning', 'warning'], ['caution', 'warning'], ['danger', 'danger'],
+]);
+
+// Only Docusaurus admonitions become special nodes. Preserve other colon syntax as text.
+function campaignDirectives() {
+  return (tree, file) => {
+    const source = String(file);
+    function visit(node) {
+      if (!Array.isArray(node.children)) return;
+      node.children = node.children.map(child => {
+        if (['textDirective', 'leafDirective', 'containerDirective'].includes(child.type) &&
+            !(child.type === 'containerDirective' && admonitionTypes.has(child.name))) {
+          const value = source.slice(child.position.start.offset, child.position.end.offset);
+          const text = { type: 'text', value };
+          return child.type === 'textDirective' ? text : { type: 'paragraph', children: [text] };
+        }
+        visit(child);
+        return child;
+      });
+    }
+    visit(tree);
+  };
+}
+
+function admonitionHandler(state, node) {
+  const [first, ...rest] = node.children;
+  const hasLabel = first?.data?.directiveLabel === true;
+  return {
+    type: 'campaignAdmonition',
+    kind: admonitionTypes.get(node.name),
+    title: hasLabel ? state.all(first) : [],
+    children: state.all({ ...node, children: hasLabel ? rest : node.children }),
+  };
+}
+
 const images = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp' };
 
 // Use the Markdown parser already installed by the locked Docusaurus 3.10 toolchain.
 // No MDX code, imports, raw HTML or scripts are compiled or executed.
 export async function bundle(dir, onFile = () => {}) {
-  const [{ unified }, { default: remarkParse }, { default: remarkGfm }, { default: remarkRehype }] =
-    await Promise.all([import('unified'), import('remark-parse'), import('remark-gfm'), import('remark-rehype')]);
-  const processor = unified().use(remarkParse).use(remarkGfm).use(remarkRehype);
+  const [{ unified }, { default: remarkParse }, { default: remarkGfm }, { default: remarkRehype }, { default: remarkDirective }] =
+    await Promise.all([import('unified'), import('remark-parse'), import('remark-gfm'), import('remark-rehype'), import('remark-directive')]);
+  const processor = unified().use(remarkParse).use(remarkGfm).use(remarkDirective).use(campaignDirectives)
+    .use(remarkRehype, { handlers: { containerDirective: admonitionHandler } });
   const { default: remarkMdx } = await import('remark-mdx');
   const rejectExpression = (_state, node) => {
     if (/^\s*\/\*[\s\S]*\*\/\s*$/.test(node.value || '') && !node.data?.estree?.body?.length) return undefined;
     throw new Error('Expression MDX non prise en charge dans un coffre.');
   };
-  const ficheProcessor = unified().use(remarkParse).use(remarkGfm).use(remarkMdx).use(remarkRehype, {
+  const ficheProcessor = unified().use(remarkParse).use(remarkGfm).use(remarkMdx).use(remarkDirective).use(campaignDirectives).use(remarkRehype, {
     handlers: {
+      containerDirective: admonitionHandler,
       mdxJsxFlowElement: mdxHandler,
       mdxJsxTextElement: mdxHandler,
       mdxjsEsm: () => undefined,
@@ -50,7 +89,7 @@ export async function bundle(dir, onFile = () => {}) {
       const metadataTitle = header?.[1].match(/^title:[ \t]*(.+)$/m)?.[1]?.trim().replace(/^(['"])(.*)\1$/, '$2');
       const selected = ext === '.mdx' ? ficheProcessor : processor;
       let tree;
-      try { tree = await selected.run(selected.parse(markdown)); }
+      try { tree = await selected.run(selected.parse(markdown), markdown); }
       catch (e) { throw new Error(path + ' : ' + e.message); }
       const title = markdown.match(/^#\s+(.+)$/m)?.[1]?.trim() || metadataTitle || path.split('/').pop().replace(/\.mdx?$/i, '');
       documents.push({ path, title, tree });

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Layout from '@theme/Layout';
+import Admonition from '@theme/Admonition';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { decryptVault, validVaultId } from '../campaign/crypto.mjs';
 import FichePerso, { Qualite, Defaut, Competence, Pouvoir } from '../components/FichePerso';
@@ -36,6 +37,12 @@ function MarkdownNode({ node, vault, doc, onSelect, baseUrl }) {
   if (node.type === 'text') return node.value;
   const children = Array.isArray(node.children) ? node.children.map((child, i) =>
     <MarkdownNode key={i} node={child} vault={vault} doc={doc} onSelect={onSelect} baseUrl={baseUrl} />) : null;
+  if (node.type === 'campaignAdmonition') {
+    const kind = ['note','tip','info','warning','danger'].includes(node.kind) ? node.kind : 'note';
+    const title = Array.isArray(node.title) && node.title.length ? node.title.map((child, i) =>
+      <MarkdownNode key={i} node={child} vault={vault} doc={doc} onSelect={onSelect} baseUrl={baseUrl} />) : undefined;
+    return <Admonition type={kind} title={title}>{children}</Admonition>;
+  }
   if (node.type === 'root') return <>{children}</>;
   if (node.type !== 'element') return null; // No raw HTML.
   const tag = node.tagName;

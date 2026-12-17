@@ -73,7 +73,7 @@ async function prepare(id, rotate, data) {
   const password = await passwordPrompt((rotate ? 'Nouveau mot de passe' : 'Mot de passe') + ' (' + id + ') : ');
   const criteria = [/\p{Lu}/u, /\p{Ll}/u, /\p{Nd}/u, /[^\p{L}\p{N}\s]/u].filter(rule => rule.test(password)).length;
   if ([...password].length < 8 || criteria < 3) throw new Error('Mot de passe : 8 caractères minimum et 3 critères sur 4 (majuscule, minuscule, chiffre, caractère spécial).');
-  if (password !== await passwordPrompt('Confirme le mot de passe : ')) throw new Error('Les mots de passe ne correspondent pas.');
+  if ((!existing || rotate) && password !== await passwordPrompt('Confirme le mot de passe : ')) throw new Error('Les mots de passe ne correspondent pas.');
   if (existing && !rotate) {
     try { await decryptVault(id, existing, password, webcrypto); }
     catch { throw new Error("Ce mot de passe ne correspond pas au coffre existant. Utilise --rotate pour le changer."); }

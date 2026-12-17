@@ -17,7 +17,15 @@ Cette commande crée un dossier local ignoré par Git :
         scenarios/
         notes/
 
-Rédige les fichiers Markdown (.md ou .mdx sans composants React) dans ces dossiers. Les tables, listes, titres, citations, blocs de code et cases à cocher sont compatibles. Tu peux inclure des images PNG, JPG, GIF ou WebP stockées à l'intérieur du même coffre, avec des liens relatifs normaux, par exemple ![Portrait](../images/portrait.png). Les images sont aussi chiffrées. Les liens relatifs vers d'autres Markdown du même coffre et les liens vers /docs/ sont pris en charge.
+Rédige les fichiers Markdown (.md ou .mdx sans composants React) dans ces dossiers. Les tables, listes, titres, citations, blocs de code et cases à cocher sont compatibles. Les encadrés Docusaurus (note, tip, info, warning, caution, danger) sont aussi pris en charge, avec ou sans titre personnalisé, par exemple :
+
+```md
+:::info[TL;DR]
+- Un résumé en quelques points.
+:::
+```
+
+Tu peux inclure des images PNG, JPG, GIF ou WebP stockées à l'intérieur du même coffre, avec des liens relatifs normaux, par exemple ![Portrait](../images/portrait.png). Les images sont aussi chiffrées. Les liens relatifs vers d'autres Markdown du même coffre et les liens vers /docs/ sont pris en charge.
 
 Le composant FichePerso et ses enfants Qualite, Defaut, Competence et Pouvoir sont pris en charge avec des valeurs littérales (texte, nombres, booléens). Les imports ne sont pas exécutés. Les balises MDX de mise en forme courantes (span, div, br, etc.) acceptent les classes CSS littérales et les attributs texte title/id. Les autres composants React, expressions dynamiques, HTML brut et PDF ne sont pas pris en charge. Les fichiers _category_ sont ignorés. La limite est de 20 Mo de sources par coffre.
 
@@ -25,7 +33,7 @@ Le composant FichePerso et ses enfants Qualite, Defaut, Competence et Pouvoir so
 
     npm run campagne:chiffrer -- mj
 
-Choisis le mot de passe dans le terminal (la saisie n'est pas affichée, et il n'est pas transmis au site). Le script crée uniquement :
+Choisis le mot de passe dans le terminal (la saisie n'est pas affichée, et il n'est pas transmis au site). La confirmation est demandée uniquement lors de la création d'un coffre ou du changement de son mot de passe (--rotate). Pour un coffre existant, une seule saisie suffit : son mot de passe actuel est vérifié avant le chiffrement. Le script crée uniquement :
 
     static/campagne-data/index.json
     static/campagne-data/mj.json
